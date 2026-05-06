@@ -49,7 +49,7 @@ the chosen mitigation; nothing is silently absorbed into this phase.
 | 1.2 | Geometry and slicing | DONE |
 | 1.3 | Alpha masking and keying | DONE |
 | 1.4 | OCR and label handling | DONE |
-| 1.5 | Manifest and end-to-end orchestration | NOT STARTED |
+| 1.5 | Manifest and end-to-end orchestration | DONE |
 | 1.6 | Golden-file tests | NOT STARTED |
 | 1.7 | Empirical review and follow-ups | NOT STARTED |
 
