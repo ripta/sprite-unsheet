@@ -5,6 +5,9 @@ from pathlib import Path
 from typing import Annotated
 
 import typer
+from PIL import Image
+
+from sprite_unsheet import geometry
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -140,6 +143,14 @@ def main(
     to use color-keying or alpha pass-through. Always emits manifest.json next
     to the output PNGs.
     """
+    sheet_image = Image.open(sheet)
+    cells = list(geometry.slice_cells(sheet_image, rows, cols))
+
+    if dump_cells is not None:
+        dump_cells.mkdir(parents=True, exist_ok=True)
+        for cell in cells:
+            cell.cell_image.save(dump_cells / f"cell_r{cell.row}c{cell.col}.png")
+
     raise NotImplementedError("pipeline lands in milestone 1.5")
 
 
