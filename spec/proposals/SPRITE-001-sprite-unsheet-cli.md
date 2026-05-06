@@ -97,6 +97,11 @@ artifacts. No subcommands.
 sprite-unsheet <sheet> --rows N --cols M --out DIR [flags]
 ```
 
+`--out DIR` is created if it does not exist. If it exists, the run overwrites
+files whose names this run would produce; files unrelated to the run are
+left untouched. No `--force` flag; re-running while tuning flags is
+expected to be friction-free.
+
 Mode flags:
 
 - `--labels {auto,on,off}` (default `auto`) — see "Label mode" below.
@@ -108,11 +113,15 @@ Debug/tuning flags:
 - `--dump-masks DIR` — write the binary foreground mask per cell.
 - `--dump-labels DIR` — write the label-band crop fed to OCR.
 - `--label-fraction FLOAT` — bottom-band height ratio used to split label
-  from glyph. Honored only when labels are on. If set, hard-overrides
-  per-sheet detection; if unset, the pipeline detects the band and falls
-  back to `0.22` when detection confidence is low.
+  from glyph. Honored whenever labels are being processed, including
+  `--labels=auto`'s probing phase. If set, hard-overrides per-sheet
+  detection of the fraction value; if unset, the pipeline detects the band
+  and falls back to `0.22` when detection confidence is low. Under
+  `--labels=auto` the override only changes the fraction used for OCR
+  probing; the labeled-vs-unlabeled call is still made from OCR confidence.
 - `--bg-tolerance INT` (default `24`) — Lab-distance tolerance for the corner
-  flood-fill. Honored only when keying is `color`.
+  flood-fill. Honored only when the resolved keying is `color`, whether
+  resolved from `--keying=color` or from `--keying=auto`.
 - `--ocr-min-confidence INT` (default `60`) — Tesseract confidence floor; below
   this, the cell falls back to a coord-only filename. Under `--labels=auto`,
   this also gates label-mode detection.
@@ -129,10 +138,13 @@ be added in a follow-up proposal without breaking the existing entrypoint.
 **Decision:** A three-state `--labels` flag with values `auto` (default),
 `on`, `off`.
 
-- In `auto`, OCR every cell's label band, then look at the distribution of
+- In `auto`, run projective label-band detection on the sheet to pick a
+  fraction (falling back to `0.22` when the projection signal is weak), OCR
+  the bottom `fraction` of every cell, and look at the distribution of
   confidences. If no cell crosses `--ocr-min-confidence`, treat the sheet as
   label-less and emit coord-only filenames; otherwise use the OCR output per
-  cell.
+  cell. Detection runs once per sheet whether or not the auto-decision
+  ultimately resolves to labeled.
 - `on` forces label-band processing. Cells below threshold still fall back to
   coord-only filenames, but the sheet is treated as labeled and per-cell
   label fields appear in the manifest where confidence permits.
@@ -147,13 +159,14 @@ runs benefit from pinning behavior.
 
 ### Label-band split
 
-**Decision:** When labels are on, detect the label band per sheet by computing
-a horizontal-intensity projection over the bottom region of the sheet
-(equivalently, averaged across the bottom strip of every cell) and locating
-the dominant gap that separates glyph rows from label rows. Apply the derived
-fraction uniformly to every cell. If detection confidence is low, fall back
-to the default `0.22`. `--label-fraction`, when set explicitly on the
-command line, is a hard override and bypasses detection entirely.
+**Decision:** Whenever labels are being processed — `--labels=on`, or
+`--labels=auto` while it probes the sheet — detect the label band per sheet
+by computing a horizontal-intensity projection over the bottom region of the
+sheet, equivalently averaged across the bottom strip of every cell, and
+locating the dominant gap that separates glyph rows from label rows. Apply
+the derived fraction uniformly to every cell. If detection confidence is low,
+fall back to the default `0.22`. `--label-fraction`, when set explicitly on
+the command line, is a hard override and bypasses detection entirely.
 
 **Rationale:** Per-sheet detection (rather than per-cell) averages out
 intra-glyph horizontal noise; mouths, eyes, and other internal glyph features
@@ -237,24 +250,46 @@ auto-detection is wrong, e.g., an RGBA file that should still be color-keyed.
 ### Pipeline
 
 **Decision:** Resolve effective label and keying modes once per sheet from
-the flags and input inspection, then run the per-cell pipeline.
+the flags and input inspection, then run the per-cell pipeline. Per-sheet
+resolution, in order:
 
-Per cell, in order:
+1. Resolve keying mode. Under `auto`, inspect the input's alpha channel and
+   pick `alpha` for non-uniform alpha, `color` otherwise.
+2. Resolve label fraction. If `--label-fraction` was passed, use it. Else if
+   labels are on or being probed under `auto`, run projective band detection
+   and use the detected fraction when the signal is strong, falling back to
+   `0.22` when it is weak.
+3. Resolve labels mode. Under `auto`, OCR the bottom `fraction` of every cell
+   once. If any cell crosses `--ocr-min-confidence`, set the resolved labels
+   mode to `on` and reuse the OCR results in the per-cell loop; otherwise set
+   it to `off` and discard the OCR results.
 
-1. Crop the cell from the sheet using uniform `(W/cols, H/rows)` math.
+Per cell, iterated row-major (`r=0..rows-1`, then `c=0..cols-1`):
+
+1. Crop the cell from the sheet using floor-style integer boundaries:
+   `x0 = c*W // cols`, `y0 = r*H // rows`, `x1 = (c+1)*W // cols`,
+   `y1 = (r+1)*H // rows`. Cells differ by at most 1px in size when the grid
+   does not divide evenly; all source pixels are accounted for. PIL boxes
+   are right/bottom-exclusive.
 2. If labels are on (or being probed under `auto`), split the bottom
    `label_fraction` as the label band; the top remainder is the glyph band.
    Otherwise, the whole cell is the glyph band.
 3. If labels are on or being probed, OCR the label band with Tesseract
-   `--psm 7` (single text line). Sanitize to `[a-z0-9]+` lowercase.
+   `--psm 7` (single text line). Sanitize to `[a-z0-9]+` lowercase. A
+   sanitized result that is empty — for instance, OCR returned only
+   punctuation — is treated the same as a sub-threshold confidence: the cell
+   falls back to `cell_r{row}c{col}.png` and the manifest omits `label` and
+   `label_confidence` for that cell.
 4. Build the alpha mask for the glyph band:
    - Under `keying=color`, sample the four corner pixels of the glyph band to
-     determine background color, run OpenCV `floodFill` from each corner with
-     `--bg-tolerance`, invert to get a foreground mask.
+     determine background color, run OpenCV `floodFill` with 8-connectivity
+     from each corner using `--bg-tolerance`, invert to get a foreground
+     mask.
    - Under `keying=alpha`, take the input alpha channel of the glyph band as
      the mask directly.
-5. Apply a 1px Gaussian blur to the alpha edge to reduce jaggies, composite
-   into RGBA.
+5. If keying is `color`, apply a 1px Gaussian blur to the alpha edge to
+   reduce jaggies. Under `keying=alpha` the input alpha is passed through
+   untouched. Composite glyph RGB plus mask into RGBA.
 6. Write the PNG to `out/`, append a manifest entry.
 
 **Rationale:** Each stage is mechanical and testable in isolation.
@@ -267,13 +302,23 @@ uniform.
 
 ### Output naming
 
-**Decision:** `{slug}_r{row}c{col}.png` where `slug` is the sanitized OCR
-result, or `cell` if OCR confidence is below the threshold. Row/col are always
-present.
+**Decision:** Filename shape depends on whether the sheet is labeled, with
+row and column always present:
+
+- Labeled sheet, cell with confident OCR: `{slug}_r{row}c{col}.png` where
+  `slug` is the sanitized OCR result.
+- Labeled sheet, cell below `--ocr-min-confidence`: `cell_r{row}c{col}.png`.
+  The literal `cell_` prefix flags per-cell OCR failures so they stand out
+  next to their slugged neighbors.
+- Unlabeled sheet, whether `--labels=off` or `auto` resolved to off:
+  `r{row}c{col}.png`.
 
 **Rationale:** Embedding coords guarantees uniqueness even when OCR collisions
-exist (the reference sheet has two cells labeled `KISSING`) and keeps the
-output stable when an OCR result changes between runs.
+exist; the reference sheet has two cells labeled `KISSING`. Keeping coords in
+the filename also stabilizes output when an OCR result changes between runs.
+Dropping the `cell_` prefix on sheet-level no-label cases avoids prefix noise
+on every file when labels were never expected, while keeping it for per-cell
+OCR failures preserves visual distinction at the file-manager level.
 
 ### Manifest schema
 
@@ -281,35 +326,57 @@ output stable when an OCR result changes between runs.
 
 ```json
 {
-  "source": {"path": "sheet.png", "sha256": "..."},
+  "source": {"path": "hyottoko.png", "sha256": "..."},
   "grid": {"rows": 6, "cols": 10},
+  "labels": "on",
+  "keying": "color",
+  "label_fraction": 0.22,
   "cells": [
     {
       "file": "happy_r0c0.png",
-      "label": "happy",
-      "label_confidence": 96,
       "row": 0,
       "col": 0,
-      "source_bbox": [0, 0, 96, 105]
+      "source_bbox": [0, 0, 140, 128],
+      "label": "happy",
+      "label_confidence": 96
     }
   ]
 }
 ```
 
+Field conventions:
+
+- `source.path` is the basename of the input sheet, not the path passed on
+  the command line. The sha256 carries identity; the basename keeps goldens
+  stable across machines.
+- `labels` and `keying` are the resolved modes for the sheet, after `auto`
+  has settled. `label_fraction` is the fraction actually used for the
+  label-band split; it is omitted when `labels` is `off`.
+- `cells` is ordered row-major.
+- `source_bbox` is `[x0, y0, x1, y1]` in PIL crop convention, right/bottom
+  exclusive. It describes the **full cell** in the source sheet, not the
+  glyph band that ends up in the PNG. The glyph band is recoverable as
+  `[x0, y0, x1, y0 + (y1 - y0) * (1 - label_fraction)]` when `labels` is on.
+- `label` and `label_confidence` are present per cell only when `labels` is
+  `on` and the cell crossed `--ocr-min-confidence` with a non-empty
+  sanitized slug; otherwise they are omitted.
+
 **Rationale:** A manifest gives downstream tooling a programmatic index without
 re-parsing filenames, captures OCR confidence for triage, and records the
-original bbox so the sheet can be reconstructed if needed. `label` and
-`label_confidence` are present per cell only when labels are on for the sheet
-and the cell crossed the confidence threshold; otherwise they are omitted.
+original bbox so the sheet can be reconstructed if needed. Storing the
+resolved modes and the resolved `label_fraction` makes auto-mode runs
+self-documenting and lets goldens assert on what the pipeline actually
+decided. Full-cell bboxes keep grid alignment uniform regardless of label
+state.
 
 ### Testing strategy
 
 **Decision:** pytest via `uv run pytest`, using `typer.testing.CliRunner`.
 Two tiers of fixtures:
 
-Pixel-locked goldens — exercised on `examples/hyottoko.png` (labels=on +
-keying=color path) and `examples/gopher-01.png` (labels=off + keying=alpha
-path). For each, tests assert:
+Pixel-locked goldens — exercised on `examples/hyottoko.png` (10 cols × 6
+rows, labels=on + keying=color path) and `examples/gopher-01.png` (7 cols ×
+5 rows, labels=off + keying=alpha path). For each, tests assert:
 
 - The expected list of label slugs (or coord-only filenames in the no-label
   case) is produced.
@@ -317,8 +384,13 @@ path). For each, tests assert:
 - Per-cell PNG byte digests match goldens, with an `update-golden` mechanism
   to refresh after deliberate changes.
 
-Smoke fixture — `examples/gopher-02.png` runs end-to-end and asserts the
-expected cell count and manifest validity, without per-pixel digest checks.
+Smoke fixture — `examples/gopher-02.png` (7 cols × 5 rows) runs end-to-end
+and asserts the expected cell count and manifest validity, without per-pixel
+digest checks.
+
+Note that all three reference fixtures have non-divisible grid dimensions on
+at least one axis; the floor-style cell-boundary math in the pipeline is
+exercised by every golden run.
 
 **Rationale:** Matches `practices/testing.md` (golden file tests, table-driven
 cases). One pixel-locked sheet per branch (color-keyed labeled / alpha-pass
@@ -388,6 +460,47 @@ to the empirical-review milestone or to follow-up proposals.
   a follow-up proposal covers it if first-class support is needed.
 - 2026-05-05: Status advanced to `accepted`; ready for scheduling into a
   phase.
+- 2026-05-05: 1px Gaussian feather is guarded on `keying=color`; alpha-keyed
+  inputs pass their alpha through untouched. Resolves a conflict between the
+  pipeline step and the halo decision.
+- 2026-05-05: Filename shape varies by sheet-level label state. Unlabeled
+  sheets emit `r{row}c{col}.png`; labeled sheets emit `{slug}_r{row}c{col}.png`
+  per cell, falling back to `cell_r{row}c{col}.png` when a cell's OCR is
+  below threshold. Reconciles the Summary's "coord-only" wording with the
+  Output naming decision.
+- 2026-05-05: Under `--labels=auto`, projective band detection runs first
+  (with `0.22` as the weak-signal fallback), OCR runs once over the detected
+  band, and the labeled-vs-unlabeled call is made from OCR confidence. Pins
+  the ordering left ambiguous between the Label mode and Label-band split
+  decisions.
+- 2026-05-05: `--out DIR` is created if missing and overwrites same-named
+  files on re-run. No `--force` flag; tuning loops are expected to be
+  friction-free.
+- 2026-05-05: Cell boundaries are computed with floor-style integer math
+  (`c*W // cols`, etc.) so non-divisible grids are accepted silently. All
+  three reference fixtures have non-divisible dimensions on at least one
+  axis, so this path is exercised by every golden run.
+- 2026-05-05: Manifest `source.path` is the basename of the input sheet,
+  not the verbatim CLI argument. The sha256 carries identity; the basename
+  keeps goldens stable across machines.
+- 2026-05-05: `source_bbox` is `[x0, y0, x1, y1]` in PIL crop convention
+  (right/bottom exclusive) and describes the full cell, not the glyph band.
+  The manifest also records the resolved `labels`, `keying`, and
+  `label_fraction`, so the glyph band is recoverable without re-running.
+- 2026-05-05: `--label-fraction` under `--labels=auto` overrides only the
+  fraction value used for OCR probing; auto's labeled-vs-unlabeled decision
+  still runs from OCR confidence.
+- 2026-05-05: An OCR result that sanitizes to an empty slug, even at high
+  confidence, is treated as below-threshold: the cell falls back to
+  `cell_r{row}c{col}.png` and the manifest omits `label` /
+  `label_confidence`.
+- 2026-05-05: Pipeline step 4 explicitly uses 8-connectivity for
+  `floodFill`. This was previously only stated in the foreground-bleed
+  deferral; now it is part of the pipeline spec.
+- 2026-05-05: Cells in the manifest are ordered row-major.
+- 2026-05-05: `examples/gopher-01.png` and `examples/gopher-02.png` are
+  both 7 cols × 5 rows; `examples/hyottoko.png` is 10 cols × 6 rows.
+  Recorded in the testing strategy so fixture grids are not re-derived.
 
 ## References
 
