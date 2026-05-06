@@ -1,0 +1,2 @@
+fmt:
+	bin/rumdl fmt
