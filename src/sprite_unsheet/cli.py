@@ -163,6 +163,17 @@ def main(
                 mask = masking.alpha_passthrough(cell.cell_image)
             Image.fromarray(mask, mode="L").save(dump_masks / f"mask_r{cell.row}c{cell.col}.png")
 
+    if dump_labels is not None:
+        if label_fraction is not None:
+            resolved_fraction = label_fraction
+        else:
+            detected, confidence = geometry.detect_label_fraction(sheet_image, rows, cols)
+            resolved_fraction = detected if confidence >= 0.5 else 0.22
+        dump_labels.mkdir(parents=True, exist_ok=True)
+        for cell in cells:
+            _, label_band = geometry.split_label_band(cell.cell_image, resolved_fraction)
+            label_band.save(dump_labels / f"label_r{cell.row}c{cell.col}.png")
+
     raise NotImplementedError("pipeline lands in milestone 1.5")
 
 
