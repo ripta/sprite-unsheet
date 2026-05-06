@@ -4,10 +4,11 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Annotated
 
+import numpy as np
 import typer
 from PIL import Image
 
-from sprite_unsheet import geometry
+from sprite_unsheet import geometry, masking
 
 app = typer.Typer(no_args_is_help=True, add_completion=False)
 
@@ -150,6 +151,17 @@ def main(
         dump_cells.mkdir(parents=True, exist_ok=True)
         for cell in cells:
             cell.cell_image.save(dump_cells / f"cell_r{cell.row}c{cell.col}.png")
+
+    if dump_masks is not None:
+        resolved_keying = masking.resolve_keying_mode(sheet_image, keying.value)
+        dump_masks.mkdir(parents=True, exist_ok=True)
+        for cell in cells:
+            if resolved_keying == "color":
+                rgb = np.array(cell.cell_image.convert("RGB"))
+                mask = masking.flood_fill_mask(rgb, bg_tolerance)
+            else:
+                mask = masking.alpha_passthrough(cell.cell_image)
+            Image.fromarray(mask, mode="L").save(dump_masks / f"mask_r{cell.row}c{cell.col}.png")
 
     raise NotImplementedError("pipeline lands in milestone 1.5")
 
