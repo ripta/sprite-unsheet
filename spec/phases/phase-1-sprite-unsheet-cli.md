@@ -1,7 +1,7 @@
 # Phase 1: sprite-unsheet CLI
 
 **Goal**: Ship the `sprite-unsheet` CLI end-to-end against the three reference sheets.
-**Status**: PLANNED
+**Status**: IN PROGRESS
 **Complexity**: HIGH
 **Dependencies**: None
 
@@ -45,7 +45,7 @@ the chosen mitigation; nothing is silently absorbed into this phase.
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 1.1 | Project scaffolding | NOT STARTED |
+| 1.1 | Project scaffolding | DONE |
 | 1.2 | Geometry and slicing | NOT STARTED |
 | 1.3 | Alpha masking and keying | NOT STARTED |
 | 1.4 | OCR and label handling | NOT STARTED |

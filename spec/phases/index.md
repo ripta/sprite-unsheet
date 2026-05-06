@@ -7,4 +7,4 @@ phase status changes.
 
 | Phase | Proposal | Description | Status | Progress |
 |-------|----------|-------------|--------|----------|
-| [1](phase-1-sprite-unsheet-cli.md) | SPRITE-001 | sprite-unsheet CLI | PLANNED | 0/7 |
+| [1](phase-1-sprite-unsheet-cli.md) | SPRITE-001 | sprite-unsheet CLI | IN PROGRESS | 1/7 |
