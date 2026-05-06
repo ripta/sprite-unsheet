@@ -4,4 +4,4 @@ Design proposals for `sprite-unsheet`. Numbered sequentially as `SPRITE-NNN`; nu
 
 | Proposal | Description | Status |
 |----------|-------------|--------|
-| [SPRITE-001](SPRITE-001-sprite-unsheet-cli.md) | Sprite sheet slicing CLI | draft |
+| [SPRITE-001](SPRITE-001-sprite-unsheet-cli.md) | Sprite sheet slicing CLI | scheduled |

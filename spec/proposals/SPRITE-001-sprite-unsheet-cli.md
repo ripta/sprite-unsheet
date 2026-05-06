@@ -1,6 +1,6 @@
 # SPRITE-001: Sprite sheet slicing CLI
 
-**Status:** accepted
+**Status:** scheduled
 **Created:** 2026-05-05
 **Updated:** 2026-05-05
 
@@ -501,6 +501,9 @@ to the empirical-review milestone or to follow-up proposals.
 - 2026-05-05: `examples/gopher-01.png` and `examples/gopher-02.png` are
   both 7 cols × 5 rows; `examples/hyottoko.png` is 10 cols × 6 rows.
   Recorded in the testing strategy so fixture grids are not re-derived.
+- 2026-05-05: Status advanced to `scheduled`; promoted to Phase 1
+  (`spec/phases/phase-1-sprite-unsheet-cli.md`) as a single phase with
+  seven milestones mirroring the proposal's milestone list.
 
 ## References
 
