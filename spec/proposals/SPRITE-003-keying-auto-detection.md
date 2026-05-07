@@ -1,6 +1,6 @@
 # SPRITE-003: Keying auto-detection misclassifies the gopher fixtures
 
-**Status:** draft
+**Status:** accepted
 **Created:** 2026-05-06
 **Updated:** 2026-05-06
 
@@ -90,44 +90,45 @@ valid foreground color elsewhere.
 
 ## Design Decisions (Settled)
 
-None yet.
+### Which angle to take
+
+**Decision:** Option 3 — add a synthetic alpha-bearing fixture under
+`tests/fixtures/` and exercise the alpha branch against it. Real gopher
+fixtures cover only the color branch going forward.
+
+**Form:** committed PNG bytes, not conftest-built. Hand-build the PNG once
+with PIL, commit as a static binary under `tests/fixtures/`. This matches
+the existing real-fixture pattern so per-cell digest goldens ride on stable
+input bytes rather than on a generator function.
+
+**Rationale:** Re-sourcing the gophers (Option 1) has no clean source —
+deriving new transparent fixtures from the current ones by running
+flood-fill once and committing the output is a chicken-and-egg loop that
+makes the test lock its own algorithm output as input. Dropping the
+alpha-pass golden (Option 2) leaves the end-to-end alpha path
+(extraction → passthrough → composite → manifest) without regression
+coverage and contradicts SPRITE-001's "one golden per branch" promise.
+Option 3 is hermetic, fast, deterministic, and unblocks SPRITE-005
+without external asset dependencies.
+
+### Auto heuristic stays as-is on corner-color uniformity
+
+**Decision:** No change to `resolve_keying_mode`. The current binary
+check — RGBA with non-uniform alpha → `alpha`, otherwise → `color` —
+remains the auto behavior. No corner-color sniffing, no warning channel,
+no third resolution path.
+
+**Rationale:** The current heuristic resolves all three reference
+fixtures correctly. The original concern (gophers should land on
+`alpha`) is resolved by the synthetic-fixture decision above plus the
+existing `--keying=alpha` explicit override. Adding a corner-uniformity
+warning or a uniform-corner promotion path is speculative without a
+concrete failing input, and either path adds tunables (warn threshold,
+or a third code branch) that aren't motivated by an observed regression.
 
 ## Design Decisions (Open)
 
-### Which angle to take
-
-**Candidates:**
-
-1. **Re-source the gopher fixtures (Angle A).** Cleanest.
-   `examples/gopher-{01,02}.png` get replaced with versions that have
-   `tRNS`/full-alpha transparency for the background. `keying=auto`
-   correctly resolves to `alpha`. SPRITE-001's narrative becomes accurate
-   without code changes. Cost: requires access to original source assets
-   or willingness to derive new transparent fixtures from the current
-   ones (e.g., by running the existing color-keyed pipeline once and
-   committing its output as the new fixture). The latter is a chicken-
-   and-egg loop that defeats the test's purpose.
-2. **Drop the alpha-pass branch from Phase 1 acceptance criteria.**
-   Pixel-locked goldens cover only the `color` branch (with
-   `--labels=on` on hyottoko and `--labels=off` on a gopher); the
-   `alpha` branch ships with unit tests on `resolve_keying_mode` and
-   `alpha_passthrough` only. Cost: leaves `keying=alpha` end-to-end
-   unverified until a real alpha-bearing fixture appears.
-3. **Add a synthetic alpha-bearing fixture for the test only.** Generate
-   a small fixture in `tests/fixtures/` (e.g., a 2-row × 3-col sheet of
-   colored shapes on transparent background, hand-built with PIL in a
-   conftest fixture or committed as a PNG). Cover the alpha branch
-   end-to-end against the synthetic fixture, drop it from the
-   reference-fixture goldens.
-
-### Should the auto heuristic also consider corner-color uniformity?
-
-Even if Angle 1 or 3 lands, the heuristic could still grow a secondary
-trigger: "if input is opaque RGBA but all four corners share the same
-color within `--bg-tolerance`, resolve to `color` mode." Today this is
-implicit (the heuristic resolves to `color` for any opaque input) and
-works correctly for hyottoko. Worth confirming we don't want to do
-anything more clever here.
+None.
 
 ## Milestones
 
@@ -147,6 +148,14 @@ under Angle 3:
 - 2026-05-06: Proposal created in `draft` status, surfaced during
   Milestone 1.6 attempt to verify that `gopher-01.png` exercises the
   `keying=alpha` branch.
+- 2026-05-06: Status advanced to `designing`. Settled "which angle to
+  take": Option 3 — synthetic alpha-bearing fixture committed as a PNG
+  under `tests/fixtures/`. Real gophers stay as color-branch coverage.
+- 2026-05-06: Settled "corner-color uniformity heuristic": no change.
+  Auto stays binary on alpha non-uniformity; explicit `--keying=alpha`
+  remains the override. No warning channel, no third resolution path.
+- 2026-05-06: Status advanced to `accepted`; ready for scheduling into a
+  phase.
 
 ## References
 

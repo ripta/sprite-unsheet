@@ -1,6 +1,6 @@
 # SPRITE-004: OCR auto-resolution flips on a single noise hit
 
-**Status:** draft
+**Status:** accepted
 **Created:** 2026-05-06
 **Updated:** 2026-05-06
 
@@ -93,66 +93,123 @@ on PSM 7 will always sometimes find characters in image content.
 
 ## Design Decisions (Settled)
 
-None yet.
-
-## Design Decisions (Open)
-
 ### Auto-resolution trigger
 
-**Candidates:**
+**Question:** How should `--labels=auto` decide between `on` and `off`?
+The current code flips to `on` if any single cell crosses
+`--ocr-min-confidence`, which fires on isolated noise hits.
 
-1. **Require N cells above threshold (not just one).** Concrete proposals:
-   `>= 3` cells, or `>= 10%` of cells, whichever is higher. Trades a
-   single false positive (current state) for a small false negative
-   risk on truly sparse-label sheets. The reference fixtures have either
-   ~4 noise hits (gophers) or ~60 real labels (hyottoko) — wide gap;
-   `>= max(3, 10%)` separates them cleanly.
-2. **Raise the default `--ocr-min-confidence`.** Empirically `84` would
-   still misclassify gopher-01 (the `"po"` hit is at 84). `>= 90`
-   probably works for these fixtures but is brittle on legitimate sheets
-   where Tesseract is conservative.
-3. **Compute a confidence-weighted score across all cells.** E.g., mean
-   confidence of cells above threshold; require the mean to exceed some
-   higher floor like 80. More expressive but introduces another tunable.
+**Decision:** Adopt a count-based floor. Replace the single-positive
+trigger with `count_above_threshold >= max(3, ceil(0.10 * N_cells))`,
+where `count_above_threshold` is the number of cells whose OCR
+confidence meets `--ocr-min-confidence` *and* whose sanitized slug
+survives the shape filter (see next decision), and `N_cells` is the
+total number of cells on the sheet.
+
+**Rationale:** The fixture data shows a wide gap between labeled and
+unlabeled sheets — ~4 raw hits on the gophers vs. ~60 on hyottoko —
+and the slug shape filter trims the gopher count to 2 before the
+floor check. With those inputs, `>= max(3, 10%)` cleanly puts the
+gophers below the floor (2 < 3) and hyottoko well above it (60 >= 6).
+The fixed minimum of 3 protects small labeled sheets where 10% would
+round down to 1; the 10% fraction protects large sheets from a few
+clustered noise hits. Raising `--ocr-min-confidence` (Option B) is
+brittle because the gopher false positives include an 84-confidence
+`"po"` hit, forcing the threshold to climb to ~90 at the cost of
+legitimate labels on conservative-Tesseract sheets. A
+confidence-weighted score (Option C) adds expressive power but no
+clear win over a count floor for the observed separation, at the cost
+of an extra tunable.
 
 ### Slug shape filter
 
-**Candidates:**
+**Question:** Should sanitized slugs be rejected on shape grounds
+beyond the existing "non-empty alphanumeric" check?
 
-1. **Reject sanitized slugs shorter than `K` characters (e.g., 3).**
-   Drops `"1"`, `"po"`, `"1ee"` immediately. Does not drop `"1oes"`,
-   which is 4 chars. Combined with option 1 above, gopher-01 falls
-   to 1 hit; below the proposed `>= 3` floor.
-2. **Reject all-digit slugs.** Trades expressiveness — sheets with
-   pure-numeric labels would break — for noise rejection. Probably
-   not worth the loss.
-3. **No slug shape filter; rely on confidence trigger only.** Simplest;
-   works only if option 1 in the previous question is taken.
+**Decision:** Reject sanitized slugs shorter than 3 characters.
+Concretely, `sanitize_label` (or its caller) treats slugs of length
+`< 3` the same as slugs with no alphanumeric content: the cell falls
+back to coord-only naming, and the cell does not contribute to the
+auto-resolution count check. The filter applies uniformly under
+`--labels=on` and `--labels=auto`; there is no separate length floor
+when the labels mode is forced.
 
-### Should `--labels=off` filenames still benefit from cleanup?
+**Rationale:** Of the four gopher-01 noise hits (`"1"`, `"po"`,
+`"1ee"`, `"1oes"`), the two shortest (`"1"`, `"po"`) are the most
+obviously non-label and the most consistent with random Tesseract
+hallucinations on textured imagery. Length-3 keeps `"1ee"` and
+`"1oes"` in play but, combined with the count floor, the gopher
+sheet still resolves to `labels=off`. Length-3 also preserves
+plausible 3-letter abbreviations (`"USA"`, `"ECG"`) as legitimate
+labels for sheets we don't have yet. Length-4 would catch one more
+gopher hit but rules out short legitimate labels (`"OK"`, `"NO"`,
+`"USA"`) for no real gain on the current corpus. Rejecting all-digit
+slugs (Option B) catches only one of the four gopher hits and would
+break sheets with numeric labels, so it is rejected. Applying the
+filter inside the slug-extraction path keeps the semantics consistent
+between count-time gating and per-cell label assignment: a too-short
+slug is treated as a sanitization failure, not a special case.
 
-When `--labels` resolves to `off`, no slug appears in the manifest. But
-SPRITE-001's `cell_r{r}c{c}.png` fallback is reserved for "labeled sheet,
-this cell's OCR failed" — distinct from `r{r}c{c}.png` for "unlabeled
-sheet". The current behavior is consistent. Just calling out that
-fixing SPRITE-004 should preserve this distinction; nothing changes
-about the off-path.
+### Treatment of `--labels=off` filenames
+
+**Question:** When auto resolves to `off`, should the cleanup logic in
+this proposal change anything about the off-path?
+
+**Decision:** No. SPRITE-001 already differentiates
+`cell_r{r}c{c}.png` (labeled sheet, this cell's OCR failed) from
+`r{r}c{c}.png` (unlabeled sheet); both this proposal's count-floor
+gating and the slug shape filter preserve that distinction. Cells on
+sheets that resolve to `labels=off` continue to use the unprefixed
+`r{r}c{c}.png` form regardless of any per-cell OCR results that were
+collected during the `auto` probe.
+
+**Rationale:** The two filename shapes encode different kinds of
+information: `cell_` flags a per-cell failure on a sheet that *does*
+have labels, which is useful for debugging. Sheets that resolve to
+`labels=off` have no labeled-cell baseline against which a "failure"
+could be defined, so the prefix would be misleading. Nothing in the
+trigger or filter changes touches that distinction.
+
+## Design Decisions (Open)
+
+None. All open questions resolved as of 2026-05-06.
 
 ## Milestones
 
-To be defined once decisions are settled. Likely shape:
-
-1. Implement chosen auto-resolution trigger and slug shape filter.
-2. Add unit tests covering the new threshold semantics.
-3. Re-run reference fixtures, verify auto resolves to `off` for both
-   gophers and `on` for hyottoko.
-4. Resume Milestone 1.6.
+1. Implement the count-based auto-resolution trigger and the
+   length-3 slug shape filter in `src/sprite_unsheet/ocr.py`.
+2. Add unit tests covering: single-positive no longer flips, count
+   floor at the small-sheet boundary (`max(3, ...)`), count floor at
+   the large-sheet boundary (`10%`), and slug filter rejecting
+   sub-length-3 slugs at sanitize time.
+3. Re-run reference fixtures, verify `--labels=auto` resolves to
+   `off` for both gopher fixtures and `on` for hyottoko.
+4. Resume Milestone 1.6 (golden-file tests).
 
 ## Decision Log
 
 - 2026-05-06: Proposal created in `draft` status, surfaced during
   Milestone 1.6 attempt to verify that `gopher-01.png` auto-resolves to
   `labels=off`.
+- 2026-05-06: Auto-resolution trigger settled on a count-based floor
+  (Option A). Status advanced to `designing`. Concrete constants
+  deferred until the slug shape filter is settled, because culling
+  short noise slugs changes the count the floor must clear.
+- 2026-05-06: Slug shape filter settled on rejecting sanitized slugs
+  shorter than 3 characters (Option A, L=3). Filter applies inside
+  the slug-extraction path so count-time gating and per-cell label
+  assignment share the same predicate. Rejected all-digit-only
+  filtering (Option B) for catching only one of four gopher hits and
+  breaking numeric-label sheets.
+- 2026-05-06: Auto-resolution constants locked at
+  `>= max(3, ceil(0.10 * N_cells))`. Verified against fixtures: gophers
+  at 2 hits / 35 cells stay below the floor of 3.5; hyottoko at ~60
+  hits / 60 cells clears the floor of 6.
+- 2026-05-06: `--labels=off` filename treatment confirmed unchanged.
+  The `cell_` prefix continues to flag per-cell failures only on
+  sheets with `labels=on`; `labels=off` sheets keep the unprefixed
+  `r{r}c{c}.png` form.
+- 2026-05-06: All open questions resolved. Status advanced to `accepted`.
 
 ## References
 

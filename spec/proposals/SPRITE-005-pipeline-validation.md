@@ -1,21 +1,23 @@
 # SPRITE-005: Pipeline validation — golden-file tests and empirical review
 
-**Status:** draft
+**Status:** accepted
 **Created:** 2026-05-06
-**Updated:** 2026-05-06
+**Updated:** 2026-05-07
 
 ## Dependencies
 
-- SPRITE-002 (label-fraction detection misfires) — implemented
+- SPRITE-002 (label-fraction detection misfires) — accepted
 - SPRITE-003 (keying auto-detection misclassifies the gopher fixtures) —
-  implemented
+  accepted
 - SPRITE-004 (OCR auto-resolution flips on a single noise hit) —
-  implemented
+  accepted
 
 All three must be `implemented` before SPRITE-005 can move out of `draft`
-into design or schedule. The shape of the goldens depends on what those
-proposals decide (e.g., SPRITE-003's "synthetic alpha fixture vs.
-re-source the gophers" choice changes which fixture exercises the
+into design or schedule. Their designs are settled, so SPRITE-005's open
+questions can be resolved against those decisions in advance. The shape
+of the goldens still depends on the dependency proposals' settled
+decisions (e.g., SPRITE-003 chose "synthetic alpha-bearing fixture under
+`tests/fixtures/`", which determines which fixture exercises the
 alpha-pass branch end-to-end).
 
 ## Summary
@@ -68,58 +70,107 @@ re-listed here so a future implementer doesn't relitigate.
 ### Per-fixture test files
 
 Goldens split into one test file per fixture rather than one
-parametrized file: `tests/test_hyottoko_golden.py`,
-`tests/test_gopher_*_golden.py`, `tests/test_gopher_*_smoke.py` (exact
-naming depends on SPRITE-003's fixture decision). Helpers stay in
-`tests/golden_helpers.py`.
+parametrized file. Concrete file inventory (resolved 2026-05-07
+alongside the alpha-fixture and smoke-scope decisions below):
+
+- `tests/test_hyottoko_golden.py` — pixel-locked golden, labeled +
+  color branch.
+- `tests/test_gopher_01_golden.py` — pixel-locked golden, unlabeled +
+  color branch.
+- `tests/test_gopher_02_smoke.py` — schema-only smoke test, no per-cell
+  pixel locking.
+- `tests/test_synthetic_alpha_golden.py` — pixel-locked golden,
+  unlabeled + alpha branch, runs against the SPRITE-003 synthetic
+  fixture under `tests/fixtures/`.
+
+Helpers stay in `tests/golden_helpers.py`.
+
+### Alpha-pass branch fixture: synthetic, per SPRITE-003
+
+**Decision:** the alpha-pass pixel-locked golden runs against the
+SPRITE-003 synthetic fixture committed under `tests/fixtures/`, not
+against any real gopher. The real gopher fixtures cover only the color
+branch.
+
+**Rationale:** SPRITE-003 settled on Option 3 (synthetic
+alpha-bearing PNG, hand-built once with PIL, committed as static
+bytes). SPRITE-005 adopts that shape directly: re-sourcing the gophers
+was rejected upstream as a chicken-and-egg loop, and dropping the
+alpha-pass golden would leave the alpha branch without end-to-end
+regression coverage.
+
+### Smoke-test scope: schema-only on `gopher-02.png`
+
+**Decision:** the third reference fixture, `gopher-02.png`, gets a
+schema-only smoke test rather than another pixel-locked golden or no
+test at all. The smoke test asserts the pipeline runs to completion
+and produces a structurally valid manifest with the expected file
+count; it does not lock per-cell pixel digests.
+
+**Rationale:** with the synthetic fixture covering the alpha branch
+and `hyottoko.png` + `gopher-01.png` already pixel-locking the two
+color-branch variants, `gopher-02.png` adds no new code-path coverage.
+Pixel-locking it would double regeneration noise without catching a
+new class of regression. Dropping it entirely would leave a shipped
+reference fixture with no test coverage at all. A schema-only smoke
+catches structural regressions cheaply while leaving pixel-level
+diffs to the fixtures that exercise unique branches. This matches
+SPRITE-001's original two-pixel-locked-plus-one-smoke split, just
+re-indexed for the new fixture set.
+
+### Empirical review scope: hybrid (narrow exit, broad informal scan)
+
+**Decision:** the empirical review's formal exit criterion is the
+narrow SPRITE-001 §"Milestone 7" scope — inspect the deferred-decision
+cells (HOT/MIND BLOWN/COLD halos on color-keyed fixtures; DEAD skull
+bleed under 8-connectivity flood-fill) and file a follow-up proposal
+per visible regression. In addition, while the reviewer is already
+inspecting fixture output, they scan non-deferred cells and record any
+surprising artifact in a new "Empirical Review Notes" section in this
+proposal. Surprises that rise to the level of actual defects get
+escalated to follow-up proposals; minor artifacts stay as notes.
+
+**Rationale:** the goldens are committed before the empirical review
+runs, so the review is the last quality check before the locked
+output becomes the regression contract. A strict narrow scope would
+lock unreviewed pixels for every cell SPRITE-001 didn't pre-flag; a
+broad sweep would expand the milestone into open-ended artifact
+triage. The hybrid keeps the milestone's exit tightly bounded, makes
+the empirical pass actually inspect what gets locked, and provides an
+audit trail for future readers who want to know what the reviewer
+saw and chose not to escalate.
 
 ## Design Decisions (Open)
 
-### Which fixture exercises the alpha-pass branch end-to-end?
-
-Depends on SPRITE-003. If SPRITE-003 lands "re-source the gophers with
-real transparency", the alpha-pass golden runs against `gopher-01.png`
-under default flags, matching SPRITE-001's original testing strategy.
-If SPRITE-003 lands "add a synthetic alpha-bearing fixture under
-`tests/fixtures/`", the alpha-pass golden runs against the synthetic
-fixture and the gopher tests cover only the color branch. SPRITE-005
-adopts whichever shape SPRITE-003 settles on.
-
-### Should the smoke test cover all three reference fixtures or only the
-
-non-pixel-locked one?
-
-SPRITE-001 specified per-PNG digest goldens for two fixtures and a
-schema-only smoke test for the third. With one pixel-locked golden per
-code-path branch, the third fixture (`gopher-02.png`, second alpha-pass
-sheet) is the obvious smoke-test candidate. Confirm during
-implementation that this still makes sense after SPRITE-003 changes the
-fixture set.
-
-### How aggressive should the empirical review be in filing follow-ups?
-
-SPRITE-001's Milestone 7 specifies one follow-up proposal per visible
-regression on the deferred-decision cells (HOT/MIND BLOWN/COLD halos,
-DEAD skull bleed). Open question: should the review also check
-non-deferred cells for unexpected artifacts (e.g., feathering on cells
-SPRITE-001 didn't anticipate problems with), or stay narrowly scoped to
-the two deferrals?
+None.
 
 ## Milestones
 
-To be defined once the dependency proposals settle and the open
-questions above are resolved. Likely shape, mirroring the extracted
-Phase 1 milestones:
+Open questions are resolved; concrete milestone shape:
 
-1. Golden-file tests: pixel-locked goldens for the labeled+color branch
-   and the unlabeled+alpha branch (one fixture each), plus a smoke test
-   for the third reference fixture. Generate goldens via the existing
-   `--update-golden` mechanism; commit them under
-   `tests/goldens/<fixture-name>/`.
+1. Golden-file tests:
+   - Pixel-locked golden for `examples/hyottoko.png` (labeled + color).
+   - Pixel-locked golden for `examples/gopher-01.png` (unlabeled +
+     color).
+   - Pixel-locked golden for the SPRITE-003 synthetic fixture under
+     `tests/fixtures/` (unlabeled + alpha).
+   - Schema-only smoke test for `examples/gopher-02.png`.
+
+   Generate goldens via the existing `--update-golden` mechanism;
+   commit them under `tests/goldens/<fixture-name>/`.
 2. Empirical review: run the full pipeline against all reference
-   fixtures, inspect the deferred-decision cells (halos and bleed),
-   file follow-up proposals for any visible regression, record verdicts
-   in this proposal under a new "Empirical Review Notes" section.
+   fixtures, inspect the deferred-decision cells (HOT/MIND BLOWN/COLD
+   halos, DEAD skull bleed), file follow-up proposals for any visible
+   regression on those cells. Informally scan non-deferred cells and
+   record any surprising artifacts in a new "Empirical Review Notes"
+   section in this proposal; escalate to a follow-up proposal only if
+   the artifact rises to defect-level.
+
+This milestone is responsible for revisiting SPRITE-001's two
+deferred decisions: halo on color-keyed cells (HOT/MIND BLOWN/COLD)
+and foreground-on-foreground bleed under 8-connectivity flood-fill
+(DEAD skull). The "Empirical Review Notes" section is where those
+revisits are recorded.
 
 ## Decision Log
 
@@ -128,6 +179,27 @@ Phase 1 milestones:
   Milestone 1.6's first attempt surfaced defects (SPRITE-002, SPRITE-003,
   SPRITE-004) that this work depends on. Phase 1 closed as COMPLETE
   with milestones 1.1–1.5; SPRITE-001 marked `implemented`.
+- 2026-05-07: Corrected dependency status references from `implemented`
+  to `accepted`; SPRITE-002, SPRITE-003, and SPRITE-004 are accepted but
+  not yet implemented. Status advanced to `designing` to begin resolving
+  the open questions against settled dependency decisions.
+- 2026-05-07: Settled "alpha-pass branch fixture": adopt SPRITE-003's
+  synthetic alpha-bearing fixture under `tests/fixtures/`; real gophers
+  cover only the color branch.
+- 2026-05-07: Settled "smoke-test scope": `gopher-02.png` gets a
+  schema-only smoke test; `hyottoko.png` + `gopher-01.png` + the
+  synthetic fixture are pixel-locked.
+- 2026-05-07: Settled "empirical review scope": hybrid — narrow
+  (deferred cells only) is the milestone's formal exit; the reviewer
+  also informally scans non-deferred cells and records surprises in a
+  new "Empirical Review Notes" section, escalating only defect-level
+  findings to follow-up proposals.
+- 2026-05-07: All open questions resolved. Status advanced from
+  `designing` to `accepted` despite SPRITE-002/003/004 still being
+  `accepted` rather than `implemented`; the proposal's self-imposed
+  "deps must be implemented before leaving draft" gate was overridden
+  on user direction. Scheduling into a phase still requires those deps
+  to land first.
 
 ## References
 
