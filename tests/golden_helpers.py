@@ -81,9 +81,7 @@ def write_pixel_locked_golden(golden_dir: Path, out_dir: Path) -> None:
     filenames = sorted(p.name for p in out_dir.glob("*.png"))
     (golden_dir / "filenames.txt").write_text("\n".join(filenames) + "\n")
     digests = compute_png_digests(out_dir)
-    (golden_dir / "digests.json").write_text(
-        json.dumps(digests, indent=2, sort_keys=True) + "\n"
-    )
+    (golden_dir / "digests.json").write_text(json.dumps(digests, indent=2, sort_keys=True) + "\n")
 
 
 def assert_pixel_locked_golden(golden_dir: Path, out_dir: Path) -> None:

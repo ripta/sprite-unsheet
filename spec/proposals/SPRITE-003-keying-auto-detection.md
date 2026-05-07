@@ -50,7 +50,7 @@ for name in ['gopher-01.png', 'gopher-02.png', 'hyottoko.png']:
 
 Output (verified 2026-05-06):
 
-```
+```text
 gopher-01.png mode: RGBA alpha unique: [255]
 gopher-02.png mode: RGBA alpha unique: [255]
 hyottoko.png  mode: RGBA alpha unique: [255]

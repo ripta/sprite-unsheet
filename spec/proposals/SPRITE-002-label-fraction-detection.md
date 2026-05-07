@@ -1,6 +1,6 @@
 # SPRITE-002: Label-fraction detection misfires across reference fixtures
 
-**Status:** draft
+**Status:** accepted
 **Created:** 2026-05-06
 **Updated:** 2026-05-06
 
@@ -46,7 +46,7 @@ for name, rows, cols in [('hyottoko.png', 6, 10), ('gopher-01.png', 5, 7), ('gop
 
 Output (verified 2026-05-06):
 
-```
+```text
 hyottoko.png:   fraction=0.03125 confidence=0.89028 cell_h=128
 gopher-01.png:  fraction=0.47674 confidence=0.84218 cell_h=172
 gopher-02.png:  fraction=0.38953 confidence=0.82757 cell_h=172
@@ -89,45 +89,55 @@ it has no way to report "no band detected."
 
 ## Design Decisions (Settled)
 
-None yet. All decisions are open pending discussion.
-
-## Design Decisions (Open)
-
 ### How aggressive should the detector be?
 
-**Candidates:**
+**Decision:** Remove projective label-band detection. Always use the default
+fraction `0.22` unless `--label-fraction` is passed on the command line.
+`geometry.detect_label_fraction` and its tests are deleted; `cli.py` no longer
+calls it.
 
-1. **Replace the heuristic with the fallback by default; require explicit
-   `--label-fraction` to override.** Simplest. Works for the two reference
-   sheets (hyottoko at 0.22, gophers at any value since `--labels off`
-   skips the band). Costs auto-detection on future fixtures with novel
-   label-band sizes.
-2. **Tighten the confidence metric so the current detector returns
-   "weak" on these inputs.** Examples: require the peak gradient to be
-   `>= K * std(diffs)` (not median), require the peak's position to be
-   in a sane range like `[0.10, 0.40]` of cell height, require multiple
-   adjacent rows to agree on the same `peak_idx`. Keeps auto-detection
-   alive but adds parameters that themselves need tuning.
-3. **Replace the algorithm.** Detect the band by looking for a *constant
-   intensity zone* (background color) sandwiched between a glyph band
-   and a label band, rather than by gradient peak. Effectively a
-   2-class segmentation along the y-axis using Otsu on the row-mean
-   intensity. More principled but a much larger code change.
+**Rationale:** The detector reports high-confidence answers that are wrong on
+every reference fixture: hyottoko gets `0.03` against the true `0.22`, the
+gophers get `0.39` and `0.48` against "there is no band". On the current
+fixture set the detector produces zero correct outputs while introducing a
+failure mode invisible to the confidence-fallback gate. The fallback `0.22`
+already produces the right answer on the one labeled sheet, and the gophers'
+fraction does not matter because they resolve to `labels=off`. Removing
+detection eliminates ~50 lines, removes the high-confidence-wrong failure
+mode, and simplifies the auto-resolution flow without losing any value
+currently delivered. `--label-fraction` remains the escape hatch for sheets
+with non-22% bands. If novel band sizes become common, a structural
+segmentation detector can be filed as a follow-up proposal at that point,
+with more inputs to validate against. Supersedes SPRITE-001 §"Label-band
+split", which prescribed per-sheet projective detection with a 0.22
+fallback; now the fallback is the only path.
 
 ### Should `--labels=auto` use the detected fraction at all when not labeled?
 
-Today, even when auto-resolution lands on `labels=off`, the detector still
-runs to pick a fraction for the OCR-probing step. If detection is broken,
-auto's `off` decision can be made against the wrong band (which feeds back
-into SPRITE-004). One option here is to short-circuit: when `--labels=auto`
-and detection confidence is weak, skip OCR probing entirely and resolve to
-`off`.
+**Decision:** Moot under the previous decision. With detection removed,
+`--labels=auto` always uses `0.22` (or `--label-fraction` if set) for OCR
+probing, then makes the labeled-vs-unlabeled call from OCR confidence. There
+is no detection signal left to short-circuit on. Refining the OCR-side
+trigger to stop flipping to `labels=on` on a single noise hit is SPRITE-004's
+problem.
+
+**Rationale:** The original question only existed because detection produced
+a separate signal that auto could consult. Removing detection collapses the
+question.
 
 ### Failure mode: "no band detected"
 
-The current return type `(fraction, confidence)` cannot express "no band."
-A `None` return or a sentinel low-confidence value is needed if option 2
-or 3 above is taken.
+**Decision:** Moot under the previous decision. With detection removed there
+is no return type to extend — the band-fraction is a constant `0.22` (or the
+user-supplied override) and not the output of an analysis step.
+
+**Rationale:** This question only existed as a follow-on to options 2 or 3
+of the detector-aggressiveness question. Picking option 1 (fallback-only)
+removes the API surface that would have needed a "no band" sentinel.
+
+## Design Decisions (Open)
+
+None. All open questions resolved as of 2026-05-06.
 
 ## Milestones
 
@@ -139,6 +149,13 @@ flow, one for re-running the goldens.
 
 - 2026-05-06: Proposal created in `draft` status, surfaced during
   Milestone 1.6 attempt to lock golden output for `examples/hyottoko.png`.
+- 2026-05-06: Decided to remove projective label-band detection and always
+  use the default `0.22` (or `--label-fraction` if set). Supersedes
+  SPRITE-001 §"Label-band split". Status advanced to `designing`.
+- 2026-05-06: Auto-mode short-circuit and "no band detected" return-type
+  questions collapsed by the detector-removal decision; nothing left to
+  short-circuit on and no return type to extend.
+- 2026-05-06: All open questions resolved. Status advanced to `accepted`.
 
 ## References
 
