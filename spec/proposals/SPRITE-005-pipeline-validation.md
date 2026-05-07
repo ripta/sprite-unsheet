@@ -1,6 +1,6 @@
 # SPRITE-005: Pipeline validation — golden-file tests and empirical review
 
-**Status:** accepted
+**Status:** scheduled
 **Created:** 2026-05-06
 **Updated:** 2026-05-07
 
@@ -200,6 +200,11 @@ revisits are recorded.
   "deps must be implemented before leaving draft" gate was overridden
   on user direction. Scheduling into a phase still requires those deps
   to land first.
+- 2026-05-07: Scheduled into Phase 5 (`spec/phases/phase-5-golden-file-tests.md`,
+  golden-file tests) and Phase 6 (`spec/phases/phase-6-empirical-review.md`,
+  empirical review). Status advanced to `scheduled`. The proposal's two
+  milestones map one-to-one onto the two phases. Phases 5 and 6 still depend
+  on Phases 2, 3, and 4 landing first.
 
 ## References
 
