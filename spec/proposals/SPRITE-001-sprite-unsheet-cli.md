@@ -504,6 +504,14 @@ to the empirical-review milestone or to follow-up proposals.
 - 2026-05-05: Status advanced to `scheduled`; promoted to Phase 1
   (`spec/phases/phase-1-sprite-unsheet-cli.md`) as a single phase with
   seven milestones mirroring the proposal's milestone list.
+- 2026-05-06: Milestone 1.6 (golden-file tests) attempt surfaced three
+  empirical defects against the reference fixtures, captured as follow-up
+  proposals SPRITE-002 (label-fraction detection misfires on hyottoko and
+  the gophers), SPRITE-003 (gopher fixtures ship as RGBA-uniform-alpha,
+  not non-uniform alpha as this proposal assumed), and SPRITE-004 (OCR
+  auto-resolution flips on a single above-threshold noise hit). Phase 1
+  Milestone 1.6 is paused pending those proposals; Milestone 1.7's
+  empirical-review scope is unchanged.
 
 ## References
 
