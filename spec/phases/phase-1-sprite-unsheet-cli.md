@@ -1,20 +1,19 @@
 # Phase 1: sprite-unsheet CLI
 
 **Goal**: Ship the `sprite-unsheet` CLI end-to-end against the three reference sheets.
-**Status**: IN PROGRESS
+**Status**: COMPLETE
 **Complexity**: HIGH
 **Dependencies**: None
 
 ## Scope
 
-Implements: SPRITE-001 in full.
+Implements: SPRITE-001 milestones 1–5.
 
-This phase carries SPRITE-001 from an empty repo to a working CLI plus
-golden-file coverage and an empirical review of the deferred decisions. It is
-intentionally one phase rather than several: the work decomposes cleanly into
-the seven milestones inherited from the proposal, and each milestone is small
-enough that splitting across phases would add tracking overhead without
-isolating any meaningful risk.
+This phase carried SPRITE-001 from an empty repo to a working CLI that
+slices, masks, OCRs, and emits a manifest against the three reference
+sheets. SPRITE-001's milestones 6 (golden-file tests) and 7 (empirical
+review) were originally part of this phase but were extracted to
+SPRITE-005 mid-phase; see "Extracted work" below.
 
 ## Problem Statement
 
@@ -23,23 +22,37 @@ labeled (`hyottoko.png`) and sometimes alpha-keyed and unlabeled
 (`gopher-01.png`, `gopher-02.png`). Downstream use needs each glyph as an
 individual transparent PNG with a meaningful filename, plus a manifest. Doing
 this by hand is tedious and error-prone. SPRITE-001 specifies a single CLI
-that handles both styles via mode auto-detection; this phase implements it.
+that handles both styles via mode auto-detection; this phase implements its
+slicing/masking/OCR/manifest pipeline. Pipeline validation (goldens,
+empirical review) lives in SPRITE-005.
 
 ## Design Decisions
 
-All design decisions are settled in SPRITE-001. This phase does not make new
-ones; if implementation surfaces an unsettled question, stop and revisit the
-proposal rather than deciding inline.
+All design decisions are settled in SPRITE-001. This phase did not make
+new ones; SPRITE-001's two deferred decisions (halo / anti-aliasing on
+`keying=color` cells; foreground-on-foreground bleed under 8-connectivity
+flood-fill) were originally scoped to be revisited in Milestone 1.7, and
+now ride along with SPRITE-005's empirical-review milestone.
 
-Two deferrals from SPRITE-001 are revisited in Milestone 1.7:
+## Extracted work
 
-- Halo / anti-aliasing on `keying=color` cells. Cells under inspection: HOT
-  flame, MIND BLOWN cloud, COLD snowflake on `hyottoko.png`.
-- Foreground-on-foreground bleed under 8-connectivity flood-fill with
-  `--bg-tolerance=24`. Cell under inspection: DEAD skull on `hyottoko.png`.
+Milestones 1.6 (golden-file tests) and 1.7 (empirical review) were
+extracted to SPRITE-005 partway through the phase. The trigger: a first
+attempt at the goldens against the reference fixtures surfaced three
+empirical defects in the resolution stages — captured as SPRITE-002
+(label-fraction detection misfires), SPRITE-003 (reference fixtures
+ship without the non-uniform alpha SPRITE-001 assumed), and SPRITE-004
+(OCR auto-resolution flips on a single noise hit). Locking the broken
+output as goldens, or forcing explicit flags to dodge the auto paths,
+both undercut what the goldens were meant to assert. SPRITE-005
+recombines the golden-file work and the empirical review into a single
+follow-up proposal that depends on the three defect proposals being
+implemented first.
 
-For each visible regression, the milestone files a follow-up proposal naming
-the chosen mitigation; nothing is silently absorbed into this phase.
+Reusable test scaffolding from the goldens attempt is left in place for
+SPRITE-005 to pick up: `tests/conftest.py` ships an `--update-golden`
+pytest flag and a session-scoped fixture, and `tests/golden_helpers.py`
+holds the CLI runner, manifest normalization, and digest helpers.
 
 ## Milestones
 
@@ -50,8 +63,6 @@ the chosen mitigation; nothing is silently absorbed into this phase.
 | 1.3 | Alpha masking and keying | DONE |
 | 1.4 | OCR and label handling | DONE |
 | 1.5 | Manifest and end-to-end orchestration | DONE |
-| 1.6 | Golden-file tests | NOT STARTED |
-| 1.7 | Empirical review and follow-ups | NOT STARTED |
 
 ### Milestone 1.1: Project scaffolding
 
@@ -242,67 +253,6 @@ Tasks:
 - Run `make fmt lint test`.
 - Mark milestone `DONE` in tracking artifacts.
 
-### Milestone 1.6: Golden-file tests
-
-Lock the pipeline output against the reference sheets per
-`practices/testing.md`.
-
-Tasks:
-
-- Add an `update-golden` mechanism: a pytest flag (e.g.,
-  `--update-golden`) wired through `conftest.py`, or a
-  `SPRITE_UNSHEET_UPDATE_GOLDEN=1` env var. Pick one and document it in
-  the test file's module docstring.
-- Lay out goldens under `tests/goldens/<fixture-name>/`:
-  - `manifest.json` (with `source.sha256` normalized to a placeholder),
-  - `filenames.txt` (sorted list of output PNG filenames),
-  - per-cell PNG byte digests in a single `digests.json` keyed by filename.
-- Pixel-locked test for `examples/hyottoko.png` (10 cols × 6 rows,
-  resolves to `labels=on` + `keying=color`):
-  - assert filenames match,
-  - assert manifest matches (sha256 placeholder normalized),
-  - assert per-PNG sha256 digests match.
-- Pixel-locked test for `examples/gopher-01.png` (7 cols × 5 rows, resolves
-  to `labels=off` + `keying=alpha`): same three assertions.
-- Smoke test for `examples/gopher-02.png` (7 cols × 5 rows): assert cell
-  count is 35 and manifest schema validates; no per-PNG digests.
-- All three tests use `typer.testing.CliRunner` and run the CLI in a
-  pytest `tmp_path` directory.
-- Generate the goldens once via the update-golden mechanism; commit them.
-- Run `make test`; confirm all pass on a clean checkout.
-- Mark milestone `DONE` in tracking artifacts.
-
-### Milestone 1.7: Empirical review and follow-ups
-
-Revisit the deferred decisions from SPRITE-001 against real output. Decide
-nothing inline; file follow-up proposals for any visible regression.
-
-Tasks:
-
-- Run the full pipeline against all three reference inputs and review the
-  goldens.
-- Halo inspection on `hyottoko.png`: open `hot_r*c*.png`,
-  `mindblown_r*c*.png` (or whatever the sanitized slug resolves to for the
-  cloud cell), and `cold_r*c*.png`. Look for visible halos around
-  translucent / near-background foreground.
-- Foreground-bleed inspection on `hyottoko.png`: open the DEAD skull cell.
-  Look for chunks of the near-white glyph eaten away by the corner
-  flood-fill via near-black anti-aliased pixels.
-- For each visible regression, file a new proposal (`SPRITE-002`,
-  `SPRITE-003`, ...) capturing:
-  - the observed defect with cell coordinates and a screenshot reference,
-  - the candidate mitigations from SPRITE-001's deferred-decision sections,
-  - the chosen mitigation and rationale.
-- Record the review outcome in this phase document under a new
-  `## Empirical Review Notes` section: cell-by-cell verdict, plus any
-  follow-up proposal IDs filed.
-- Update SPRITE-001's status to `implemented` in
-  `spec/proposals/SPRITE-001-sprite-unsheet-cli.md` and in
-  `spec/proposals/index.md`.
-- Update phase status to `COMPLETE` in this document and in
-  `spec/phases/index.md`.
-- Mark milestone `DONE`.
-
 ## Tracking Artifacts
 
 This phase touches the following tracking artifacts; updates are part of the
@@ -310,30 +260,26 @@ work, not an afterthought.
 
 - `spec/phases/index.md` — phase row goes from `PLANNED` → `IN PROGRESS` at
   Milestone 1.1 start, progress increments per milestone, status flips to
-  `COMPLETE` at Milestone 1.7 end.
+  `COMPLETE` when all milestones in this phase are done.
 - `spec/phases/phase-1-sprite-unsheet-cli.md` (this file) — milestone
   statuses kept in sync with `index.md`.
-- `spec/proposals/SPRITE-001-sprite-unsheet-cli.md` — status flips from
-  `scheduled` to `implemented` at Milestone 1.7 end; decision log gets an
-  entry with the date.
+- `spec/proposals/SPRITE-001-sprite-unsheet-cli.md` — status flips to
+  `implemented` at phase close; decision log gets entries documenting the
+  extracted milestones and the carve-out.
 - `spec/proposals/index.md` — SPRITE-001 status column matches the proposal
   document.
 
 ## Acceptance Criteria
 
-- [ ] `uv run sprite-unsheet --help` lists every flag from SPRITE-001 with
+- [x] `uv run sprite-unsheet --help` lists every flag from SPRITE-001 with
       sensible help text.
-- [ ] `make fmt lint test` passes on a clean checkout.
-- [ ] `examples/hyottoko.png` produces 60 PNGs plus `manifest.json` with
-      labels populated where confidence permits and `cell_r{r}c{c}.png`
-      fallbacks where it does not.
-- [ ] `examples/gopher-01.png` and `examples/gopher-02.png` each produce 35
-      PNGs plus `manifest.json` with coord-only filenames
-      (`r{r}c{c}.png`).
-- [ ] All three reference sheets have committed goldens; the pixel-locked
-      pair (`hyottoko.png`, `gopher-01.png`) asserts manifest + per-PNG
-      digests.
-- [ ] Empirical review notes are recorded in this phase document; any
-      visible regression has a filed follow-up proposal.
-- [ ] SPRITE-001 status is `implemented` and the proposal index reflects
+- [x] `make fmt lint test` passes on a clean checkout.
+- [x] `examples/hyottoko.png` produces 60 PNGs plus `manifest.json`. Slug
+      quality and label-band correctness are tracked in SPRITE-002 /
+      SPRITE-004 and validated by SPRITE-005.
+- [x] `examples/gopher-01.png` and `examples/gopher-02.png` each produce 35
+      PNGs plus `manifest.json`. Spurious labeled-mode resolution on these
+      fixtures is tracked in SPRITE-003 / SPRITE-004 and validated by
+      SPRITE-005.
+- [x] SPRITE-001 status is `implemented` and the proposal index reflects
       it.

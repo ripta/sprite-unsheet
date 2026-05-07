@@ -1,8 +1,8 @@
 # SPRITE-001: Sprite sheet slicing CLI
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-05
-**Updated:** 2026-05-05
+**Updated:** 2026-05-06
 
 ## Dependencies
 
@@ -509,9 +509,16 @@ to the empirical-review milestone or to follow-up proposals.
   proposals SPRITE-002 (label-fraction detection misfires on hyottoko and
   the gophers), SPRITE-003 (gopher fixtures ship as RGBA-uniform-alpha,
   not non-uniform alpha as this proposal assumed), and SPRITE-004 (OCR
-  auto-resolution flips on a single above-threshold noise hit). Phase 1
-  Milestone 1.6 is paused pending those proposals; Milestone 1.7's
-  empirical-review scope is unchanged.
+  auto-resolution flips on a single above-threshold noise hit).
+- 2026-05-06: Milestones 6 (golden-file tests) and 7 (empirical review)
+  extracted to a new proposal, SPRITE-005, which depends on SPRITE-002,
+  SPRITE-003, and SPRITE-004 being implemented first. The body of this
+  proposal is left intact as historical record; SPRITE-005 is the
+  authoritative spec for the extracted work going forward.
+- 2026-05-06: Status advanced to `implemented`. Phase 1 closed as
+  COMPLETE with milestones 1.1–1.5 done; the extracted milestones live
+  in SPRITE-005 and will be implemented in a future phase once their
+  dependencies land.
 
 ## References
 
