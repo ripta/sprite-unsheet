@@ -156,7 +156,8 @@ flow, one for re-running the goldens.
   questions collapsed by the detector-removal decision; nothing left to
   short-circuit on and no return type to extend.
 - 2026-05-06: All open questions resolved. Status advanced to `accepted`.
-- 2026-05-07: Scheduled into Phase 2 (`spec/phases/phase-2-remove-label-band-detection.md`). Status advanced to `scheduled`.
+- 2026-05-07: Scheduled into Phase 2 (`spec/phases/phase-2-remove-label-band-detection.md`). Status advanced to
+  `scheduled`.
 
 ## References
 

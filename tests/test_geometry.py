@@ -6,7 +6,6 @@ from PIL import Image
 
 from sprite_unsheet.errors import SliceError
 from sprite_unsheet.geometry import (
-    detect_label_fraction,
     slice_cells,
     split_label_band,
 )
@@ -102,53 +101,3 @@ def test_split_label_band_one_pixel_cell() -> None:
 def test_split_label_band_rejects_bad_fraction(fraction: float) -> None:
     with pytest.raises(SliceError):
         split_label_band(_blank(10, 10), fraction)
-
-
-def _synthetic_labeled_sheet(
-    rows: int, cols: int, cell_w: int, cell_h: int, label_fraction: float
-) -> Image.Image:
-    """Build a sheet where each cell has a glyph region, a dark gap, and a bright label strip."""
-    width = cell_w * cols
-    height = cell_h * rows
-    array = np.zeros((height, width), dtype=np.uint8)
-
-    label_h = round(cell_h * label_fraction)
-    gap_h = max(1, label_h // 4)
-    glyph_bottom = cell_h - label_h
-    gap_top = glyph_bottom - gap_h
-
-    for r in range(rows):
-        y0 = r * cell_h
-        glyph_band_top = y0
-        glyph_band_bot = y0 + gap_top
-        gap_band_bot = y0 + glyph_bottom
-        label_band_bot = y0 + cell_h
-        array[glyph_band_top:glyph_band_bot, :] = 128
-        array[glyph_band_bot:gap_band_bot, :] = 0
-        array[gap_band_bot:label_band_bot, :] = 240
-
-    return Image.fromarray(array, mode="L")
-
-
-@pytest.mark.parametrize("planted", [0.20, 0.22, 0.30])
-def test_detect_label_fraction_clear_gap(planted: float) -> None:
-    sheet = _synthetic_labeled_sheet(rows=6, cols=10, cell_w=80, cell_h=128, label_fraction=planted)
-    fraction, confidence = detect_label_fraction(sheet, rows=6, cols=10)
-    assert abs(fraction - planted) <= 0.05
-    assert confidence >= 0.5
-
-
-def test_detect_label_fraction_uniform_signal() -> None:
-    sheet = Image.new("L", (1000, 600), color=128)
-    _, confidence = detect_label_fraction(sheet, rows=6, cols=10)
-    assert confidence < 0.5
-
-
-def test_detect_label_fraction_rejects_bad_grid() -> None:
-    sheet = _blank(100, 100)
-    with pytest.raises(SliceError):
-        detect_label_fraction(sheet, rows=0, cols=10)
-    with pytest.raises(SliceError):
-        detect_label_fraction(sheet, rows=10, cols=0)
-    with pytest.raises(SliceError):
-        detect_label_fraction(_blank(3, 3), rows=5, cols=5)

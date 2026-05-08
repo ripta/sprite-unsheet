@@ -156,7 +156,9 @@ under Angle 3:
   remains the override. No warning channel, no third resolution path.
 - 2026-05-06: Status advanced to `accepted`; ready for scheduling into a
   phase.
-- 2026-05-07: Scheduled into Phase 4 (`spec/phases/phase-4-synthetic-alpha-fixture.md`). Status advanced to `scheduled`. The pixel-locked golden against the synthetic fixture is carried by Phase 5 (SPRITE-005); Phase 4 only ships the fixture and the testing-strategy doc update.
+- 2026-05-07: Scheduled into Phase 4 (`spec/phases/phase-4-synthetic-alpha-fixture.md`). Status advanced to `scheduled`.
+  The pixel-locked golden against the synthetic fixture is carried by Phase 5 (SPRITE-005); Phase 4 only ships the
+  fixture and the testing-strategy doc update.
 
 ## References
 

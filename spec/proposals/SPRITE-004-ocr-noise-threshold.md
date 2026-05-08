@@ -210,7 +210,9 @@ None. All open questions resolved as of 2026-05-06.
   sheets with `labels=on`; `labels=off` sheets keep the unprefixed
   `r{r}c{c}.png` form.
 - 2026-05-06: All open questions resolved. Status advanced to `accepted`.
-- 2026-05-07: Scheduled into Phase 3 (`spec/phases/phase-3-ocr-count-floor.md`). Status advanced to `scheduled`. Phase 3 sequences after Phase 2 (SPRITE-002) so the OCR strip is sane before retuning the auto-resolution trigger against fixture noise.
+- 2026-05-07: Scheduled into Phase 3 (`spec/phases/phase-3-ocr-count-floor.md`). Status advanced to `scheduled`. Phase 3
+  sequences after Phase 2 (SPRITE-002) so the OCR strip is sane before retuning the auto-resolution trigger against
+  fixture noise.
 
 ## References
 
