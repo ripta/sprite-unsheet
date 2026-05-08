@@ -36,6 +36,7 @@ def _exploding_cells() -> Iterator[tuple[int, int, Image.Image]]:
         ("", None),
         ("   ", None),
         ("!!! ??? ...", None),
+        ("PO", None),
         ("Hello", "hello"),
         ("HOT", "hot"),
         ("MIND BLOWN", "mindblown"),
@@ -71,19 +72,79 @@ def test_resolve_labels_mode_auto_all_below_threshold(monkeypatch: pytest.Monkey
     assert cache is None
 
 
-def test_resolve_labels_mode_auto_one_above_threshold(monkeypatch: pytest.MonkeyPatch) -> None:
-    scripted = iter([("noise", 10), ("HAPPY", 92), ("", 0)])
+def test_resolve_labels_mode_auto_short_slug_does_not_trigger(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    scripted = iter([("PO", 84), ("noise", 10), ("", 0)])
     monkeypatch.setattr(ocr, "run_ocr", lambda _band: next(scripted))
 
     cells = [(0, 0, _blank_band()), (0, 1, _blank_band()), (1, 0, _blank_band())]
     mode, cache = resolve_labels_mode(cells, "auto", min_confidence=60)
 
+    assert mode == "off"
+    assert cache is None
+
+
+def test_resolve_labels_mode_auto_small_sheet_below_floor(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 10 cells: floor = max(3, ceil(0.10 * 10)) = 3. Two qualifying hits stays below.
+    scripted_results = [("hot", 80), ("happy", 75), *([("", 0)] * 8)]
+    scripted = iter(scripted_results)
+    monkeypatch.setattr(ocr, "run_ocr", lambda _band: next(scripted))
+
+    cells = [(i // 5, i % 5, _blank_band()) for i in range(10)]
+    mode, cache = resolve_labels_mode(cells, "auto", min_confidence=60)
+
+    assert mode == "off"
+    assert cache is None
+
+
+def test_resolve_labels_mode_auto_small_sheet_at_floor(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 10 cells: floor = max(3, ceil(0.10 * 10)) = 3. Three qualifying hits flips to on.
+    scripted_results = [("hot", 80), ("happy", 75), ("mind", 90), *([("", 0)] * 7)]
+    scripted = iter(scripted_results)
+    monkeypatch.setattr(ocr, "run_ocr", lambda _band: next(scripted))
+
+    cells = [(i // 5, i % 5, _blank_band()) for i in range(10)]
+    mode, cache = resolve_labels_mode(cells, "auto", min_confidence=60)
+
     assert mode == "on"
-    assert cache == {
-        (0, 0): ("noise", 10),
-        (0, 1): ("HAPPY", 92),
-        (1, 0): ("", 0),
-    }
+    assert cache is not None
+    assert len(cache) == 10
+
+
+def test_resolve_labels_mode_auto_large_sheet_below_floor(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 60 cells: floor = max(3, ceil(0.10 * 60)) = 6. Five qualifying hits stays below.
+    scripted_results = [("hot", 80)] * 5 + [("", 0)] * 55
+    scripted = iter(scripted_results)
+    monkeypatch.setattr(ocr, "run_ocr", lambda _band: next(scripted))
+
+    cells = [(i // 10, i % 10, _blank_band()) for i in range(60)]
+    mode, cache = resolve_labels_mode(cells, "auto", min_confidence=60)
+
+    assert mode == "off"
+    assert cache is None
+
+
+def test_resolve_labels_mode_auto_large_sheet_at_floor(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    # 60 cells: floor = max(3, ceil(0.10 * 60)) = 6. Six qualifying hits flips to on.
+    scripted_results = [("hot", 80)] * 6 + [("", 0)] * 54
+    scripted = iter(scripted_results)
+    monkeypatch.setattr(ocr, "run_ocr", lambda _band: next(scripted))
+
+    cells = [(i // 10, i % 10, _blank_band()) for i in range(60)]
+    mode, cache = resolve_labels_mode(cells, "auto", min_confidence=60)
+
+    assert mode == "on"
+    assert cache is not None
+    assert len(cache) == 60
 
 
 def test_resolve_labels_mode_rejects_unknown_mode() -> None:

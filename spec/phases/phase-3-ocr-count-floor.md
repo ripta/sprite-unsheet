@@ -26,7 +26,7 @@ slugs shorter than 3 characters; off-path filenames unchanged). This phase imple
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 3.1 | Implement count-based trigger and slug shape filter in `ocr.py` | DONE |
-| 3.2 | Unit tests for the new trigger and filter | NOT STARTED |
+| 3.2 | Unit tests for the new trigger and filter | DONE |
 | 3.3 | Verify auto-resolution against reference fixtures | NOT STARTED |
 
 ### Milestone 3.1: Implement count-based trigger and slug shape filter
