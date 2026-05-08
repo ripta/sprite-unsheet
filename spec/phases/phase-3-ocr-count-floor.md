@@ -1,8 +1,8 @@
 # Phase 3: Count-based OCR auto-resolution and slug shape filter
 
 **Goal**: Replace the single-positive auto-resolution trigger with a count floor and reject sub-length-3 slugs so noise
-hits stop flipping unlabeled sheets to labeled. **Status**: PLANNED **Complexity**: LOW **Dependencies**: Phase 1, Phase
-2
+hits stop flipping unlabeled sheets to labeled. **Status**: IN PROGRESS **Complexity**: LOW **Dependencies**: Phase 1,
+Phase 2
 
 ## Scope
 
@@ -25,7 +25,7 @@ slugs shorter than 3 characters; off-path filenames unchanged). This phase imple
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 3.1 | Implement count-based trigger and slug shape filter in `ocr.py` | NOT STARTED |
+| 3.1 | Implement count-based trigger and slug shape filter in `ocr.py` | DONE |
 | 3.2 | Unit tests for the new trigger and filter | NOT STARTED |
 | 3.3 | Verify auto-resolution against reference fixtures | NOT STARTED |
 

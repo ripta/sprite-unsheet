@@ -1,5 +1,6 @@
 """Tesseract invocation, label sanitization, confidence handling."""
 
+import math
 import re
 from collections.abc import Iterable
 from typing import Literal
@@ -13,6 +14,9 @@ LabelsMode = Literal["auto", "on", "off"]
 ResolvedLabelsMode = Literal["on", "off"]
 
 _SLUG_RE = re.compile(r"[a-z0-9]+")
+_MIN_SLUG_LENGTH = 3
+_AUTO_LABEL_COUNT_FLOOR = 3
+_AUTO_LABEL_FRACTION_FLOOR = 0.10
 
 
 def run_ocr(label_band: Image.Image) -> tuple[str, int]:
@@ -58,13 +62,17 @@ def run_ocr(label_band: Image.Image) -> tuple[str, int]:
 def sanitize_label(raw_text: str) -> str | None:
     """Lowercase and strip to `[a-z0-9]+`, joining matches with no separator.
 
-    Returns `None` when the input contains no alphanumeric characters
-    (empty string, punctuation-only, whitespace-only).
+    Returns `None` when the input contains no alphanumeric characters or when
+    the sanitized slug is shorter than three characters; the length floor
+    applies uniformly under `--labels=on` and `--labels=auto`.
     """
     matches = _SLUG_RE.findall(raw_text.lower())
     if not matches:
         return None
-    return "".join(matches)
+    slug = "".join(matches)
+    if len(slug) < _MIN_SLUG_LENGTH:
+        return None
+    return slug
 
 
 def resolve_labels_mode(
@@ -77,9 +85,13 @@ def resolve_labels_mode(
     `"on"` and `"off"` short-circuit without iterating; the per-cell
     OCR pass runs in the main pipeline. `"auto"` OCRs every input cell
     once, builds a `(row, col) → (raw_text, confidence)` cache, and
-    resolves to `"on"` with the cache when any cell crosses
-    `min_confidence`. Otherwise it resolves to `"off"` and discards
-    the cache.
+    resolves to `"on"` with the cache when the count of cells whose
+    confidence meets `min_confidence` *and* whose sanitized slug
+    survives the shape filter is at least
+    `max(_AUTO_LABEL_COUNT_FLOOR, ceil(_AUTO_LABEL_FRACTION_FLOOR * N_cells))`.
+    Otherwise it resolves to `"off"` and discards the cache. The
+    count-time predicate matches per-cell label assignment, so a
+    too-short slug never contributes to the trigger.
     """
     if requested == "on":
         return "on", None
@@ -89,13 +101,19 @@ def resolve_labels_mode(
         raise OCRError(f"unknown labels mode: {requested!r}")
 
     cache: dict[tuple[int, int], tuple[str, int]] = {}
-    any_above = False
+    count_above_threshold = 0
+    n_cells = 0
     for row, col, band in cells_with_label_band:
+        n_cells += 1
         text, conf = run_ocr(band)
         cache[(row, col)] = (text, conf)
-        if conf >= min_confidence:
-            any_above = True
+        if conf >= min_confidence and sanitize_label(text) is not None:
+            count_above_threshold += 1
 
-    if any_above:
+    floor = max(
+        _AUTO_LABEL_COUNT_FLOOR,
+        math.ceil(_AUTO_LABEL_FRACTION_FLOOR * n_cells),
+    )
+    if count_above_threshold >= floor:
         return "on", cache
     return "off", None

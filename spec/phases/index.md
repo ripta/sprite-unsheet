@@ -9,7 +9,7 @@ phase status changes.
 |-------|----------|-------------|--------|----------|
 | [1](phase-1-sprite-unsheet-cli.md) | SPRITE-001 | sprite-unsheet CLI | COMPLETE | 5/5 |
 | [2](phase-2-remove-label-band-detection.md) | SPRITE-002 | Remove projective label-band detection | COMPLETE | 2/2 |
-| [3](phase-3-ocr-count-floor.md) | SPRITE-004 | Count-based OCR auto-resolution + slug shape filter | PLANNED | 0/3 |
+| [3](phase-3-ocr-count-floor.md) | SPRITE-004 | Count-based OCR auto-resolution + slug shape filter | IN PROGRESS | 1/3 |
 | [4](phase-4-synthetic-alpha-fixture.md) | SPRITE-003 | Synthetic alpha-bearing fixture | PLANNED | 0/2 |
 | [5](phase-5-golden-file-tests.md) | SPRITE-005 | Golden-file tests | PLANNED | 0/4 |
 | [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | PLANNED | 0/2 |
