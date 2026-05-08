@@ -1,6 +1,6 @@
 # SPRITE-002: Label-fraction detection misfires across reference fixtures
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-06
 **Updated:** 2026-05-07
 
@@ -158,6 +158,8 @@ flow, one for re-running the goldens.
 - 2026-05-06: All open questions resolved. Status advanced to `accepted`.
 - 2026-05-07: Scheduled into Phase 2 (`spec/phases/phase-2-remove-label-band-detection.md`). Status advanced to
   `scheduled`.
+- 2026-05-07: Phase 2 complete. `geometry.detect_label_fraction` and its tests are gone; `cli.py` uses the constant
+  `_DEFAULT_LABEL_FRACTION = 0.22` unless `--label-fraction` overrides. Status advanced to `implemented`.
 
 ## References
 

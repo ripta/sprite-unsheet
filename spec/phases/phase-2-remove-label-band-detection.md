@@ -1,7 +1,7 @@
 # Phase 2: Remove projective label-band detection
 
 **Goal**: Replace `geometry.detect_label_fraction` with a constant default so labeled-band sizing stops producing
-high-confidence wrong answers. **Status**: PLANNED **Complexity**: LOW **Dependencies**: Phase 1
+high-confidence wrong answers. **Status**: COMPLETE **Complexity**: LOW **Dependencies**: Phase 1
 
 ## Scope
 
@@ -23,7 +23,7 @@ All design decisions settled in SPRITE-002. This phase implements them; no new d
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 2.1 | Remove `geometry.detect_label_fraction` and its unit tests | DONE |
-| 2.2 | Update CLI orchestration to use the constant default | NOT STARTED |
+| 2.2 | Update CLI orchestration to use the constant default | DONE |
 
 ### Milestone 2.1: Remove `geometry.detect_label_fraction` and its unit tests
 
@@ -57,7 +57,7 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] `geometry.detect_label_fraction` no longer exists in the codebase.
-- [ ] `cli.py` no longer references projective detection; the label fraction is `--label-fraction` if set, else `0.22`.
-- [ ] `make fmt lint test` passes.
-- [ ] SPRITE-002 status is `implemented` and the proposal index reflects it.
+- [x] `geometry.detect_label_fraction` no longer exists in the codebase.
+- [x] `cli.py` no longer references projective detection; the label fraction is `--label-fraction` if set, else `0.22`.
+- [x] `make fmt lint test` passes.
+- [x] SPRITE-002 status is `implemented` and the proposal index reflects it.

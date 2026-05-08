@@ -25,8 +25,7 @@ class KeyingMode(StrEnum):
     alpha = "alpha"
 
 
-_LABEL_FRACTION_FALLBACK = 0.22
-_LABEL_FRACTION_CONFIDENCE = 0.5
+_DEFAULT_LABEL_FRACTION = 0.22
 
 
 @app.command()
@@ -158,10 +157,7 @@ def main(
     if label_fraction is not None:
         resolved_fraction: float | None = label_fraction
     elif fraction_needed:
-        detected, confidence = geometry.detect_label_fraction(sheet_image, rows, cols)
-        resolved_fraction = (
-            detected if confidence >= _LABEL_FRACTION_CONFIDENCE else _LABEL_FRACTION_FALLBACK
-        )
+        resolved_fraction = _DEFAULT_LABEL_FRACTION
     else:
         resolved_fraction = None
 
