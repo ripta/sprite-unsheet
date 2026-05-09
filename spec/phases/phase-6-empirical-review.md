@@ -1,7 +1,7 @@
 # Phase 6: Empirical review
 
 **Goal**: Inspect the deferred-decision cells against the locked goldens, scan non-deferred cells for surprises, and
-file follow-up proposals for any defect-level findings. **Status**: IN PROGRESS **Complexity**: LOW **Dependencies**:
+file follow-up proposals for any defect-level findings. **Status**: COMPLETE **Complexity**: LOW **Dependencies**:
 Phase 5
 
 ## Scope
@@ -26,7 +26,7 @@ defect-level findings to follow-up proposals). This phase carries them out.
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 6.1 | Inspect deferred-decision cells; record findings | DONE |
-| 6.2 | File follow-up proposals for defect-level findings | NOT STARTED |
+| 6.2 | File follow-up proposals for defect-level findings | DONE |
 
 ### Milestone 6.1: Inspect deferred-decision cells; record findings
 
@@ -62,8 +62,8 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] Each SPRITE-001 deferred-decision cell has been inspected and a finding recorded.
-- [ ] SPRITE-005 has an "Empirical Review Notes" section with deferred-cell findings and any non-deferred surprises.
-- [ ] Each defect-level finding has a corresponding follow-up proposal filed; if none, the audit trail says so
+- [x] Each SPRITE-001 deferred-decision cell has been inspected and a finding recorded.
+- [x] SPRITE-005 has an "Empirical Review Notes" section with deferred-cell findings and any non-deferred surprises.
+- [x] Each defect-level finding has a corresponding follow-up proposal filed; if none, the audit trail says so
   explicitly.
-- [ ] SPRITE-005 status is `implemented` and the proposal index reflects it.
+- [x] SPRITE-005 status is `implemented` and the proposal index reflects it.

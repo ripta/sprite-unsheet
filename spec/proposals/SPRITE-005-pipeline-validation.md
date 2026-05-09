@@ -1,8 +1,8 @@
 # SPRITE-005: Pipeline validation — golden-file tests and empirical review
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-06
-**Updated:** 2026-05-08
+**Updated:** 2026-05-09
 
 ## Dependencies
 
@@ -228,16 +228,21 @@ risk" deferral.
 
 ### Escalations
 
-To be filed in Milestone 6.2. One follow-up proposal is expected, covering
-the foreground-bleed defect class (HOT, GRINNING, LAUGHING, STAR-EYES).
-The other observations above stay in this section as notes unless raised
-to defect-level by Milestone 6.2.
+[SPRITE-006](SPRITE-006-foreground-bleed-defect.md) — corner flood-fill
+bleeds into foreground on cells with bright non-red highlights. Filed
+2026-05-09 under Phase 6 Milestone 6.2; covers the foreground-bleed
+defect class as a whole (HOT `r4c0`, GRINNING `r0c3`, LAUGHING `r0c5`,
+STAR-EYES `r5c2`). The three candidate mitigations from SPRITE-001
+§"Foreground-on-foreground risk" carry forward as open design questions
+on the new proposal; selection is not part of this milestone. The other
+observations in §"Non-deferred surprises" remain notes unless raised to
+defect-level by a future review.
 
 ## Milestones
 
 Open questions are resolved; concrete milestone shape:
 
-1. Golden-file tests:
+1. Golden-file tests (complete 2026-05-08):
    - Pixel-locked golden for `examples/hyottoko.png` (labeled + color).
    - Pixel-locked golden for `examples/gopher-01.png` (unlabeled +
      color).
@@ -247,9 +252,9 @@ Open questions are resolved; concrete milestone shape:
 
    Generate goldens via the existing `--update-golden` mechanism;
    commit them under `tests/goldens/<fixture-name>/`.
-2. Empirical review: run the full pipeline against all reference
-   fixtures, inspect the deferred-decision cells (HOT/MIND BLOWN/COLD
-   halos, DEAD skull bleed), file follow-up proposals for any visible
+2. Empirical review (complete 2026-05-09): run the full pipeline against all
+   reference fixtures, inspect the deferred-decision cells (HOT/MIND BLOWN/
+   COLD halos, DEAD skull bleed), file follow-up proposals for any visible
    regression on those cells. Informally scan non-deferred cells and
    record any surprising artifacts in a new "Empirical Review Notes"
    section in this proposal; escalate to a follow-up proposal only if
@@ -259,7 +264,8 @@ This milestone is responsible for revisiting SPRITE-001's two
 deferred decisions: halo on color-keyed cells (HOT/MIND BLOWN/COLD)
 and foreground-on-foreground bleed under 8-connectivity flood-fill
 (DEAD skull). The "Empirical Review Notes" section is where those
-revisits are recorded.
+revisits are recorded; the foreground-bleed escalation is filed as
+SPRITE-006.
 
 ## Decision Log
 
@@ -328,6 +334,11 @@ revisits are recorded.
   r5c2) that surfaced during the informal scan; the follow-up proposal
   in Milestone 6.2 covers the class as a whole. SPRITE-005 stays
   `scheduled` until Milestone 6.2 closes Phase 6.
+- 2026-05-09: Phase 6 milestone 6.2 landed and Phase 6 closed COMPLETE.
+  SPRITE-006 filed in `draft` status to capture the foreground-bleed
+  defect class (HOT, GRINNING, LAUGHING, STAR-EYES); cross-referenced
+  from §"Empirical Review Notes" → "### Escalations". Status advanced
+  to `implemented`.
 
 ## References
 
