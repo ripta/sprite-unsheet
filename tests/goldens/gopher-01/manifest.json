@@ -1,0 +1,399 @@
+{
+  "source": {
+    "path": "gopher-01.png",
+    "sha256": "<sha256>"
+  },
+  "grid": {
+    "rows": 5,
+    "cols": 7
+  },
+  "labels": "off",
+  "keying": "color",
+  "cells": [
+    {
+      "file": "r0c0.png",
+      "row": 0,
+      "col": 0,
+      "source_bbox": [
+        0,
+        0,
+        172,
+        172
+      ]
+    },
+    {
+      "file": "r0c1.png",
+      "row": 0,
+      "col": 1,
+      "source_bbox": [
+        172,
+        0,
+        345,
+        172
+      ]
+    },
+    {
+      "file": "r0c2.png",
+      "row": 0,
+      "col": 2,
+      "source_bbox": [
+        345,
+        0,
+        518,
+        172
+      ]
+    },
+    {
+      "file": "r0c3.png",
+      "row": 0,
+      "col": 3,
+      "source_bbox": [
+        518,
+        0,
+        691,
+        172
+      ]
+    },
+    {
+      "file": "r0c4.png",
+      "row": 0,
+      "col": 4,
+      "source_bbox": [
+        691,
+        0,
+        864,
+        172
+      ]
+    },
+    {
+      "file": "r0c5.png",
+      "row": 0,
+      "col": 5,
+      "source_bbox": [
+        864,
+        0,
+        1037,
+        172
+      ]
+    },
+    {
+      "file": "r0c6.png",
+      "row": 0,
+      "col": 6,
+      "source_bbox": [
+        1037,
+        0,
+        1210,
+        172
+      ]
+    },
+    {
+      "file": "r1c0.png",
+      "row": 1,
+      "col": 0,
+      "source_bbox": [
+        0,
+        172,
+        172,
+        345
+      ]
+    },
+    {
+      "file": "r1c1.png",
+      "row": 1,
+      "col": 1,
+      "source_bbox": [
+        172,
+        172,
+        345,
+        345
+      ]
+    },
+    {
+      "file": "r1c2.png",
+      "row": 1,
+      "col": 2,
+      "source_bbox": [
+        345,
+        172,
+        518,
+        345
+      ]
+    },
+    {
+      "file": "r1c3.png",
+      "row": 1,
+      "col": 3,
+      "source_bbox": [
+        518,
+        172,
+        691,
+        345
+      ]
+    },
+    {
+      "file": "r1c4.png",
+      "row": 1,
+      "col": 4,
+      "source_bbox": [
+        691,
+        172,
+        864,
+        345
+      ]
+    },
+    {
+      "file": "r1c5.png",
+      "row": 1,
+      "col": 5,
+      "source_bbox": [
+        864,
+        172,
+        1037,
+        345
+      ]
+    },
+    {
+      "file": "r1c6.png",
+      "row": 1,
+      "col": 6,
+      "source_bbox": [
+        1037,
+        172,
+        1210,
+        345
+      ]
+    },
+    {
+      "file": "r2c0.png",
+      "row": 2,
+      "col": 0,
+      "source_bbox": [
+        0,
+        345,
+        172,
+        518
+      ]
+    },
+    {
+      "file": "r2c1.png",
+      "row": 2,
+      "col": 1,
+      "source_bbox": [
+        172,
+        345,
+        345,
+        518
+      ]
+    },
+    {
+      "file": "r2c2.png",
+      "row": 2,
+      "col": 2,
+      "source_bbox": [
+        345,
+        345,
+        518,
+        518
+      ]
+    },
+    {
+      "file": "r2c3.png",
+      "row": 2,
+      "col": 3,
+      "source_bbox": [
+        518,
+        345,
+        691,
+        518
+      ]
+    },
+    {
+      "file": "r2c4.png",
+      "row": 2,
+      "col": 4,
+      "source_bbox": [
+        691,
+        345,
+        864,
+        518
+      ]
+    },
+    {
+      "file": "r2c5.png",
+      "row": 2,
+      "col": 5,
+      "source_bbox": [
+        864,
+        345,
+        1037,
+        518
+      ]
+    },
+    {
+      "file": "r2c6.png",
+      "row": 2,
+      "col": 6,
+      "source_bbox": [
+        1037,
+        345,
+        1210,
+        518
+      ]
+    },
+    {
+      "file": "r3c0.png",
+      "row": 3,
+      "col": 0,
+      "source_bbox": [
+        0,
+        518,
+        172,
+        691
+      ]
+    },
+    {
+      "file": "r3c1.png",
+      "row": 3,
+      "col": 1,
+      "source_bbox": [
+        172,
+        518,
+        345,
+        691
+      ]
+    },
+    {
+      "file": "r3c2.png",
+      "row": 3,
+      "col": 2,
+      "source_bbox": [
+        345,
+        518,
+        518,
+        691
+      ]
+    },
+    {
+      "file": "r3c3.png",
+      "row": 3,
+      "col": 3,
+      "source_bbox": [
+        518,
+        518,
+        691,
+        691
+      ]
+    },
+    {
+      "file": "r3c4.png",
+      "row": 3,
+      "col": 4,
+      "source_bbox": [
+        691,
+        518,
+        864,
+        691
+      ]
+    },
+    {
+      "file": "r3c5.png",
+      "row": 3,
+      "col": 5,
+      "source_bbox": [
+        864,
+        518,
+        1037,
+        691
+      ]
+    },
+    {
+      "file": "r3c6.png",
+      "row": 3,
+      "col": 6,
+      "source_bbox": [
+        1037,
+        518,
+        1210,
+        691
+      ]
+    },
+    {
+      "file": "r4c0.png",
+      "row": 4,
+      "col": 0,
+      "source_bbox": [
+        0,
+        691,
+        172,
+        864
+      ]
+    },
+    {
+      "file": "r4c1.png",
+      "row": 4,
+      "col": 1,
+      "source_bbox": [
+        172,
+        691,
+        345,
+        864
+      ]
+    },
+    {
+      "file": "r4c2.png",
+      "row": 4,
+      "col": 2,
+      "source_bbox": [
+        345,
+        691,
+        518,
+        864
+      ]
+    },
+    {
+      "file": "r4c3.png",
+      "row": 4,
+      "col": 3,
+      "source_bbox": [
+        518,
+        691,
+        691,
+        864
+      ]
+    },
+    {
+      "file": "r4c4.png",
+      "row": 4,
+      "col": 4,
+      "source_bbox": [
+        691,
+        691,
+        864,
+        864
+      ]
+    },
+    {
+      "file": "r4c5.png",
+      "row": 4,
+      "col": 5,
+      "source_bbox": [
+        864,
+        691,
+        1037,
+        864
+      ]
+    },
+    {
+      "file": "r4c6.png",
+      "row": 4,
+      "col": 6,
+      "source_bbox": [
+        1037,
+        691,
+        1210,
+        864
+      ]
+    }
+  ]
+}

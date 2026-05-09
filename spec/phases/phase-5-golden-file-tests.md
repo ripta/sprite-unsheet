@@ -27,7 +27,7 @@ asserted separately; reuse existing scaffolding). This phase implements them.
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 5.1 | Pixel-locked golden for `hyottoko.png` (labeled + color) | DONE |
-| 5.2 | Pixel-locked golden for `gopher-01.png` (unlabeled + color) | NOT STARTED |
+| 5.2 | Pixel-locked golden for `gopher-01.png` (unlabeled + color) | DONE |
 | 5.3 | Pixel-locked golden for the synthetic alpha fixture (unlabeled + alpha) | NOT STARTED |
 | 5.4 | Schema-only smoke test for `gopher-02.png` | NOT STARTED |
 

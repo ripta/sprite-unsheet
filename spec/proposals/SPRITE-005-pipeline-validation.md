@@ -210,6 +210,10 @@ revisits are recorded.
   `tests/goldens/hyottoko/` via `tests/test_hyottoko_golden.py`. Phase 5
   status advanced to IN PROGRESS; SPRITE-005 stays `scheduled` until
   Phases 5 and 6 both close.
+- 2026-05-08: Phase 5 milestone 5.2 landed: pixel-locked golden for
+  `examples/gopher-01.png` (unlabeled + color branch) committed under
+  `tests/goldens/gopher-01/` via `tests/test_gopher_01_golden.py`. Phase 5
+  progress 1/4 → 2/4; SPRITE-005 stays `scheduled`.
 
 ## References
 
