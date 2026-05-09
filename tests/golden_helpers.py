@@ -12,6 +12,7 @@ from sprite_unsheet.cli import app
 
 GOLDENS_ROOT = Path(__file__).parent / "goldens"
 EXAMPLES_ROOT = Path(__file__).parent.parent / "examples"
+FIXTURES_ROOT = Path(__file__).parent / "fixtures"
 SHA256_PLACEHOLDER = "<sha256>"
 
 _SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -23,11 +24,12 @@ def run_cli(
     rows: int,
     cols: int,
     extra_args: tuple[str, ...] = (),
+    fixture_root: Path = EXAMPLES_ROOT,
 ) -> Path:
     """Invoke the sprite-unsheet CLI against a reference fixture; return the output dir."""
     out_dir = tmp_path / "out"
     args = [
-        str(EXAMPLES_ROOT / fixture_name),
+        str(fixture_root / fixture_name),
         "--rows",
         str(rows),
         "--cols",

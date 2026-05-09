@@ -1,0 +1,58 @@
+{
+  "source": {
+    "path": "synth-alpha-2x2.png",
+    "sha256": "<sha256>"
+  },
+  "grid": {
+    "rows": 2,
+    "cols": 2
+  },
+  "labels": "off",
+  "keying": "alpha",
+  "cells": [
+    {
+      "file": "r0c0.png",
+      "row": 0,
+      "col": 0,
+      "source_bbox": [
+        0,
+        0,
+        64,
+        64
+      ]
+    },
+    {
+      "file": "r0c1.png",
+      "row": 0,
+      "col": 1,
+      "source_bbox": [
+        64,
+        0,
+        128,
+        64
+      ]
+    },
+    {
+      "file": "r1c0.png",
+      "row": 1,
+      "col": 0,
+      "source_bbox": [
+        0,
+        64,
+        64,
+        128
+      ]
+    },
+    {
+      "file": "r1c1.png",
+      "row": 1,
+      "col": 1,
+      "source_bbox": [
+        64,
+        64,
+        128,
+        128
+      ]
+    }
+  ]
+}

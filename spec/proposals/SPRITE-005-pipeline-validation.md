@@ -214,6 +214,13 @@ revisits are recorded.
   `examples/gopher-01.png` (unlabeled + color branch) committed under
   `tests/goldens/gopher-01/` via `tests/test_gopher_01_golden.py`. Phase 5
   progress 1/4 → 2/4; SPRITE-005 stays `scheduled`.
+- 2026-05-08: Phase 5 milestone 5.3 landed: pixel-locked golden for the
+  synthetic alpha fixture `tests/fixtures/synth-alpha-2x2.png` (unlabeled +
+  alpha branch) committed under `tests/goldens/synth-alpha-2x2/` via
+  `tests/test_synthetic_alpha_golden.py`. `tests/golden_helpers.py` gained a
+  `FIXTURES_ROOT` constant and `run_cli` gained an optional `fixture_root`
+  parameter so the helper resolves fixtures from either `examples/` or
+  `tests/fixtures/`. Phase 5 progress 2/4 → 3/4; SPRITE-005 stays `scheduled`.
 
 ## References
 
