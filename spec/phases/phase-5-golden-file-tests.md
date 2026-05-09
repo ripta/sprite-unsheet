@@ -1,7 +1,7 @@
 # Phase 5: Golden-file tests
 
 **Goal**: Lock pipeline output against the reference fixtures and the synthetic alpha fixture as committed goldens.
-**Status**: IN PROGRESS
+**Status**: COMPLETE
 **Complexity**: MEDIUM
 **Dependencies**: Phase 1, Phase 2, Phase 3, Phase 4
 
@@ -29,7 +29,7 @@ asserted separately; reuse existing scaffolding). This phase implements them.
 | 5.1 | Pixel-locked golden for `hyottoko.png` (labeled + color) | DONE |
 | 5.2 | Pixel-locked golden for `gopher-01.png` (unlabeled + color) | DONE |
 | 5.3 | Pixel-locked golden for the synthetic alpha fixture (unlabeled + alpha) | DONE |
-| 5.4 | Schema-only smoke test for `gopher-02.png` | NOT STARTED |
+| 5.4 | Schema-only smoke test for `gopher-02.png` | DONE |
 
 ### Milestone 5.1: Pixel-locked golden for `hyottoko.png`
 
@@ -78,6 +78,6 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] Pixel-locked goldens exist and pass for `hyottoko.png`, `gopher-01.png`, and the synthetic alpha fixture.
-- [ ] A schema-only smoke test exists and passes for `gopher-02.png`.
-- [ ] `make test` passes without `--update-golden`.
+- [x] Pixel-locked goldens exist and pass for `hyottoko.png`, `gopher-01.png`, and the synthetic alpha fixture.
+- [x] A schema-only smoke test exists and passes for `gopher-02.png`.
+- [x] `make test` passes without `--update-golden`.

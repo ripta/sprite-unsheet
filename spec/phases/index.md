@@ -11,5 +11,5 @@ phase status changes.
 | [2](phase-2-remove-label-band-detection.md) | SPRITE-002 | Remove projective label-band detection | COMPLETE | 2/2 |
 | [3](phase-3-ocr-count-floor.md) | SPRITE-004 | Count-based OCR auto-resolution + slug shape filter | COMPLETE | 3/3 |
 | [4](phase-4-synthetic-alpha-fixture.md) | SPRITE-003 | Synthetic alpha-bearing fixture | COMPLETE | 2/2 |
-| [5](phase-5-golden-file-tests.md) | SPRITE-005 | Golden-file tests | IN PROGRESS | 3/4 |
+| [5](phase-5-golden-file-tests.md) | SPRITE-005 | Golden-file tests | COMPLETE | 4/4 |
 | [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | PLANNED | 0/2 |

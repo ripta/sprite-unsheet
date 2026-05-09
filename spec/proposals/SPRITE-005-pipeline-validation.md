@@ -221,6 +221,13 @@ revisits are recorded.
   `FIXTURES_ROOT` constant and `run_cli` gained an optional `fixture_root`
   parameter so the helper resolves fixtures from either `examples/` or
   `tests/fixtures/`. Phase 5 progress 2/4 → 3/4; SPRITE-005 stays `scheduled`.
+- 2026-05-08: Phase 5 milestone 5.4 landed: schema-only smoke test for
+  `examples/gopher-02.png` via `tests/test_gopher_02_smoke.py`. The test
+  asserts 35 PNGs plus `manifest.json`, the manifest's top-level keys, the
+  `source`/`grid` shapes, and that `cells` is a list of 35 entries with the
+  expected per-cell keys; no per-cell pixel digests, matching the
+  schema-only scope. Phase 5 progress 3/4 → 4/4; phase status flipped to
+  COMPLETE. SPRITE-005 stays `scheduled` until Phase 6 also closes.
 
 ## References
 
