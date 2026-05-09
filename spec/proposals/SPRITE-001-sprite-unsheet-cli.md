@@ -2,7 +2,7 @@
 
 **Status:** implemented
 **Created:** 2026-05-05
-**Updated:** 2026-05-06
+**Updated:** 2026-05-08
 
 ## Dependencies
 
@@ -372,11 +372,23 @@ state.
 ### Testing strategy
 
 **Decision:** pytest via `uv run pytest`, using `typer.testing.CliRunner`.
-Two tiers of fixtures:
+Two tiers of fixtures, with one pixel-locked golden per code-path branch:
 
-Pixel-locked goldens — exercised on `examples/hyottoko.png` (10 cols × 6
-rows, labels=on + keying=color path) and `examples/gopher-01.png` (7 cols ×
-5 rows, labels=off + keying=alpha path). For each, tests assert:
+Pixel-locked goldens — exercised on three fixtures, one per branch:
+
+- `examples/hyottoko.png` (10 cols × 6 rows) covers the labeled +
+  `keying=color` path.
+- `examples/gopher-01.png` (7 cols × 5 rows) covers the unlabeled +
+  `keying=color` path. The original assumption that this fixture exercised
+  the alpha branch was wrong; both gopher fixtures ship as RGBA with
+  alpha=255 everywhere and resolve to `color` under auto. See SPRITE-003.
+- A synthetic alpha-bearing fixture under `tests/fixtures/`, hand-built
+  once with PIL and committed as static bytes, covers the unlabeled +
+  `keying=alpha` path. See SPRITE-003 for the rationale on why the alpha
+  branch is exercised by a synthetic fixture rather than a re-sourced
+  gopher.
+
+For each pixel-locked golden, tests assert:
 
 - The expected list of label slugs (or coord-only filenames in the no-label
   case) is produced.
@@ -388,16 +400,19 @@ Smoke fixture — `examples/gopher-02.png` (7 cols × 5 rows) runs end-to-end
 and asserts the expected cell count and manifest validity, without per-pixel
 digest checks.
 
-Note that all three reference fixtures have non-divisible grid dimensions on
-at least one axis; the floor-style cell-boundary math in the pipeline is
-exercised by every golden run.
+All three reference fixtures (`hyottoko.png`, `gopher-01.png`,
+`gopher-02.png`) have non-divisible grid dimensions on at least one axis,
+so the floor-style cell-boundary math in the pipeline is exercised by every
+real-fixture run. The synthetic alpha fixture's grid is chosen freely and
+is not required to be non-divisible; it exists to lock the alpha branch,
+not to exercise boundary math.
 
 **Rationale:** Matches `practices/testing.md` (golden file tests, table-driven
-cases). One pixel-locked sheet per branch (color-keyed labeled / alpha-pass
-unlabeled) covers both code paths without redundant golden maintenance.
-The second gopher sheet as a smoke test catches sheet-style regressions
-where the pipeline fails on slightly different content, cheaply and without
-accumulating golden churn.
+cases). One pixel-locked sheet per branch (labeled + color / unlabeled +
+color / unlabeled + alpha) covers all three code paths without redundant
+golden maintenance. The second gopher sheet as a smoke test catches
+sheet-style regressions where the pipeline fails on slightly different
+content, cheaply and without accumulating golden churn.
 
 ## Design Decisions (Open)
 
@@ -519,6 +534,14 @@ to the empirical-review milestone or to follow-up proposals.
   COMPLETE with milestones 1.1–1.5 done; the extracted milestones live
   in SPRITE-005 and will be implemented in a future phase once their
   dependencies land.
+- 2026-05-08: Testing-strategy section updated to reflect the fixture
+  split settled by SPRITE-003. The original assignment of
+  `gopher-01.png` to the `keying=alpha` pixel-locked golden is
+  superseded: all three real fixtures ship as RGBA with alpha=255
+  everywhere, so `gopher-01.png` covers unlabeled + color and the
+  alpha branch is covered by a synthetic alpha-bearing PNG committed
+  under `tests/fixtures/`. SPRITE-001 stays `implemented`; this is a
+  doc edit only.
 
 ## References
 

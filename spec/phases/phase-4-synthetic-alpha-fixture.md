@@ -1,7 +1,7 @@
 # Phase 4: Synthetic alpha-bearing fixture
 
 **Goal**: Commit a synthetic alpha-bearing PNG under `tests/fixtures/` so the alpha-pass keying branch has end-to-end
-fixture coverage that the real gophers can't provide. **Status**: IN PROGRESS **Complexity**: LOW **Dependencies**:
+fixture coverage that the real gophers can't provide. **Status**: COMPLETE **Complexity**: LOW **Dependencies**:
 Phase 1
 
 ## Scope
@@ -25,7 +25,7 @@ All design decisions settled in SPRITE-003. The auto heuristic is unchanged; thi
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 4.1 | Add synthetic alpha-bearing fixture under `tests/fixtures/` | DONE |
-| 4.2 | Update SPRITE-001 testing-strategy notes to reflect the fixture split | NOT STARTED |
+| 4.2 | Update SPRITE-001 testing-strategy notes to reflect the fixture split | DONE |
 
 ### Milestone 4.1: Add synthetic alpha-bearing fixture under `tests/fixtures/`
 
@@ -59,8 +59,8 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] A new file under `tests/fixtures/` is a valid RGBA PNG with non-uniform alpha that the pipeline auto-resolves to
+- [x] A new file under `tests/fixtures/` is a valid RGBA PNG with non-uniform alpha that the pipeline auto-resolves to
   `keying=alpha`.
-- [ ] SPRITE-001's testing-strategy section reflects the new fixture split with a Decision Log entry.
-- [ ] `make fmt lint test` passes.
-- [ ] SPRITE-003 status is `implemented` and the proposal index reflects it.
+- [x] SPRITE-001's testing-strategy section reflects the new fixture split with a Decision Log entry.
+- [x] `make fmt lint test` passes.
+- [x] SPRITE-003 status is `implemented` and the proposal index reflects it.
