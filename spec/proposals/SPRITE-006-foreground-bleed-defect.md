@@ -1,6 +1,6 @@
 # SPRITE-006: Corner flood-fill bleeds into foreground on cells with bright non-red highlights
 
-**Status:** accepted
+**Status:** scheduled
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -174,10 +174,16 @@ None.
 
 ## Milestones
 
-To be defined once the mitigation is selected. Likely shape: one milestone
-for the mask change, one for regenerating the affected goldens, one to
-update SPRITE-001's "Foreground-on-foreground risk" deferral note with the
-chosen mitigation.
+Scheduled into [Phase 7](../phases/phase-7-foreground-bleed-mitigation.md).
+Three milestones, mirrored 1:1 from the phase document:
+
+1. Apply Tier 1 (4-connectivity); verify against fixtures; regenerate
+   goldens.
+2. Apply Tier 2 (tighten `--bg-tolerance` default; candidates `16` then
+   `12`) only if Tier 1 acceptance is not met. If both tiers fail, stop
+   the phase and file a follow-up proposal covering Options 3 and 4.
+3. Update SPRITE-001 §"Foreground-on-foreground risk" deferral note with
+   the chosen mitigation; advance SPRITE-006 to `implemented`.
 
 ## Decision Log
 
@@ -196,6 +202,13 @@ chosen mitigation.
   ready for scheduling into a phase. ADR not warranted: the change is
   local to `masking.flood_fill_mask` and reversible by flag flip plus
   golden regeneration.
+- 2026-05-09: Status advanced to `scheduled`. Promoted to
+  [Phase 7](../phases/phase-7-foreground-bleed-mitigation.md)
+  (`spec/phases/phase-7-foreground-bleed-mitigation.md`) as a single phase
+  with three milestones mirroring the proposal's milestone list. Single
+  phase rather than splitting Tier 1 / Tier 2 across phases, because
+  Tier 2 is conditional on Tier 1's empirical verification — a separate
+  Tier 2 phase would risk being a phantom phase that never runs.
 
 ## References
 

@@ -9,7 +9,7 @@ Design proposals for `sprite-unsheet`. Numbered sequentially as `SPRITE-NNN`; nu
 | [SPRITE-003](SPRITE-003-keying-auto-detection.md) | Keying auto-detection misclassifies the gopher fixtures | implemented |
 | [SPRITE-004](SPRITE-004-ocr-noise-threshold.md) | OCR auto-resolution flips on a single noise hit | implemented |
 | [SPRITE-005](SPRITE-005-pipeline-validation.md) | Pipeline validation: golden-file tests and empirical review | implemented |
-| [SPRITE-006](SPRITE-006-foreground-bleed-defect.md) | Corner flood-fill bleeds into foreground on cells with bright non-red highlights | accepted |
+| [SPRITE-006](SPRITE-006-foreground-bleed-defect.md) | Corner flood-fill bleeds into foreground on cells with bright non-red highlights | scheduled |
 
 ## Active dependency graph
 
