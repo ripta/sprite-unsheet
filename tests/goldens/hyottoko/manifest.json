@@ -1,0 +1,735 @@
+{
+  "source": {
+    "path": "hyottoko.png",
+    "sha256": "<sha256>"
+  },
+  "grid": {
+    "rows": 6,
+    "cols": 10
+  },
+  "labels": "on",
+  "keying": "color",
+  "label_fraction": 0.22,
+  "cells": [
+    {
+      "file": "cell_r0c0.png",
+      "row": 0,
+      "col": 0,
+      "source_bbox": [
+        0,
+        0,
+        140,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c1.png",
+      "row": 0,
+      "col": 1,
+      "source_bbox": [
+        140,
+        0,
+        281,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c2.png",
+      "row": 0,
+      "col": 2,
+      "source_bbox": [
+        281,
+        0,
+        422,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c3.png",
+      "row": 0,
+      "col": 3,
+      "source_bbox": [
+        422,
+        0,
+        563,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c4.png",
+      "row": 0,
+      "col": 4,
+      "source_bbox": [
+        563,
+        0,
+        704,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c5.png",
+      "row": 0,
+      "col": 5,
+      "source_bbox": [
+        704,
+        0,
+        844,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c6.png",
+      "row": 0,
+      "col": 6,
+      "source_bbox": [
+        844,
+        0,
+        985,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c7.png",
+      "row": 0,
+      "col": 7,
+      "source_bbox": [
+        985,
+        0,
+        1126,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c8.png",
+      "row": 0,
+      "col": 8,
+      "source_bbox": [
+        1126,
+        0,
+        1267,
+        128
+      ]
+    },
+    {
+      "file": "cell_r0c9.png",
+      "row": 0,
+      "col": 9,
+      "source_bbox": [
+        1267,
+        0,
+        1408,
+        128
+      ]
+    },
+    {
+      "file": "cell_r1c0.png",
+      "row": 1,
+      "col": 0,
+      "source_bbox": [
+        0,
+        128,
+        140,
+        256
+      ]
+    },
+    {
+      "file": "piaa_r1c1.png",
+      "row": 1,
+      "col": 1,
+      "source_bbox": [
+        140,
+        128,
+        281,
+        256
+      ],
+      "label": "piaa",
+      "label_confidence": 61
+    },
+    {
+      "file": "clpce_r1c2.png",
+      "row": 1,
+      "col": 2,
+      "source_bbox": [
+        281,
+        128,
+        422,
+        256
+      ],
+      "label": "clpce",
+      "label_confidence": 60
+    },
+    {
+      "file": "cell_r1c3.png",
+      "row": 1,
+      "col": 3,
+      "source_bbox": [
+        422,
+        128,
+        563,
+        256
+      ]
+    },
+    {
+      "file": "cell_r1c4.png",
+      "row": 1,
+      "col": 4,
+      "source_bbox": [
+        563,
+        128,
+        704,
+        256
+      ]
+    },
+    {
+      "file": "cell_r1c5.png",
+      "row": 1,
+      "col": 5,
+      "source_bbox": [
+        704,
+        128,
+        844,
+        256
+      ]
+    },
+    {
+      "file": "cell_r1c6.png",
+      "row": 1,
+      "col": 6,
+      "source_bbox": [
+        844,
+        128,
+        985,
+        256
+      ]
+    },
+    {
+      "file": "cell_r1c7.png",
+      "row": 1,
+      "col": 7,
+      "source_bbox": [
+        985,
+        128,
+        1126,
+        256
+      ]
+    },
+    {
+      "file": "cell_r1c8.png",
+      "row": 1,
+      "col": 8,
+      "source_bbox": [
+        1126,
+        128,
+        1267,
+        256
+      ]
+    },
+    {
+      "file": "cell_r1c9.png",
+      "row": 1,
+      "col": 9,
+      "source_bbox": [
+        1267,
+        128,
+        1408,
+        256
+      ]
+    },
+    {
+      "file": "cell_r2c0.png",
+      "row": 2,
+      "col": 0,
+      "source_bbox": [
+        0,
+        256,
+        140,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c1.png",
+      "row": 2,
+      "col": 1,
+      "source_bbox": [
+        140,
+        256,
+        281,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c2.png",
+      "row": 2,
+      "col": 2,
+      "source_bbox": [
+        281,
+        256,
+        422,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c3.png",
+      "row": 2,
+      "col": 3,
+      "source_bbox": [
+        422,
+        256,
+        563,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c4.png",
+      "row": 2,
+      "col": 4,
+      "source_bbox": [
+        563,
+        256,
+        704,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c5.png",
+      "row": 2,
+      "col": 5,
+      "source_bbox": [
+        704,
+        256,
+        844,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c6.png",
+      "row": 2,
+      "col": 6,
+      "source_bbox": [
+        844,
+        256,
+        985,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c7.png",
+      "row": 2,
+      "col": 7,
+      "source_bbox": [
+        985,
+        256,
+        1126,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c8.png",
+      "row": 2,
+      "col": 8,
+      "source_bbox": [
+        1126,
+        256,
+        1267,
+        384
+      ]
+    },
+    {
+      "file": "cell_r2c9.png",
+      "row": 2,
+      "col": 9,
+      "source_bbox": [
+        1267,
+        256,
+        1408,
+        384
+      ]
+    },
+    {
+      "file": "sad_r3c0.png",
+      "row": 3,
+      "col": 0,
+      "source_bbox": [
+        0,
+        384,
+        140,
+        512
+      ],
+      "label": "sad",
+      "label_confidence": 61
+    },
+    {
+      "file": "crying_r3c1.png",
+      "row": 3,
+      "col": 1,
+      "source_bbox": [
+        140,
+        384,
+        281,
+        512
+      ],
+      "label": "crying",
+      "label_confidence": 95
+    },
+    {
+      "file": "sobbing_r3c2.png",
+      "row": 3,
+      "col": 2,
+      "source_bbox": [
+        281,
+        384,
+        422,
+        512
+      ],
+      "label": "sobbing",
+      "label_confidence": 92
+    },
+    {
+      "file": "pensive_r3c3.png",
+      "row": 3,
+      "col": 3,
+      "source_bbox": [
+        422,
+        384,
+        563,
+        512
+      ],
+      "label": "pensive",
+      "label_confidence": 91
+    },
+    {
+      "file": "disappointed_r3c4.png",
+      "row": 3,
+      "col": 4,
+      "source_bbox": [
+        563,
+        384,
+        704,
+        512
+      ],
+      "label": "disappointed",
+      "label_confidence": 96
+    },
+    {
+      "file": "nervous_r3c5.png",
+      "row": 3,
+      "col": 5,
+      "source_bbox": [
+        704,
+        384,
+        844,
+        512
+      ],
+      "label": "nervous",
+      "label_confidence": 96
+    },
+    {
+      "file": "scared_r3c6.png",
+      "row": 3,
+      "col": 6,
+      "source_bbox": [
+        844,
+        384,
+        985,
+        512
+      ],
+      "label": "scared",
+      "label_confidence": 96
+    },
+    {
+      "file": "worried_r3c7.png",
+      "row": 3,
+      "col": 7,
+      "source_bbox": [
+        985,
+        384,
+        1126,
+        512
+      ],
+      "label": "worried",
+      "label_confidence": 85
+    },
+    {
+      "file": "confused_r3c8.png",
+      "row": 3,
+      "col": 8,
+      "source_bbox": [
+        1126,
+        384,
+        1267,
+        512
+      ],
+      "label": "confused",
+      "label_confidence": 96
+    },
+    {
+      "file": "thinked_r3c9.png",
+      "row": 3,
+      "col": 9,
+      "source_bbox": [
+        1267,
+        384,
+        1408,
+        512
+      ],
+      "label": "thinked",
+      "label_confidence": 92
+    },
+    {
+      "file": "hot_r4c0.png",
+      "row": 4,
+      "col": 0,
+      "source_bbox": [
+        0,
+        512,
+        140,
+        640
+      ],
+      "label": "hot",
+      "label_confidence": 95
+    },
+    {
+      "file": "cell_r4c1.png",
+      "row": 4,
+      "col": 1,
+      "source_bbox": [
+        140,
+        512,
+        281,
+        640
+      ]
+    },
+    {
+      "file": "sick_r4c2.png",
+      "row": 4,
+      "col": 2,
+      "source_bbox": [
+        281,
+        512,
+        422,
+        640
+      ],
+      "label": "sick",
+      "label_confidence": 96
+    },
+    {
+      "file": "tired_r4c3.png",
+      "row": 4,
+      "col": 3,
+      "source_bbox": [
+        422,
+        512,
+        563,
+        640
+      ],
+      "label": "tired",
+      "label_confidence": 96
+    },
+    {
+      "file": "shocked_r4c4.png",
+      "row": 4,
+      "col": 4,
+      "source_bbox": [
+        563,
+        512,
+        704,
+        640
+      ],
+      "label": "shocked",
+      "label_confidence": 96
+    },
+    {
+      "file": "ouch_r4c5.png",
+      "row": 4,
+      "col": 5,
+      "source_bbox": [
+        704,
+        512,
+        844,
+        640
+      ],
+      "label": "ouch",
+      "label_confidence": 71
+    },
+    {
+      "file": "hurt_r4c6.png",
+      "row": 4,
+      "col": 6,
+      "source_bbox": [
+        844,
+        512,
+        985,
+        640
+      ],
+      "label": "hurt",
+      "label_confidence": 95
+    },
+    {
+      "file": "surprised_r4c7.png",
+      "row": 4,
+      "col": 7,
+      "source_bbox": [
+        985,
+        512,
+        1126,
+        640
+      ],
+      "label": "surprised",
+      "label_confidence": 96
+    },
+    {
+      "file": "proud_r4c8.png",
+      "row": 4,
+      "col": 8,
+      "source_bbox": [
+        1126,
+        512,
+        1267,
+        640
+      ],
+      "label": "proud",
+      "label_confidence": 85
+    },
+    {
+      "file": "smug_r4c9.png",
+      "row": 4,
+      "col": 9,
+      "source_bbox": [
+        1267,
+        512,
+        1408,
+        640
+      ],
+      "label": "smug",
+      "label_confidence": 96
+    },
+    {
+      "file": "excited_r5c0.png",
+      "row": 5,
+      "col": 0,
+      "source_bbox": [
+        0,
+        640,
+        140,
+        768
+      ],
+      "label": "excited",
+      "label_confidence": 96
+    },
+    {
+      "file": "celebratory_r5c1.png",
+      "row": 5,
+      "col": 1,
+      "source_bbox": [
+        140,
+        640,
+        281,
+        768
+      ],
+      "label": "celebratory",
+      "label_confidence": 72
+    },
+    {
+      "file": "cell_r5c2.png",
+      "row": 5,
+      "col": 2,
+      "source_bbox": [
+        281,
+        640,
+        422,
+        768
+      ]
+    },
+    {
+      "file": "dumbfoundel_r5c3.png",
+      "row": 5,
+      "col": 3,
+      "source_bbox": [
+        422,
+        640,
+        563,
+        768
+      ],
+      "label": "dumbfoundel",
+      "label_confidence": 92
+    },
+    {
+      "file": "cool_r5c4.png",
+      "row": 5,
+      "col": 4,
+      "source_bbox": [
+        563,
+        640,
+        704,
+        768
+      ],
+      "label": "cool",
+      "label_confidence": 96
+    },
+    {
+      "file": "mindblown_r5c5.png",
+      "row": 5,
+      "col": 5,
+      "source_bbox": [
+        704,
+        640,
+        844,
+        768
+      ],
+      "label": "mindblown",
+      "label_confidence": 96
+    },
+    {
+      "file": "laughing_r5c6.png",
+      "row": 5,
+      "col": 6,
+      "source_bbox": [
+        844,
+        640,
+        985,
+        768
+      ],
+      "label": "laughing",
+      "label_confidence": 96
+    },
+    {
+      "file": "sweating_r5c7.png",
+      "row": 5,
+      "col": 7,
+      "source_bbox": [
+        985,
+        640,
+        1126,
+        768
+      ],
+      "label": "sweating",
+      "label_confidence": 95
+    },
+    {
+      "file": "dead_r5c8.png",
+      "row": 5,
+      "col": 8,
+      "source_bbox": [
+        1126,
+        640,
+        1267,
+        768
+      ],
+      "label": "dead",
+      "label_confidence": 96
+    },
+    {
+      "file": "silly_r5c9.png",
+      "row": 5,
+      "col": 9,
+      "source_bbox": [
+        1267,
+        640,
+        1408,
+        768
+      ],
+      "label": "silly",
+      "label_confidence": 96
+    }
+  ]
+}

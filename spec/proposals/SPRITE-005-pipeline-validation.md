@@ -2,7 +2,7 @@
 
 **Status:** scheduled
 **Created:** 2026-05-06
-**Updated:** 2026-05-07
+**Updated:** 2026-05-08
 
 ## Dependencies
 
@@ -205,6 +205,11 @@ revisits are recorded.
   empirical review). Status advanced to `scheduled`. The proposal's two
   milestones map one-to-one onto the two phases. Phases 5 and 6 still depend
   on Phases 2, 3, and 4 landing first.
+- 2026-05-08: Phase 5 milestone 5.1 landed: pixel-locked golden for
+  `examples/hyottoko.png` (labeled + color branch) committed under
+  `tests/goldens/hyottoko/` via `tests/test_hyottoko_golden.py`. Phase 5
+  status advanced to IN PROGRESS; SPRITE-005 stays `scheduled` until
+  Phases 5 and 6 both close.
 
 ## References
 
