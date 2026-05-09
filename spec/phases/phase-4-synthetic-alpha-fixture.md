@@ -1,7 +1,8 @@
 # Phase 4: Synthetic alpha-bearing fixture
 
 **Goal**: Commit a synthetic alpha-bearing PNG under `tests/fixtures/` so the alpha-pass keying branch has end-to-end
-fixture coverage that the real gophers can't provide. **Status**: PLANNED **Complexity**: LOW **Dependencies**: Phase 1
+fixture coverage that the real gophers can't provide. **Status**: IN PROGRESS **Complexity**: LOW **Dependencies**:
+Phase 1
 
 ## Scope
 
@@ -23,7 +24,7 @@ All design decisions settled in SPRITE-003. The auto heuristic is unchanged; thi
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 4.1 | Add synthetic alpha-bearing fixture under `tests/fixtures/` | NOT STARTED |
+| 4.1 | Add synthetic alpha-bearing fixture under `tests/fixtures/` | DONE |
 | 4.2 | Update SPRITE-001 testing-strategy notes to reflect the fixture split | NOT STARTED |
 
 ### Milestone 4.1: Add synthetic alpha-bearing fixture under `tests/fixtures/`
