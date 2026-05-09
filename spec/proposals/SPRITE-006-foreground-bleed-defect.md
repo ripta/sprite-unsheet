@@ -1,6 +1,6 @@
 # SPRITE-006: Corner flood-fill bleeds into foreground on cells with bright non-red highlights
 
-**Status:** draft
+**Status:** accepted
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -110,10 +110,6 @@ neighborhoods stay outside the corner-seed tolerance band.
 
 ## Design Decisions (Settled)
 
-None.
-
-## Design Decisions (Open)
-
 ### Mitigation
 
 **Question:** Which mitigation should ship?
@@ -139,12 +135,42 @@ A foreground-similarity guard inside the flood-fill (a fourth option
 not in SPRITE-001's deferral) would also fit the slot but adds a
 heuristic that is harder to spec cleanly than any of the three above.
 
-**Selection requires:** running each candidate against `examples/hyottoko.png`,
-`examples/gopher-01.png`, and `examples/gopher-02.png`, comparing the
-re-keyed output against the four affected cells (must improve) and against
-the locked goldens for the rest of the sheet (must not regress visibly).
-The synthetic alpha fixture is unaffected because the alpha branch does
-not run the flood-fill.
+**Decision:** Staged plan. Ship Option 1 (4-connectivity flood-fill)
+first as the smallest change that targets a named root cause. If 4-
+connectivity alone fails the selection criteria below, the
+implementation milestone falls back to combining Option 1 with Option 2
+(4-connectivity plus a tightened `--bg-tolerance` default; initial
+candidate values `16` and `12`). Options 3 and 4 are deferred as
+escape hatches; if neither tier of the staged plan finds a viable point,
+the implementation milestone stops and reopens those options as a
+follow-up proposal rather than expanding scope mid-implementation.
+
+**Rationale:** 4-connectivity is the cheapest credible attempt at the
+algorithmic fix — a single flag change in `masking.flood_fill_mask`,
+no new spec surface, targeting root cause #1 (diagonal anti-aliased
+pixels bridging regions). Tightening `--bg-tolerance` stays in reserve
+because the existing flag already gives users a per-run override;
+lowering the default is a one-constant change targeting root cause #2
+(Lab-tolerance reach). The sidecar option pushes spec cost onto every
+new fixture that triggers the bug and treats the algorithm-level defect
+as a per-fixture workaround. The similarity-guard option moves off
+`cv2.floodFill` to a hand-rolled traversal with an ill-specified
+heuristic. Both are disproportionate as a first move; both remain
+available if the staged plan fails.
+
+**Selection criteria for the implementation milestone.** Each tier runs
+against `examples/hyottoko.png`, `examples/gopher-01.png`, and
+`examples/gopher-02.png` before re-locking the goldens. The four
+affected cells (HOT `r4c0`, GRINNING `r0c3`, LAUGHING `r0c5`,
+STAR-EYES `r5c2`) must improve. The locked goldens for the rest of
+each sheet must not regress visibly; the dotted-texture background
+fringe near outer cells is the named under-fill risk to watch for.
+The synthetic alpha fixture is unaffected because the alpha branch
+does not run the flood-fill.
+
+## Design Decisions (Open)
+
+None.
 
 ## Milestones
 
@@ -161,6 +187,15 @@ chosen mitigation.
   GRINNING (`r0c3`), LAUGHING (`r0c5`), STAR-EYES (`r5c2`). Three candidate
   mitigations carried forward verbatim from SPRITE-001 §"Foreground-on-
   foreground risk"; selection deferred.
+- 2026-05-09: Mitigation settled as a staged plan. Tier 1 ships Option 1
+  (4-connectivity flood-fill); Tier 2 falls back to Option 1 + Option 2
+  (also tighten `--bg-tolerance` default, initial candidates `16` and
+  `12`). Options 3 and 4 deferred as escape hatches if both tiers fail.
+  Status advanced from `draft` to `designing`.
+- 2026-05-09: All open questions resolved. Status advanced to `accepted`;
+  ready for scheduling into a phase. ADR not warranted: the change is
+  local to `masking.flood_fill_mask` and reversible by flag flip plus
+  golden regeneration.
 
 ## References
 
