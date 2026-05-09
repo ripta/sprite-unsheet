@@ -144,6 +144,95 @@ saw and chose not to escalate.
 
 None.
 
+## Empirical Review Notes
+
+**Inspected:** 2026-05-08
+
+Run details: pipeline run via `uv run sprite-unsheet` against all four
+fixtures (`examples/hyottoko.png`, `examples/gopher-01.png`,
+`examples/gopher-02.png`, `tests/fixtures/synth-alpha-2x2.png`) into a
+scratch directory; per-cell PNGs inspected visually. The pipeline is
+deterministic, so the inspected output matches the locked goldens.
+
+### Deferred cells (formal exit)
+
+**HOT (r4c0, `hot_r4c0.png`).** Concern: halo around the translucent flame on
+a color-keyed cell. Finding: severe foreground bleed — most of the red
+character body has been removed by the flood-fill; only fragments of the
+head outline and the flame itself remain. The deferred halo concern does
+not apply; what is observed is bleed, not a residual fringe.
+Disposition: escalate to a follow-up proposal in Milestone 6.2
+(defect-level).
+
+**COLD (r4c1, `cell_r4c1.png`).** Concern: halo around the translucent
+snowflakes. Finding: character intact; snowflakes preserved cleanly. The
+dotted-texture fringe at the cell border is the same sheet-wide artifact
+present on every hyottoko cell, not a snowflake-specific halo.
+Disposition: no cell-specific escalation. The sheet-wide halo is
+recorded under "Non-deferred surprises".
+
+**MIND BLOWN (r5c5, `mindblown_r5c5.png`).** Concern: halo around the
+translucent cloud / brain element. Finding: character and the
+brain-and-cloud element above the head are intact and clean. No
+cell-specific halo observed. Disposition: no escalation.
+
+**DEAD (r5c8, `dead_r5c8.png`).** Concern: foreground bleed under
+8-connectivity flood-fill on the near-white skull. Finding: skull is
+intact; teeth, eye sockets, and outline are preserved. No pixels are
+bitten out of the foreground. A small unfilled arc remnant of the head
+outline is visible on the right edge — that is a halo remnant, not the
+feared foreground bleed. **Deferred concern resolves: no bleed observed.**
+Disposition: no escalation for the SPRITE-001 §"Foreground-on-foreground
+risk" deferral.
+
+### Non-deferred surprises
+
+- **Bleed pattern in cells with bright non-red highlights.** The same
+  destructive flood-fill seen in HOT also affects `cell_r0c3.png`
+  (GRINNING), `cell_r0c5.png` (LAUGHING), and `cell_r5c2.png` (STAR-EYES).
+  Common visual trait: each of these cells contains a high-contrast
+  non-red element — white teeth or tears, yellow stars — that appears to
+  provide a flood-fill path from the dotted background through the
+  character body. Other cells with similarly bright highlights
+  (HEART-EYES, COOL, MIND BLOWN, LAUGHING at r5c6) are intact, so the
+  trigger is not "bright highlight present" alone. This is the same
+  defect class as the HOT finding above; the follow-up proposal in
+  Milestone 6.2 covers the class as a whole rather than each cell
+  separately.
+- **Sheet-wide dotted halo on hyottoko.** Every character on
+  `hyottoko.png` carries a fringe of the dotted-texture background
+  pattern around its silhouette. This is consistent across the sheet,
+  including on the deferred cells. SPRITE-001's halo deferral was scoped
+  to per-cell halos on translucent elements; the observed artifact is
+  sheet-wide rather than per-cell. Not defect-level — characters remain
+  clearly recognizable — but worth recording. Could be revisited if a
+  follow-up addresses the bleed proposal's mitigations and trades
+  against halo extent.
+- **Row-edge label-text bleed on hyottoko.** Text from the previous
+  row's label band ("JOY", "GRINNING", etc.) appears at the top edge of
+  the next row's glyph output, visible in `piaa_r1c1.png`,
+  `cell_r1c3.png`, `cell_r1c4.png`, `cell_r2c5.png`, and others. The
+  cell crops use floor-style integer row boundaries and a `0.22` label
+  fraction; the source artwork's label band evidently doesn't sit
+  perfectly within the bottom 22% of each row, so a few pixels of the
+  prior row's label leak into the top of the current cell's glyph
+  band. Not destructive, no foreground damaged, but visually noisy.
+  Note only.
+- **Gopher edge fragments.** Both gopher fixtures show thin line/dot
+  fragments at some cell edges, consistent with neighboring cells'
+  artwork being included in the cell crop because the gopher sprites
+  butt up against the cell grid. Minor; the gophers themselves render
+  correctly via alpha pass-through.
+- **Synthetic alpha fixture.** All four cells render as clean solid
+  color squares, exactly as constructed. No artifacts.
+
+### Escalations
+
+To be filed in Milestone 6.2. One follow-up proposal is expected, covering
+the foreground-bleed defect class (HOT, GRINNING, LAUGHING, STAR-EYES).
+The other observations above stay in this section as notes unless raised
+to defect-level by Milestone 6.2.
+
 ## Milestones
 
 Open questions are resolved; concrete milestone shape:
@@ -228,6 +317,17 @@ revisits are recorded.
   expected per-cell keys; no per-cell pixel digests, matching the
   schema-only scope. Phase 5 progress 3/4 → 4/4; phase status flipped to
   COMPLETE. SPRITE-005 stays `scheduled` until Phase 6 also closes.
+- 2026-05-08: Phase 6 milestone 6.1 landed: deferred-decision cells
+  inspected against the locked goldens. Findings recorded in the new
+  "Empirical Review Notes" section. SPRITE-001's foreground-bleed
+  deferral on the DEAD skull resolves "no bleed observed". The halo
+  deferral on HOT/COLD/MIND BLOWN resolves with one defect (HOT) — but
+  as foreground bleed, not halo — plus three intact (COLD, MIND BLOWN
+  show no cell-specific halo). The HOT bleed shares a defect class
+  with three non-deferred cells (GRINNING r0c3, LAUGHING r0c5, STAR-EYES
+  r5c2) that surfaced during the informal scan; the follow-up proposal
+  in Milestone 6.2 covers the class as a whole. SPRITE-005 stays
+  `scheduled` until Milestone 6.2 closes Phase 6.
 
 ## References
 

@@ -12,4 +12,4 @@ phase status changes.
 | [3](phase-3-ocr-count-floor.md) | SPRITE-004 | Count-based OCR auto-resolution + slug shape filter | COMPLETE | 3/3 |
 | [4](phase-4-synthetic-alpha-fixture.md) | SPRITE-003 | Synthetic alpha-bearing fixture | COMPLETE | 2/2 |
 | [5](phase-5-golden-file-tests.md) | SPRITE-005 | Golden-file tests | COMPLETE | 4/4 |
-| [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | PLANNED | 0/2 |
+| [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | IN PROGRESS | 1/2 |

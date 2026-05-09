@@ -1,8 +1,8 @@
 # Phase 6: Empirical review
 
 **Goal**: Inspect the deferred-decision cells against the locked goldens, scan non-deferred cells for surprises, and
-file follow-up proposals for any defect-level findings. **Status**: PLANNED **Complexity**: LOW **Dependencies**: Phase
-5
+file follow-up proposals for any defect-level findings. **Status**: IN PROGRESS **Complexity**: LOW **Dependencies**:
+Phase 5
 
 ## Scope
 
@@ -25,7 +25,7 @@ defect-level findings to follow-up proposals). This phase carries them out.
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 6.1 | Inspect deferred-decision cells; record findings | NOT STARTED |
+| 6.1 | Inspect deferred-decision cells; record findings | DONE |
 | 6.2 | File follow-up proposals for defect-level findings | NOT STARTED |
 
 ### Milestone 6.1: Inspect deferred-decision cells; record findings
