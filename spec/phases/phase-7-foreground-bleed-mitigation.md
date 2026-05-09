@@ -2,7 +2,7 @@
 
 **Goal**: Apply the staged mitigation from SPRITE-006 to eliminate destructive flood-fill bleed on cells with bright
 non-red highlights.
-**Status**: IN PROGRESS
+**Status**: COMPLETE
 **Complexity**: LOW
 **Dependencies**: Phase 5, Phase 6
 
@@ -32,7 +32,7 @@ This phase carries them out.
 |-----------|-------------|--------|
 | 7.1 | Apply Tier 1 (4-connectivity); verify against fixtures; regenerate goldens | DONE |
 | 7.2 | Apply Tier 2 (tighten `--bg-tolerance` default) if Tier 1 acceptance not met | DONE (Tier 1 sufficed; Tier 2 not required) |
-| 7.3 | Update SPRITE-001 deferral note; advance SPRITE-006 to `implemented` | NOT STARTED |
+| 7.3 | Update SPRITE-001 deferral note; advance SPRITE-006 to `implemented` | DONE |
 
 ### Milestone 7.1: Apply Tier 1 (4-connectivity); verify against fixtures; regenerate goldens
 
@@ -92,13 +92,13 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] `src/sprite_unsheet/masking.py` uses 4-connectivity for the corner flood-fill.
-- [ ] If Tier 2 was needed, `src/sprite_unsheet/cli.py` `--bg-tolerance` default reflects the chosen tightened value
+- [x] `src/sprite_unsheet/masking.py` uses 4-connectivity for the corner flood-fill.
+- [x] If Tier 2 was needed, `src/sprite_unsheet/cli.py` `--bg-tolerance` default reflects the chosen tightened value
   and any related help text or tests are updated.
-- [ ] Pipeline output on `examples/hyottoko.png` shows the four affected cells (HOT `r4c0`, GRINNING `r0c3`, LAUGHING
+- [x] Pipeline output on `examples/hyottoko.png` shows the four affected cells (HOT `r4c0`, GRINNING `r0c3`, LAUGHING
   `r0c5`, STAR-EYES `r5c2`) intact; no other cell visibly regressed; the dotted-texture-fringe under-fill risk has
   been checked.
-- [ ] Pipeline output on `examples/gopher-01.png` and `examples/gopher-02.png` shows no visible regressions.
-- [ ] Affected goldens regenerated; `make test` passes without `--update-golden`.
-- [ ] SPRITE-001 §"Foreground-on-foreground risk" deferral closure recorded in its Decision Log.
-- [ ] SPRITE-006 status is `implemented` and the proposal index reflects it.
+- [x] Pipeline output on `examples/gopher-01.png` and `examples/gopher-02.png` shows no visible regressions.
+- [x] Affected goldens regenerated; `make test` passes without `--update-golden`.
+- [x] SPRITE-001 §"Foreground-on-foreground risk" deferral closure recorded in its Decision Log.
+- [x] SPRITE-006 status is `implemented` and the proposal index reflects it.

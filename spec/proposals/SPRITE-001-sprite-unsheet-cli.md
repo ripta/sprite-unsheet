@@ -542,6 +542,12 @@ to the empirical-review milestone or to follow-up proposals.
   alpha branch is covered by a synthetic alpha-bearing PNG committed
   under `tests/fixtures/`. SPRITE-001 stays `implemented`; this is a
   doc edit only.
+- 2026-05-09: §"Foreground-on-foreground risk" deferral closed via
+  SPRITE-006. Mitigation shipped: Tier 1 only, the 4-connectivity
+  flood-fill in `masking.flood_fill_mask`. Tier 2 (`--bg-tolerance`
+  default tightening) and the deferred Options 3/4 (per-cell sidecar
+  overrides, foreground-similarity guard) were not required. SPRITE-001
+  stays `implemented`; the body is untouched as historical record.
 
 ## References
 

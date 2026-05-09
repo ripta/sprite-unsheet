@@ -1,6 +1,6 @@
 # SPRITE-006: Corner flood-fill bleeds into foreground on cells with bright non-red highlights
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -178,12 +178,14 @@ Scheduled into [Phase 7](../phases/phase-7-foreground-bleed-mitigation.md).
 Three milestones, mirrored 1:1 from the phase document:
 
 1. Apply Tier 1 (4-connectivity); verify against fixtures; regenerate
-   goldens.
+   goldens (complete 2026-05-09).
 2. Apply Tier 2 (tighten `--bg-tolerance` default; candidates `16` then
    `12`) only if Tier 1 acceptance is not met. If both tiers fail, stop
-   the phase and file a follow-up proposal covering Options 3 and 4.
+   the phase and file a follow-up proposal covering Options 3 and 4
+   (complete 2026-05-09 — Tier 1 sufficed; Tier 2 not applied).
 3. Update SPRITE-001 §"Foreground-on-foreground risk" deferral note with
-   the chosen mitigation; advance SPRITE-006 to `implemented`.
+   the chosen mitigation; advance SPRITE-006 to `implemented`
+   (complete 2026-05-09).
 
 ## Decision Log
 
@@ -226,6 +228,11 @@ Three milestones, mirrored 1:1 from the phase document:
   acceptance criteria. `tests/goldens/hyottoko/` and
   `tests/goldens/gopher-01/` regenerated; `make test` and `make lint`
   pass.
+- 2026-05-09: Phase 7 closed COMPLETE. Final mitigation: Tier 1
+  (4-connectivity) only; Tier 2 not applied. SPRITE-001
+  §"Foreground-on-foreground risk" deferral closure recorded in that
+  proposal's Decision Log. Status advanced from `scheduled` to
+  `implemented`.
 
 ## References
 

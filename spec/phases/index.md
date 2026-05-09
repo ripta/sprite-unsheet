@@ -13,4 +13,4 @@ phase status changes.
 | [4](phase-4-synthetic-alpha-fixture.md) | SPRITE-003 | Synthetic alpha-bearing fixture | COMPLETE | 2/2 |
 | [5](phase-5-golden-file-tests.md) | SPRITE-005 | Golden-file tests | COMPLETE | 4/4 |
 | [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | COMPLETE | 2/2 |
-| [7](phase-7-foreground-bleed-mitigation.md) | SPRITE-006 | Foreground bleed mitigation | IN PROGRESS | 2/3 |
+| [7](phase-7-foreground-bleed-mitigation.md) | SPRITE-006 | Foreground bleed mitigation | COMPLETE | 3/3 |
