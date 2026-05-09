@@ -41,7 +41,7 @@ def resolve_keying_mode(image: Image.Image, requested: KeyingMode) -> ResolvedKe
 
 
 def flood_fill_mask(image: np.ndarray, bg_tolerance: int) -> np.ndarray:
-    """Build a foreground mask via 8-connectivity corner flood-fill in Lab.
+    """Build a foreground mask via 4-connectivity corner flood-fill in Lab.
 
     Converts the input HxWx3 uint8 RGB array to CIE Lab (8-bit), runs
     `cv2.floodFill` from each of the four corners with `loDiff` and
@@ -60,7 +60,7 @@ def flood_fill_mask(image: np.ndarray, bg_tolerance: int) -> np.ndarray:
     lab = cv2.cvtColor(image, cv2.COLOR_RGB2LAB)
     height, width = lab.shape[:2]
     diff = (int(bg_tolerance),) * 3
-    flags = 8 | (255 << 8) | cv2.FLOODFILL_MASK_ONLY
+    flags = 4 | (255 << 8) | cv2.FLOODFILL_MASK_ONLY
     seeds = ((0, 0), (width - 1, 0), (0, height - 1), (width - 1, height - 1))
 
     bg = np.zeros((height, width), dtype=np.uint8)

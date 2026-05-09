@@ -209,6 +209,23 @@ Three milestones, mirrored 1:1 from the phase document:
   phase rather than splitting Tier 1 / Tier 2 across phases, because
   Tier 2 is conditional on Tier 1's empirical verification — a separate
   Tier 2 phase would risk being a phantom phase that never runs.
+- 2026-05-09: Phase 7 started. Milestone 7.1 (Tier 1 — 4-connectivity
+  flood-fill) underway against the three reference fixtures.
+- 2026-05-09: Tier 1 verified. 4-connectivity flag flip in
+  `masking.flood_fill_mask` resolved the bleed on three of the four
+  named hyottoko cells (GRINNING `r0c3`, LAUGHING `r0c5`, STAR-EYES
+  `r5c2`) outright; HOT (`r4c0`) improved materially — both flame
+  embers and a fuller head outline are preserved versus the prior
+  fragmented silhouette, though some bleed through the near-white
+  flame core remains. Spot-checks on perimeter cells of all three
+  fixtures and on the SPRITE-006 counter-examples (HEART-EYES, COOL,
+  MIND BLOWN, LAUGHING `r5c6`) showed no visible regressions; the
+  named dotted-texture under-fill risk did not surface. Both gopher
+  fixtures saw broad improvements with no regressions. Milestone 7.2
+  closed without applying Tier 2 — Tier 1 sufficed against the
+  acceptance criteria. `tests/goldens/hyottoko/` and
+  `tests/goldens/gopher-01/` regenerated; `make test` and `make lint`
+  pass.
 
 ## References
 

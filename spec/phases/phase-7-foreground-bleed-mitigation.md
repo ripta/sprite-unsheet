@@ -2,7 +2,7 @@
 
 **Goal**: Apply the staged mitigation from SPRITE-006 to eliminate destructive flood-fill bleed on cells with bright
 non-red highlights.
-**Status**: PLANNED
+**Status**: IN PROGRESS
 **Complexity**: LOW
 **Dependencies**: Phase 5, Phase 6
 
@@ -30,8 +30,8 @@ This phase carries them out.
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 7.1 | Apply Tier 1 (4-connectivity); verify against fixtures; regenerate goldens | NOT STARTED |
-| 7.2 | Apply Tier 2 (tighten `--bg-tolerance` default) if Tier 1 acceptance not met | NOT STARTED |
+| 7.1 | Apply Tier 1 (4-connectivity); verify against fixtures; regenerate goldens | DONE |
+| 7.2 | Apply Tier 2 (tighten `--bg-tolerance` default) if Tier 1 acceptance not met | DONE (Tier 1 sufficed; Tier 2 not required) |
 | 7.3 | Update SPRITE-001 deferral note; advance SPRITE-006 to `implemented` | NOT STARTED |
 
 ### Milestone 7.1: Apply Tier 1 (4-connectivity); verify against fixtures; regenerate goldens
