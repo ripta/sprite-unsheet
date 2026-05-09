@@ -1,0 +1,207 @@
+# SPRITE-007: Tighten `--bg-tolerance` default after empirical sweep shows Tier 1 alone insufficient
+
+**Status:** draft
+**Created:** 2026-05-09
+**Updated:** 2026-05-09
+
+## Dependencies
+
+- SPRITE-006 (originating defect class; settled a two-tier mitigation but
+  shipped Tier 1 only on a closeout claim that this proposal refutes).
+- SPRITE-001 §"Foreground-on-foreground risk" (the original deferral that
+  named the candidate mitigations, including the tighter `--bg-tolerance`
+  default that this proposal resurrects as Tier 2).
+
+## Summary
+
+Lower the default `--bg-tolerance` in `src/sprite_unsheet/cli.py` from `24`
+to `12`, then regenerate the locked goldens for `examples/gopher-01.png`,
+`examples/gopher-02.png`, and `examples/hyottoko.png`. SPRITE-006 settled a
+staged mitigation: Tier 1 = 4-connectivity, Tier 2 = also tighten the
+tolerance default. Phase 7 closed after Tier 1 alone with the note "Tier 1
+sufficed; Tier 2 not applied." An empirical sweep across all three
+reference fixtures shows that closeout claim was wrong: Tier 1 fixed three
+of the four hyottoko cells SPRITE-006 named but left destructive bleed in
+place on cells that the Phase 7 visual review did not cover, including
+HOT (`r4c0`) — the headline SPRITE-006 case that the closeout described as
+only "improved materially" with "some bleed through the near-white flame
+core remains."
+
+## Motivation
+
+The Phase 5 goldens are the regression contract; running the CLI with
+defaults today produces broken output on cells across all three reference
+fixtures, and the goldens encode the broken bytes. Reproduction:
+
+```sh
+uv run sprite-unsheet examples/gopher-01.png --rows 5 --cols 7 --out /tmp/g
+```
+
+`/tmp/g/r0c0.png`, `r0c1.png`, `r0c2.png`, and several others render as
+fragmented outlines with the pastel-blue gopher body removed by the
+flood-fill. The bytes are sha256-identical to
+`tests/goldens/gopher-01/digests.json`. The same sheet's `r0c5.png`,
+`r0c6.png`, and `r3c3.png` render correctly because their bodies sit
+behind a darker barrier (eye, hat brim, thicker outline) that breaks the
+within-tolerance Lab chain before the corner-seeded fill reaches the body.
+
+The defect class is identical to SPRITE-006's: `cv2.floodFill` runs in
+floating-range mode, comparing each new pixel to its neighbor rather than
+to the seed, so an antialiased edge ramp around the foreground forms a
+continuous Lab-space path that the fill creeps across at
+`--bg-tolerance=24`. SPRITE-006 settled both Tier 1 (4-connectivity, which
+attacks diagonal bridges) and Tier 2 (a tighter default, which attacks the
+within-tolerance reach). Only Tier 1 shipped.
+
+## Empirical sweep
+
+`scripts/bleed_sweep.py` runs the CLI at `--bg-tolerance ∈ {4, 8, 12, 16,
+20, 24, 32}` against each fixture and composites a per-fixture contact
+sheet under `tmp/bleed-sweep/` with one row per cell and one column per
+tolerance value. Findings recorded inline so this proposal stays useful
+after `tmp/` is wiped:
+
+| Fixture | Cell | Cliff (foreground destroyed at) | Sweet spot |
+|---------|------|----------------------------------|------------|
+| gopher-01 | r0c0 | tol=24 | tol ≤ 20 |
+| gopher-01 | r0c1 | tol=16 (most fragile cell observed) | tol ≤ 12 |
+| gopher-01 | r0c2 | tol=20 | tol ≤ 16 |
+| gopher-01 | r0c5, r0c6, r3c3 | tol=32 | tol ≤ 24 |
+| gopher-02 | r0c3 | tol=24 | tol ≤ 20 |
+| gopher-02 | r4c3 (ice cube) | tol=24 | tol ≤ 20 |
+| gopher-02 | r2c3, r4c0, r4c6 | tol=32 | tol ≤ 24 |
+| hyottoko | r4c0 (HOT) | tol=24 | tol ≤ 20 |
+| hyottoko | r0c3 (GRINNING), r0c5 (LAUGHING), r5c6 | none observed in sweep | tol ≤ 32 |
+| hyottoko | r5c2 (STAR-EYES) | tol=32 | tol ≤ 24 |
+
+The most fragile cell observed across all three fixtures is gopher-01
+`r0c1`, which loses its body at `tol=16`. `tol=12` keeps it intact and
+sits inside the sweet spot for every other cell inspected. The named
+SPRITE-001/006 under-fill risk — residual dotted-texture background near
+outer cells — is mild at `tol=12`: there are slightly more residual
+checker pixels than at `tol=24` on cells where 24 happens to work, but
+nothing approaching the destructive bleed the current default produces
+elsewhere.
+
+HOT (`r4c0`) is fully intact at `tol ≤ 20`: full red body, full silver
+head ring, full flame core. The Phase 7 closeout description ("improved
+materially" but "some bleed through the near-white flame core remains")
+applies only to the post-Tier-1 default of `24`. Tier 2 alone resolves
+HOT cleanly; Phase 7's "Tier 1 sufficed" claim was wrong.
+
+## Process gap
+
+Phase 7's empirical-review step inspected the four hyottoko cells named in
+SPRITE-006 plus a small set of counter-examples and perimeter spot-checks.
+It did not inspect the full corpus before re-locking the goldens. The
+broken cells on gopher-01 (`r0c0`, `r0c1`, `r0c2`, and others), the broken
+cell on gopher-02 (`r4c3` ice cube and `r0c3` drool), and HOT's residual
+bleed all entered the regression contract silently. SPRITE-005's
+"Empirical Review Notes" similarly enumerated only cells that drew the
+reviewer's eye; nothing in the SPRITE-005 or Phase 7 process required a
+full-sheet visual scan on every golden regen.
+
+## Design Decisions (Settled)
+
+### New default value
+
+**Decision:** Lower `--bg-tolerance` default from `24` to `12`.
+
+**Rationale:** `12` is the highest value in the swept range that keeps
+gopher-01 `r0c1` (the most fragile observed cell) intact, and it sits
+inside every other inspected cell's sweet spot. SPRITE-006's Tier 2
+proposed `16` then `12` as the candidate values; `16` fails gopher-01
+`r0c1` per the sweep, leaving `12`. A still-tighter default (`8` or `4`)
+would not fix any cell that `12` already fixes, would worsen the
+under-fill fringe risk on outer cells, and has no empirical support from
+the sweep.
+
+### Help-text update
+
+**Decision:** Update the `--bg-tolerance` help text in
+`src/sprite_unsheet/cli.py` if the wording references the prior default
+value `24`. Do not introduce new flag surface; the existing flag remains
+the per-run override.
+
+**Rationale:** Settled in SPRITE-006 Milestone 7.2 as a follow-on task if
+the default changed. SPRITE-006 deferred the work because Tier 2 did not
+ship; this proposal carries it through.
+
+### Process change for empirical review
+
+**Decision:** Whenever a golden regen happens, the regen step must include
+a full-sheet visual scan against the prior golden, not only the cells
+named in the originating defect. The reviewer documents the scan in the
+phase document by listing what was checked and what changed. If the
+review finds no surprising changes, that null result is recorded
+explicitly.
+
+**Rationale:** The Phase 7 closeout was not lazy; the named cells were
+inspected and improved. The gap was that the *unnamed* cells were never
+checked, and a flood-fill default change is intrinsically a
+whole-sheet-scope change. Embedding the full-sheet scan in the regen
+checklist is the smallest change that prevents the same silent re-lock
+on the next defect of this class.
+
+**How to apply:** Add the requirement to the Phase 8 empirical-review
+milestone (see Milestones below). After this proposal lands, fold the
+same wording into any standing testing guidance documents discovered to
+need it; that follow-up is out of scope for this proposal.
+
+## Design Decisions (Open)
+
+None.
+
+## Milestones
+
+To be scheduled into a new phase. Three milestones, intended to be
+mirrored 1:1 into the phase document:
+
+1. Lower the `--bg-tolerance` default from `24` to `12` in
+   `src/sprite_unsheet/cli.py`. Update help text if it references the
+   prior default. Update or annotate any `tests/test_masking.py`
+   assertions that hard-code `bg_tolerance=24` only if the default change
+   breaks them; do not change the test parameter values themselves unless
+   they are testing the default specifically.
+2. Run the full pipeline against `examples/gopher-01.png`,
+   `examples/gopher-02.png`, and `examples/hyottoko.png` into a scratch
+   directory. Perform the full-sheet visual scan against the prior
+   goldens. Record findings in the phase document, including the null
+   case if no cell visibly regressed beyond expected fringe behavior.
+   Then regenerate goldens via
+   `uv run pytest --update-golden tests/test_hyottoko_golden.py
+   tests/test_gopher_01_golden.py` and re-run `make test` and `make lint`
+   without `--update-golden`.
+3. Mark SPRITE-007 as `implemented`. Append a Decision Log entry to
+   SPRITE-006 recording that Tier 2 shipped under SPRITE-007 with final
+   value `12`. Append a Decision Log entry to SPRITE-001 §"Foreground-on-
+   foreground risk" updating the prior closure note. Update
+   `spec/proposals/index.md` and `spec/phases/index.md`.
+
+## Decision Log
+
+- 2026-05-09: Proposal created in `draft` status. Filed after empirical
+  sweep showed Phase 7's "Tier 1 sufficed" claim contradicted by cells on
+  all three reference fixtures, including HOT (`r4c0`) — the headline
+  SPRITE-006 case. Default value settled at `12` from sweep data; Phase 7
+  closeout's process gap captured as a settled decision rather than
+  deferred.
+
+## References
+
+- SPRITE-006 §"Mitigation" — the staged plan whose Tier 2 this proposal
+  ships.
+- SPRITE-006 Decision Log entry dated 2026-05-09 — the "Tier 1 sufficed"
+  closure note that this proposal refutes.
+- SPRITE-001 §"Foreground-on-foreground risk" — the original deferral.
+- SPRITE-005 §"Empirical Review Notes" — the prior empirical-review
+  output; the process gap captured here applies retroactively to the
+  same scan style.
+- `src/sprite_unsheet/masking.py:43-73` — the flood-fill implementation
+  (no changes proposed; the algorithmic change shipped under SPRITE-006).
+- `src/sprite_unsheet/cli.py:95-105` — the `--bg-tolerance` flag and
+  default value to be tightened.
+- `scripts/bleed_sweep.py` — the sweep harness; `tmp/bleed-sweep/` holds
+  the generated contact sheets when the script has been run.
+- `tests/goldens/gopher-01/`, `tests/goldens/gopher-02/`,
+  `tests/goldens/hyottoko/` — the locked goldens to be regenerated.
