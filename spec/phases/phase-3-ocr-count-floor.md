@@ -1,7 +1,7 @@
 # Phase 3: Count-based OCR auto-resolution and slug shape filter
 
 **Goal**: Replace the single-positive auto-resolution trigger with a count floor and reject sub-length-3 slugs so noise
-hits stop flipping unlabeled sheets to labeled. **Status**: IN PROGRESS **Complexity**: LOW **Dependencies**: Phase 1,
+hits stop flipping unlabeled sheets to labeled. **Status**: COMPLETE **Complexity**: LOW **Dependencies**: Phase 1,
 Phase 2
 
 ## Scope
@@ -27,7 +27,7 @@ slugs shorter than 3 characters; off-path filenames unchanged). This phase imple
 |-----------|-------------|--------|
 | 3.1 | Implement count-based trigger and slug shape filter in `ocr.py` | DONE |
 | 3.2 | Unit tests for the new trigger and filter | DONE |
-| 3.3 | Verify auto-resolution against reference fixtures | NOT STARTED |
+| 3.3 | Verify auto-resolution against reference fixtures | DONE |
 
 ### Milestone 3.1: Implement count-based trigger and slug shape filter
 
@@ -75,8 +75,8 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] `sanitize_label` rejects sanitized slugs shorter than 3 characters.
-- [ ] `resolve_labels_mode("auto", ...)` uses the `>= max(3, ceil(0.10 * N_cells))` count floor.
-- [ ] `make fmt lint test` passes.
-- [ ] Both gopher fixtures resolve to `labels=off`; `hyottoko.png` resolves to `labels=on`.
-- [ ] SPRITE-004 status is `implemented` and the proposal index reflects it.
+- [x] `sanitize_label` rejects sanitized slugs shorter than 3 characters.
+- [x] `resolve_labels_mode("auto", ...)` uses the `>= max(3, ceil(0.10 * N_cells))` count floor.
+- [x] `make fmt lint test` passes.
+- [x] Both gopher fixtures resolve to `labels=off`; `hyottoko.png` resolves to `labels=on`.
+- [x] SPRITE-004 status is `implemented` and the proposal index reflects it.

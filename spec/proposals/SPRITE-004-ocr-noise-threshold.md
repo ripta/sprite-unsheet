@@ -1,8 +1,8 @@
 # SPRITE-004: OCR auto-resolution flips on a single noise hit
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-06
-**Updated:** 2026-05-07
+**Updated:** 2026-05-08
 
 ## Dependencies
 
@@ -213,6 +213,10 @@ None. All open questions resolved as of 2026-05-06.
 - 2026-05-07: Scheduled into Phase 3 (`spec/phases/phase-3-ocr-count-floor.md`). Status advanced to `scheduled`. Phase 3
   sequences after Phase 2 (SPRITE-002) so the OCR strip is sane before retuning the auto-resolution trigger against
   fixture noise.
+- 2026-05-08: Phase 3 closed. Re-running `--labels=auto` against the reference fixtures confirms the predicted
+  separation: `gopher-01.png` and `gopher-02.png` resolve to `labels=off` with zero surviving above-threshold slugs;
+  `hyottoko.png` resolves to `labels=on` with 30 surviving slugs, including legitimate 3-letter labels (`sad`, `hot`)
+  that the length-3 filter correctly preserves. Status advanced to `implemented`.
 
 ## References
 
