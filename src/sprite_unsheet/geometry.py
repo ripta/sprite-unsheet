@@ -27,7 +27,17 @@ def detect_margins(image: Image.Image) -> tuple[int, int, int, int]:
     top-left corner pixel within `BG_DIVERGENCE` per RGB channel. The
     returned offsets locate the first content row/column from each edge.
     A fully-uniform image returns `(0, 0, 0, 0)`.
+
+    When the source has an alpha channel and the corner pixel is fully
+    transparent, the corner-color match is meaningless: alpha-keyed
+    sheets pack each sprite with its own transparent padding, and
+    scanning would mistake per-cell padding for sheet margin. In that
+    case the heuristic bails out and returns `(0, 0, 0, 0)`.
     """
+    if image.mode in ("RGBA", "LA") or (image.mode == "P" and "transparency" in image.info):
+        rgba = np.array(image.convert("RGBA"))
+        if rgba[0, 0, 3] == 0:
+            return 0, 0, 0, 0
     arr = np.array(image.convert("RGB"))
     height, width = arr.shape[:2]
     corner = arr[0, 0].astype(np.int32)

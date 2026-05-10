@@ -18,6 +18,7 @@ def test_help_exits_zero() -> None:
         "--keying",
         "--label-fraction",
         "--bg-tolerance",
+        "--margin",
         "--ocr-min-confidence",
         "--dump-cells",
         "--dump-masks",

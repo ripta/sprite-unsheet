@@ -103,6 +103,17 @@ def main(
             ),
         ),
     ] = 8,
+    margin: Annotated[
+        tuple[int, int, int, int] | None,
+        typer.Option(
+            "--margin",
+            help=(
+                "Sheet margin (TOP RIGHT BOTTOM LEFT) in pixels. All four "
+                "integers are required. When absent, the margin is detected "
+                "from the corner pixel."
+            ),
+        ),
+    ] = None,
     ocr_min_confidence: Annotated[
         int,
         typer.Option(
@@ -151,7 +162,10 @@ def main(
     source_bytes = sheet.read_bytes()
 
     resolved_keying = masking.resolve_keying_mode(sheet_image, keying.value)
-    cells = list(geometry.slice_cells(sheet_image, rows, cols))
+
+    resolved_margin = geometry.detect_margins(sheet_image) if margin is None else margin
+
+    cells = list(geometry.slice_cells(sheet_image, rows, cols, margin=resolved_margin))
 
     fraction_needed = labels != LabelsMode.off or dump_labels is not None
     if label_fraction is not None:

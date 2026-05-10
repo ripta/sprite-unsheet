@@ -122,6 +122,17 @@ def test_detect_margins_uniform_image_returns_zero_margins() -> None:
     assert detect_margins(img) == (0, 0, 0, 0)
 
 
+def test_detect_margins_rgba_transparent_corner_returns_zero_margins() -> None:
+    """Alpha-keyed sheets pack each sprite with its own transparent padding;
+    scanning would mistake per-cell padding for sheet margin, so the
+    heuristic bails out when the corner pixel is fully transparent."""
+    arr = np.zeros((32, 32, 4), dtype=np.uint8)
+    arr[8:24, 8:24, :3] = 255
+    arr[8:24, 8:24, 3] = 255
+    img = Image.fromarray(arr, mode="RGBA")
+    assert detect_margins(img) == (0, 0, 0, 0)
+
+
 def test_slice_cells_respects_explicit_margin() -> None:
     width, height = 1408, 768
     rows, cols = 6, 10
