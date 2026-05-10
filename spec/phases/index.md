@@ -14,5 +14,5 @@ phase status changes.
 | [5](phase-5-golden-file-tests.md) | SPRITE-005 | Golden-file tests | COMPLETE | 4/4 |
 | [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | COMPLETE | 2/2 |
 | [7](phase-7-foreground-bleed-mitigation.md) | SPRITE-006 | Foreground bleed mitigation | COMPLETE | 3/3 |
-| [8](phase-8-tighten-bg-tolerance-default.md) | SPRITE-007 | Tighten `--bg-tolerance` default | IN PROGRESS | 2/4 |
+| [8](phase-8-tighten-bg-tolerance-default.md) | SPRITE-007 | Tighten `--bg-tolerance` default | IN PROGRESS | 3/4 |
 | [9](phase-9-margin-aware-slicing.md) | SPRITE-008 | Margin-aware sprite-sheet slicing | PLANNED | 0/5 |

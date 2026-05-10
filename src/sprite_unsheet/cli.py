@@ -102,7 +102,7 @@ def main(
                 "the resolved keying is color."
             ),
         ),
-    ] = 12,
+    ] = 8,
     ocr_min_confidence: Annotated[
         int,
         typer.Option(

@@ -15,7 +15,11 @@
 ## Summary
 
 Lower the default `--bg-tolerance` in `src/sprite_unsheet/cli.py` from `24`
-to `12`. Re-lock the `examples/gopher-01.png` goldens against the new
+to `8`. The value was first settled at `12` based on the initial sweep; the
+Phase 8 Milestone 8.3 full-sheet eyeball pass surfaced destructive bleed at
+`tol=12` on gopher-01 cells the original sweep table did not enumerate
+(`r1c2`, `r2c3`, `r2c4`), forcing the value down to `8`. See the Decision
+Log entry dated 2026-05-09. Re-lock the `examples/gopher-01.png` goldens against the new
 default. Defer the `examples/hyottoko.png` golden re-lock to SPRITE-008
 because the hyottoko sheet has a separately-discovered slicing defect that
 would otherwise launder broken bytes into the regression contract; during
@@ -110,16 +114,29 @@ full-sheet visual scan on every golden regen.
 
 ### New default value
 
-**Decision:** Lower `--bg-tolerance` default from `24` to `12`.
+**Decision:** Lower `--bg-tolerance` default from `24` to `8`. Originally
+settled at `12` based on the proposal-time sweep; revised to `8` after the
+Phase 8 Milestone 8.3 full-sheet eyeball pass surfaced destructive bleed
+at `tol=12` on gopher-01 cells absent from the sweep table.
 
-**Rationale:** `12` is the highest value in the swept range that keeps
-the most fragile cells (gopher-01 `r0c1`, gopher-02 `r1c2`, gopher-02
-`r1c3`) intact, and it sits inside every other inspected cell's sweet
-spot. SPRITE-006's Tier 2 proposed `16` then `12` as the candidate
-values; `16` fails the three most-fragile cells per the sweep, leaving
-`12`. A still-tighter default (`8` or `4`) would not fix any cell that
-`12` already fixes, would worsen the under-fill fringe risk on outer
-cells, and has no empirical support from the sweep.
+**Rationale:** The original `12` decision rested on the sweep table's claim
+that the most-fragile cells were gopher-01 `r0c1`, gopher-02 `r1c2`, and
+gopher-02 `r1c3`, all with sweet spot `tol≤12`. The Milestone 8.3 eyeball
+pass found that gopher-01 `r1c2`, `r2c3`, and `r2c4` exhibit destructive
+bleed at `tol=12` — body removed entirely, only the outline surviving.
+These cells were not surveyed in the original sweep table; their actual
+sweet spot is `tol≤8`. The earlier rationale's claim that "a still-tighter
+default would not fix any cell that 12 already fixes" was wrong because
+the sweep table was incomplete. `8` is the highest value in the swept
+range that keeps every gopher-01 cell observed in the eyeball pass intact;
+the SPRITE-007 process change (full-sheet scan before re-locking goldens)
+is the mechanism that produced the corrected evidence. The under-fill
+fringe is moderately worse on outer cells than at `12`, but no destructive
+bleed remains on the gopher-01 cells inspected. Gopher-01 `r2c6` retains
+a known under-fill of its lower body at `tol=8` (sweet spot `tol≤4`); that
+limitation is accepted rather than driving the default to `4`, which
+would worsen the perimeter fringe on every outer cell across all three
+fixtures.
 
 ### Help-text update
 
@@ -141,11 +158,11 @@ output.
 
 **Rationale:** `hyottoko` has a margin offset of 13px (top) and 19px
 (left) from the sheet edge; the current `geometry.slice_cells` ignores
-the margin and clips row 0 cells. Re-locking hyottoko at `tol=12` with
-the existing miscentered slicing would lock still-broken bytes into the
-regression contract, which is the exact mistake this proposal exists to
-correct. SPRITE-008 covers the slicing fix and re-introduces the
-hyottoko pixel-lock with margin-corrected output.
+the margin and clips row 0 cells. Re-locking hyottoko at the new
+default with the existing miscentered slicing would lock still-broken
+bytes into the regression contract, which is the exact mistake this
+proposal exists to correct. SPRITE-008 covers the slicing fix and
+re-introduces the hyottoko pixel-lock with margin-corrected output.
 
 ### Hyottoko test during the SPRITE-007 → SPRITE-008 window
 
@@ -155,12 +172,12 @@ real-sha256 manifest assertions; keep file count, manifest schema, and
 labels/keying-mode assertions. Add a docstring note that the pixel-lock
 is re-introduced under SPRITE-008.
 
-**Rationale:** Tightening `tol=12` changes hyottoko bytes globally. The
-choice is between (a) downgrading to smoke for one cycle, (b) re-locking
-miscentered output, or (c) collapsing SPRITE-007 into SPRITE-008. Option
-(a) is the only path that ships the bleed fix immediately without
-laundering broken bytes. The downgrade is transitional and reversed in
-SPRITE-008's milestones.
+**Rationale:** Tightening the default changes hyottoko bytes globally.
+The choice is between (a) downgrading to smoke for one cycle, (b)
+re-locking miscentered output, or (c) collapsing SPRITE-007 into
+SPRITE-008. Option (a) is the only path that ships the bleed fix
+immediately without laundering broken bytes. The downgrade is
+transitional and reversed in SPRITE-008's milestones.
 
 ### Process change for empirical review
 
@@ -196,12 +213,13 @@ None.
 To be scheduled into a new phase. Four milestones, intended to be
 mirrored 1:1 into the phase document:
 
-1. Lower the `--bg-tolerance` default from `24` to `12` in
+1. Lower the `--bg-tolerance` default from `24` to `8` in
    `src/sprite_unsheet/cli.py`. Update help text if it references the
    prior default. Update or annotate any `tests/test_masking.py`
    assertions that hard-code `bg_tolerance=24` only if the default change
    breaks them; do not change the test parameter values themselves unless
-   they are testing the default specifically.
+   they are testing the default specifically. Originally executed at
+   value `12`; revised down to `8` under Milestone 8.3's eyeball pass.
 2. Downgrade `tests/test_hyottoko_golden.py` to a smoke check per the
    "Hyottoko test during the SPRITE-007 → SPRITE-008 window" decision.
    Add a docstring note pointing at SPRITE-008 as the proposal that
@@ -217,7 +235,7 @@ mirrored 1:1 into the phase document:
    regenerate hyottoko goldens; that is SPRITE-008's job.
 4. Mark SPRITE-007 as `implemented`. Append a Decision Log entry to
    SPRITE-006 recording that Tier 2 shipped under SPRITE-007 with final
-   value `12`. Append a Decision Log entry to SPRITE-001 §"Foreground-on-
+   value `8`. Append a Decision Log entry to SPRITE-001 §"Foreground-on-
    foreground risk" updating the prior closure note. Update
    `spec/proposals/index.md` and `spec/phases/index.md`.
 
@@ -245,6 +263,22 @@ mirrored 1:1 into the phase document:
   advanced from `accepted` to `scheduled`. The phase mirrors the four
   milestones above 1:1 and depends on Phase 7 (SPRITE-006). Hyottoko
   pixel-lock restoration remains owned by SPRITE-008 / Phase 9.
+- 2026-05-09: Default value amended from `12` to `8` after Phase 8
+  Milestone 8.3 full-sheet eyeball pass. The original sweep table
+  (above) named gopher-01 `r0c1` as the most-fragile gopher-01 cell at
+  `tol≤12`, but the eyeball pass found three cells the table did not
+  enumerate — gopher-01 `r1c2`, `r2c3`, and `r2c4` — exhibiting
+  destructive bleed at `tol=12`, intact only at `tol≤8`. The "New
+  default value" Settled decision is updated in place; the original
+  rationale's claim that a tighter default "would not fix any cell that
+  12 already fixes" is documented as wrong because the sweep table was
+  incomplete. This is exactly the failure mode the SPRITE-007 process
+  change was filed to catch, and the process change worked: the
+  full-sheet eyeball pass surfaced the gap before any goldens were
+  re-locked. Gopher-01 `r2c6` retains a known under-fill of its lower
+  body at `tol=8` (sweet spot `tol≤4`); accepted as a tradeoff against
+  worsening perimeter fringe across all outer cells if the default
+  dropped to `4`.
 
 ## References
 
