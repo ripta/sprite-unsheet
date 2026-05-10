@@ -6,6 +6,7 @@ from PIL import Image
 
 from sprite_unsheet.errors import SliceError
 from sprite_unsheet.geometry import (
+    detect_margins,
     slice_cells,
     split_label_band,
 )
@@ -13,6 +14,28 @@ from sprite_unsheet.geometry import (
 
 def _blank(width: int, height: int) -> Image.Image:
     return Image.new("RGB", (width, height))
+
+
+def _with_margin(
+    top: int,
+    right: int,
+    bottom: int,
+    left: int,
+    inner_w: int,
+    inner_h: int,
+    *,
+    bg: tuple[int, int, int] = (0, 0, 0),
+    fg: tuple[int, int, int] = (255, 255, 255),
+) -> Image.Image:
+    """Build a synthetic sheet whose border matches the corner color and whose
+    inner region diverges by enough to clear `BG_DIVERGENCE`.
+    """
+    width = left + inner_w + right
+    height = top + inner_h + bottom
+    img = Image.new("RGB", (width, height), bg)
+    arr = np.array(img)
+    arr[top : top + inner_h, left : left + inner_w] = fg
+    return Image.fromarray(arr)
 
 
 @pytest.mark.parametrize(
@@ -71,6 +94,100 @@ def test_slice_cells_rejects_bad_grid(rows: int, cols: int) -> None:
 def test_slice_cells_rejects_undersized_sheet() -> None:
     with pytest.raises(SliceError):
         list(slice_cells(_blank(3, 3), 5, 5))
+
+
+def test_detect_margins_zero_for_edge_to_edge_content() -> None:
+    img = _with_margin(0, 0, 0, 0, 32, 32)
+    assert detect_margins(img) == (0, 0, 0, 0)
+
+
+@pytest.mark.parametrize(
+    ("top", "right", "bottom", "left"),
+    [
+        (4, 0, 0, 0),
+        (13, 0, 0, 19),
+        (5, 7, 9, 11),
+        (1, 1, 1, 1),
+    ],
+)
+def test_detect_margins_finds_asymmetric_margin(
+    top: int, right: int, bottom: int, left: int
+) -> None:
+    img = _with_margin(top, right, bottom, left, 40, 40)
+    assert detect_margins(img) == (top, right, bottom, left)
+
+
+def test_detect_margins_uniform_image_returns_zero_margins() -> None:
+    img = _blank(32, 32)
+    assert detect_margins(img) == (0, 0, 0, 0)
+
+
+def test_slice_cells_respects_explicit_margin() -> None:
+    width, height = 1408, 768
+    rows, cols = 6, 10
+    margin = (13, 0, 0, 19)
+    top, right, bottom, left = margin
+    inner_w = width - left - right
+    inner_h = height - top - bottom
+
+    coverage = np.zeros((height, width), dtype=np.int32)
+    for cell in slice_cells(_blank(width, height), rows, cols, margin=margin):
+        x0, y0, x1, y1 = cell.bbox
+        assert left <= x0 < x1 <= width - right
+        assert top <= y0 < y1 <= height - bottom
+        coverage[y0:y1, x0:x1] += 1
+
+    inner = coverage[top : top + inner_h, left : left + inner_w]
+    assert inner.min() == 1
+    assert inner.max() == 1
+    assert coverage.sum() == inner_w * inner_h
+
+
+def test_slice_cells_explicit_margin_overrides_detection() -> None:
+    img = _with_margin(4, 0, 0, 0, 40, 40)
+    assert detect_margins(img) == (4, 0, 0, 0)
+
+    cells = list(slice_cells(img, rows=2, cols=2, margin=(0, 0, 0, 0)))
+    width, height = img.size
+    expected_x = [c * width // 2 for c in range(3)]
+    expected_y = [r * height // 2 for r in range(3)]
+    for r in range(2):
+        for c in range(2):
+            cell = cells[r * 2 + c]
+            assert cell.bbox == (expected_x[c], expected_y[r], expected_x[c + 1], expected_y[r + 1])
+
+
+@pytest.mark.parametrize(
+    ("width", "height", "rows", "cols", "margin"),
+    [
+        (16, 16, 1, 1, (8, 0, 8, 0)),  # inner 16x0
+        (16, 16, 6, 10, (1, 0, 0, 7)),  # inner 9x15, too narrow for 10 cols
+        (16, 16, 17, 1, (0, 0, 0, 0)),  # inner 16x16, too short for 17 rows
+    ],
+)
+def test_slice_cells_rejects_inner_region_too_small_for_grid(
+    width: int, height: int, rows: int, cols: int, margin: tuple[int, int, int, int]
+) -> None:
+    with pytest.raises(SliceError):
+        list(slice_cells(_blank(width, height), rows, cols, margin=margin))
+
+
+@pytest.mark.parametrize(
+    "margin",
+    [
+        (-1, 0, 0, 0),
+        (0, -1, 0, 0),
+        (0, 0, -1, 0),
+        (0, 0, 0, -1),
+        (10, 0, 10, 0),  # top + bottom == height, leaves zero inner height
+        (0, 9, 0, 8),  # right + left > width
+    ],
+)
+def test_slice_cells_rejects_negative_or_oversized_margin(
+    margin: tuple[int, int, int, int],
+) -> None:
+    with pytest.raises(SliceError):
+        list(slice_cells(_blank(16, 20), rows=2, cols=2, margin=margin))
 
 
 @pytest.mark.parametrize(

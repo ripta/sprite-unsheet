@@ -15,4 +15,4 @@ phase status changes.
 | [6](phase-6-empirical-review.md) | SPRITE-005 | Empirical review | COMPLETE | 2/2 |
 | [7](phase-7-foreground-bleed-mitigation.md) | SPRITE-006 | Foreground bleed mitigation | COMPLETE | 3/3 |
 | [8](phase-8-tighten-bg-tolerance-default.md) | SPRITE-007 | Tighten `--bg-tolerance` default | COMPLETE | 4/4 |
-| [9](phase-9-margin-aware-slicing.md) | SPRITE-008 | Margin-aware sprite-sheet slicing | PLANNED | 0/5 |
+| [9](phase-9-margin-aware-slicing.md) | SPRITE-008 | Margin-aware sprite-sheet slicing | IN PROGRESS | 1/5 |

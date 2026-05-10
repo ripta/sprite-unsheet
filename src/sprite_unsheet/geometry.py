@@ -3,9 +3,12 @@
 from collections.abc import Iterator
 from typing import NamedTuple
 
+import numpy as np
 from PIL import Image
 
 from .errors import SliceError
+
+BG_DIVERGENCE = 15
 
 
 class CellSlice(NamedTuple):
@@ -17,24 +20,64 @@ class CellSlice(NamedTuple):
     cell_image: Image.Image
 
 
-def slice_cells(image: Image.Image, rows: int, cols: int) -> Iterator[CellSlice]:
-    """Yield row-major cell slices from a sprite sheet using floor-style boundaries."""
+def detect_margins(image: Image.Image) -> tuple[int, int, int, int]:
+    """Return `(top, right, bottom, left)` margins around the cell grid.
+
+    A row or column counts as background when every pixel matches the
+    top-left corner pixel within `BG_DIVERGENCE` per RGB channel. The
+    returned offsets locate the first content row/column from each edge.
+    A fully-uniform image returns `(0, 0, 0, 0)`.
+    """
+    arr = np.array(image.convert("RGB"))
+    height, width = arr.shape[:2]
+    corner = arr[0, 0].astype(np.int32)
+    diffs = np.abs(arr.astype(np.int32) - corner).max(axis=2)
+    row_has_content = (diffs > BG_DIVERGENCE).any(axis=1)
+    col_has_content = (diffs > BG_DIVERGENCE).any(axis=0)
+    if not row_has_content.any() or not col_has_content.any():
+        return 0, 0, 0, 0
+    top = int(np.argmax(row_has_content))
+    bottom_idx = int(height - 1 - np.argmax(row_has_content[::-1]))
+    left = int(np.argmax(col_has_content))
+    right_idx = int(width - 1 - np.argmax(col_has_content[::-1]))
+    return top, width - 1 - right_idx, height - 1 - bottom_idx, left
+
+
+def slice_cells(
+    image: Image.Image,
+    rows: int,
+    cols: int,
+    margin: tuple[int, int, int, int] = (0, 0, 0, 0),
+) -> Iterator[CellSlice]:
+    """Yield row-major cell slices from a sprite sheet using floor-style boundaries.
+
+    `margin` is `(top, right, bottom, left)` in pixels; cells tile the
+    inner region `(left, top, width-right, height-bottom)`. The yielded
+    `bbox` stays in original-sheet coordinates so callers can locate a
+    cell back in the input.
+    """
     if rows < 1 or cols < 1:
         raise SliceError(f"rows and cols must be >= 1, got rows={rows}, cols={cols}")
 
+    top, right, bottom, left = margin
+    if min(top, right, bottom, left) < 0:
+        raise SliceError(f"margin components must be >= 0, got {margin}")
+
     width, height = image.size
-    if width < cols or height < rows:
+    inner_w = width - left - right
+    inner_h = height - top - bottom
+    if inner_w < cols or inner_h < rows:
         raise SliceError(
-            f"sheet {width}x{height} too small for {rows}x{cols} grid; "
-            "every cell must be at least 1x1"
+            f"inner region {inner_w}x{inner_h} too small for {rows}x{cols} grid; "
+            f"sheet {width}x{height} with margin {margin}"
         )
 
     for r in range(rows):
-        y0 = r * height // rows
-        y1 = (r + 1) * height // rows
+        y0 = top + r * inner_h // rows
+        y1 = top + (r + 1) * inner_h // rows
         for c in range(cols):
-            x0 = c * width // cols
-            x1 = (c + 1) * width // cols
+            x0 = left + c * inner_w // cols
+            x1 = left + (c + 1) * inner_w // cols
             bbox = (x0, y0, x1, y1)
             yield CellSlice(row=r, col=c, bbox=bbox, cell_image=image.crop(bbox))
 

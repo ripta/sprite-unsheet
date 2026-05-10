@@ -3,7 +3,7 @@
 **Goal**: Teach `geometry.slice_cells` to detect and respect margins around the cell grid, expose a `--margin` CLI
 override, record the resolved margin in the manifest, and re-introduce the hyottoko pixel-lock against
 margin-corrected output.
-**Status**: PLANNED
+**Status**: IN PROGRESS
 **Complexity**: MEDIUM
 **Dependencies**: Phase 8
 
@@ -36,7 +36,7 @@ required four-int `--margin TOP RIGHT BOTTOM LEFT` override; `margin` object in 
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 9.1 | Add `detect_margins`; teach `slice_cells` to respect margins | NOT STARTED |
+| 9.1 | Add `detect_margins`; teach `slice_cells` to respect margins | DONE |
 | 9.2 | Wire `--margin TOP RIGHT BOTTOM LEFT` flag into the CLI | NOT STARTED |
 | 9.3 | Extend the manifest with the `margin` object | NOT STARTED |
 | 9.4 | Detect/sweep, eyeball pass, re-introduce hyottoko pixel-lock, regenerate goldens | NOT STARTED |
