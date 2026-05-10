@@ -7,6 +7,13 @@
     "rows": 6,
     "cols": 10
   },
+  "margin": {
+    "top": 13,
+    "right": 0,
+    "bottom": 0,
+    "left": 19,
+    "source": "detected"
+  },
   "labels": "on",
   "keying": "color",
   "label_fraction": 0.22,

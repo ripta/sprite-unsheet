@@ -7,6 +7,7 @@ from typing import Any, Literal
 
 ResolvedLabelsMode = Literal["on", "off"]
 ResolvedKeyingMode = Literal["color", "alpha"]
+MarginSource = Literal["detected", "explicit"]
 
 
 def derive_filename(
@@ -54,6 +55,8 @@ def build_manifest(
     source_bytes: bytes,
     rows: int,
     cols: int,
+    margin: tuple[int, int, int, int],
+    margin_source: MarginSource,
     resolved_labels: ResolvedLabelsMode,
     resolved_keying: ResolvedKeyingMode,
     label_fraction: float | None,
@@ -62,15 +65,24 @@ def build_manifest(
     """Assemble the full manifest dict in spec key order.
 
     `source.path` is the basename of `source_path`; `source.sha256` is computed
-    from `source_bytes`. `label_fraction` is included only when
-    `resolved_labels == "on"`.
+    from `source_bytes`. `margin` is `(top, right, bottom, left)`;
+    `margin_source` records whether the values were detected or supplied
+    explicitly. `label_fraction` is included only when `resolved_labels == "on"`.
     """
+    top, right, bottom, left = margin
     manifest: dict[str, Any] = {
         "source": {
             "path": Path(source_path).name,
             "sha256": hashlib.sha256(source_bytes).hexdigest(),
         },
         "grid": {"rows": rows, "cols": cols},
+        "margin": {
+            "top": top,
+            "right": right,
+            "bottom": bottom,
+            "left": left,
+            "source": margin_source,
+        },
         "labels": resolved_labels,
         "keying": resolved_keying,
     }

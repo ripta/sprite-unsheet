@@ -26,7 +26,7 @@ def test_gopher_02_smoke(tmp_path: Path) -> None:
     assert all_files == expected_files, f"unexpected output files: {all_files}"
 
     manifest = read_manifest(out_dir)
-    assert set(manifest.keys()) == {"source", "grid", "labels", "keying", "cells"}
+    assert set(manifest.keys()) == {"source", "grid", "margin", "labels", "keying", "cells"}
     assert set(manifest["source"].keys()) == {"path", "sha256"}
     assert manifest["grid"] == {"rows": ROWS, "cols": COLS}
 

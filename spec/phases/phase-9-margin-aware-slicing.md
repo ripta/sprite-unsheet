@@ -38,7 +38,7 @@ required four-int `--margin TOP RIGHT BOTTOM LEFT` override; `margin` object in 
 |-----------|-------------|--------|
 | 9.1 | Add `detect_margins`; teach `slice_cells` to respect margins | DONE |
 | 9.2 | Wire `--margin TOP RIGHT BOTTOM LEFT` flag into the CLI | DONE |
-| 9.3 | Extend the manifest with the `margin` object | NOT STARTED |
+| 9.3 | Extend the manifest with the `margin` object | DONE |
 | 9.4 | Detect/sweep, eyeball pass, re-introduce hyottoko pixel-lock, regenerate goldens | NOT STARTED |
 | 9.5 | Update proposals and indexes; advance SPRITE-008 to `implemented` | NOT STARTED |
 

@@ -163,7 +163,12 @@ def main(
 
     resolved_keying = masking.resolve_keying_mode(sheet_image, keying.value)
 
-    resolved_margin = geometry.detect_margins(sheet_image) if margin is None else margin
+    if margin is None:
+        resolved_margin = geometry.detect_margins(sheet_image)
+        margin_source: manifest.MarginSource = "detected"
+    else:
+        resolved_margin = margin
+        margin_source = "explicit"
 
     cells = list(geometry.slice_cells(sheet_image, rows, cols, margin=resolved_margin))
 
@@ -271,6 +276,8 @@ def main(
         source_bytes=source_bytes,
         rows=rows,
         cols=cols,
+        margin=resolved_margin,
+        margin_source=margin_source,
         resolved_labels=resolved_labels,
         resolved_keying=resolved_keying,
         label_fraction=resolved_fraction if resolved_labels == "on" else None,

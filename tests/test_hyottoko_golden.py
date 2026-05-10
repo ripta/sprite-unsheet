@@ -28,6 +28,7 @@ def test_hyottoko_golden(tmp_path: Path) -> None:
     assert set(manifest.keys()) == {
         "source",
         "grid",
+        "margin",
         "labels",
         "keying",
         "label_fraction",

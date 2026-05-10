@@ -79,6 +79,8 @@ def test_build_manifest_labels_on_includes_fraction() -> None:
         source_bytes=b"fake",
         rows=6,
         cols=10,
+        margin=(13, 0, 0, 19),
+        margin_source="detected",
         resolved_labels="on",
         resolved_keying="color",
         label_fraction=0.22,
@@ -89,11 +91,26 @@ def test_build_manifest_labels_on_includes_fraction() -> None:
         "sha256": hashlib.sha256(b"fake").hexdigest(),
     }
     assert m["grid"] == {"rows": 6, "cols": 10}
+    assert m["margin"] == {
+        "top": 13,
+        "right": 0,
+        "bottom": 0,
+        "left": 19,
+        "source": "detected",
+    }
     assert m["labels"] == "on"
     assert m["keying"] == "color"
     assert m["label_fraction"] == 0.22
     assert m["cells"] == []
-    assert list(m.keys()) == ["source", "grid", "labels", "keying", "label_fraction", "cells"]
+    assert list(m.keys()) == [
+        "source",
+        "grid",
+        "margin",
+        "labels",
+        "keying",
+        "label_fraction",
+        "cells",
+    ]
 
 
 def test_build_manifest_labels_off_omits_fraction() -> None:
@@ -102,6 +119,8 @@ def test_build_manifest_labels_off_omits_fraction() -> None:
         source_bytes=b"x",
         rows=5,
         cols=7,
+        margin=(0, 0, 0, 0),
+        margin_source="explicit",
         resolved_labels="off",
         resolved_keying="alpha",
         label_fraction=None,
@@ -109,7 +128,14 @@ def test_build_manifest_labels_off_omits_fraction() -> None:
     )
     assert "label_fraction" not in m
     assert m["source"]["path"] == "gopher-01.png"
-    assert list(m.keys()) == ["source", "grid", "labels", "keying", "cells"]
+    assert m["margin"] == {
+        "top": 0,
+        "right": 0,
+        "bottom": 0,
+        "left": 0,
+        "source": "explicit",
+    }
+    assert list(m.keys()) == ["source", "grid", "margin", "labels", "keying", "cells"]
 
 
 def test_write_manifest_format(tmp_path: Path) -> None:
@@ -118,6 +144,8 @@ def test_write_manifest_format(tmp_path: Path) -> None:
         source_bytes=b"fake",
         rows=1,
         cols=1,
+        margin=(13, 0, 0, 19),
+        margin_source="detected",
         resolved_labels="on",
         resolved_keying="color",
         label_fraction=0.22,
@@ -144,6 +172,13 @@ def test_write_manifest_format(tmp_path: Path) -> None:
         '  "grid": {\n'
         '    "rows": 1,\n'
         '    "cols": 1\n'
+        "  },\n"
+        '  "margin": {\n'
+        '    "top": 13,\n'
+        '    "right": 0,\n'
+        '    "bottom": 0,\n'
+        '    "left": 19,\n'
+        '    "source": "detected"\n'
         "  },\n"
         '  "labels": "on",\n'
         '  "keying": "color",\n'
