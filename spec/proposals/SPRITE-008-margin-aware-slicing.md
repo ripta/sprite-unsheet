@@ -1,6 +1,6 @@
 # SPRITE-008: Margin-aware sprite-sheet slicing
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -168,8 +168,8 @@ None.
 
 ## Milestones
 
-To be scheduled into a new phase. Five milestones, intended to be
-mirrored 1:1 into the phase document:
+Scheduled into Phase 9 (`spec/phases/phase-9-margin-aware-slicing.md`)
+and mirrored 1:1 into that phase document:
 
 1. Add `detect_margins` to `src/sprite_unsheet/geometry.py` using the
    corner-divergence heuristic. Update `slice_cells` to take an
@@ -177,14 +177,16 @@ mirrored 1:1 into the phase document:
    height-bottom)`. Keep `source_bbox` in original-sheet coordinates.
    Add unit tests covering: zero-margin fixture, asymmetric-margin
    fixture, explicit-margin override, and an edge case where the
-   inner region is too small for the requested grid.
+   inner region is too small for the requested grid
+   (complete 2026-05-09).
 2. Wire the `--margin TOP RIGHT BOTTOM LEFT` flag into
    `src/sprite_unsheet/cli.py`. Resolve to detected margins when the
    flag is absent. Pass the resolved tuple plus its `source`
-   ("detected" | "explicit") to the manifest builder.
+   ("detected" | "explicit") to the manifest builder
+   (complete 2026-05-09).
 3. Extend `src/sprite_unsheet/manifest.py` with the `margin` object
    (four ints + source). Update the manifest golden bytes for all
-   three fixtures.
+   three fixtures (complete 2026-05-09).
 4. Run `uv run python scripts/inspect_margins.py` and the bleed sweep
    (`uv run python scripts/bleed_sweep.py`) and produce overlay PNGs
    plus per-cell strips under `tmp/`. Hand the artifacts to the user
@@ -197,10 +199,11 @@ mirrored 1:1 into the phase document:
    the SPRITE-007 transitional downgrade) and regenerate goldens via
    `uv run pytest --update-golden tests/test_hyottoko_golden.py
    tests/test_gopher_01_golden.py`. Re-run `make test` and
-   `make lint` without `--update-golden`.
+   `make lint` without `--update-golden` (complete 2026-05-09).
 5. Mark SPRITE-008 as `implemented`. Append a Decision Log entry to
    SPRITE-007 recording the hyottoko pixel-lock restoration. Update
-   `spec/proposals/index.md` and `spec/phases/index.md`.
+   `spec/proposals/index.md` and `spec/phases/index.md`
+   (complete 2026-05-09).
 
 ## Decision Log
 
@@ -228,6 +231,14 @@ mirrored 1:1 into the phase document:
   margins after the refinement: gopher-01 `0/0/0/0`, gopher-02
   `4/0/0/0`, hyottoko `13/10/3/19`. Threshold and overall shape of the
   heuristic are unchanged.
+- 2026-05-09: Phase 9 closed COMPLETE. `detect_margins` plus the CLI
+  `--margin TOP RIGHT BOTTOM LEFT` override, the manifest `margin`
+  object, and the hyottoko pixel-lock restoration all landed; the
+  detector heuristic was tightened mid-phase to require
+  `MIN_CONTENT_PIXELS = 2` (logged in the entry above). The Phase 9.4
+  full-sheet eyeball pass found no residual gutter ridge on hyottoko,
+  so SPRITE-009 is not being filed and the gutter follow-up is closed
+  out. Status advanced from `scheduled` to `implemented`.
 
 ## References
 

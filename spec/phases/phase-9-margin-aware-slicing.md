@@ -3,7 +3,7 @@
 **Goal**: Teach `geometry.slice_cells` to detect and respect margins around the cell grid, expose a `--margin` CLI
 override, record the resolved margin in the manifest, and re-introduce the hyottoko pixel-lock against
 margin-corrected output.
-**Status**: IN PROGRESS
+**Status**: COMPLETE
 **Complexity**: MEDIUM
 **Dependencies**: Phase 8
 
@@ -40,7 +40,7 @@ required four-int `--margin TOP RIGHT BOTTOM LEFT` override; `margin` object in 
 | 9.2 | Wire `--margin TOP RIGHT BOTTOM LEFT` flag into the CLI | DONE |
 | 9.3 | Extend the manifest with the `margin` object | DONE |
 | 9.4 | Detect/sweep, eyeball pass, re-introduce hyottoko pixel-lock, regenerate goldens | DONE |
-| 9.5 | Update proposals and indexes; advance SPRITE-008 to `implemented` | NOT STARTED |
+| 9.5 | Update proposals and indexes; advance SPRITE-008 to `implemented` | DONE |
 
 ### Milestone 9.1: Add `detect_margins`; teach `slice_cells` to respect margins
 
@@ -134,16 +134,16 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] `src/sprite_unsheet/geometry.py` exposes `detect_margins` and `slice_cells` accepts an explicit margin; unit
+- [x] `src/sprite_unsheet/geometry.py` exposes `detect_margins` and `slice_cells` accepts an explicit margin; unit
   tests cover zero-margin, asymmetric-margin, explicit-override, and too-small-inner-region cases.
-- [ ] `src/sprite_unsheet/cli.py` accepts `--margin TOP RIGHT BOTTOM LEFT` and rejects partial forms; absent flag
+- [x] `src/sprite_unsheet/cli.py` accepts `--margin TOP RIGHT BOTTOM LEFT` and rejects partial forms; absent flag
   resolves to detected margins.
-- [ ] `manifest.json` carries a top-level `margin` object with `top`/`right`/`bottom`/`left` ints and `source`
+- [x] `manifest.json` carries a top-level `margin` object with `top`/`right`/`bottom`/`left` ints and `source`
   (`"detected"` or `"explicit"`); golden manifests for all three fixtures reflect the new field.
-- [ ] Margin-overlay PNGs and corrected hyottoko strips have been produced and the user has confirmed both via a
+- [x] Margin-overlay PNGs and corrected hyottoko strips have been produced and the user has confirmed both via a
   full-sheet eyeball pass; verdict and any SPRITE-009 follow-up decision recorded in this document.
-- [ ] `tests/test_hyottoko_golden.py` pixel-lock and real-sha256 manifest assertions restored; transitional docstring
+- [x] `tests/test_hyottoko_golden.py` pixel-lock and real-sha256 manifest assertions restored; transitional docstring
   removed.
-- [ ] Hyottoko and gopher-01 goldens regenerated; `make test` and `make lint` pass without `--update-golden`.
-- [ ] SPRITE-008 status is `implemented` and the proposal index reflects it; SPRITE-007 Decision Log records the
+- [x] Hyottoko and gopher-01 goldens regenerated; `make test` and `make lint` pass without `--update-golden`.
+- [x] SPRITE-008 status is `implemented` and the proposal index reflects it; SPRITE-007 Decision Log records the
   pixel-lock restoration.

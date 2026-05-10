@@ -288,6 +288,11 @@ mirrored 1:1 into the phase document:
   `tests/test_hyottoko_golden.py` transitionally downgraded to smoke
   pending SPRITE-008's margin-aware slicing fix and pixel-lock
   restoration. Status advanced from `scheduled` to `implemented`.
+- 2026-05-09: Hyottoko pixel-lock restored under SPRITE-008 / Phase 9.
+  The transitional smoke-only downgrade applied in Phase 8 Milestone
+  8.2 has been reversed; `tests/test_hyottoko_golden.py` carries the
+  pixel-lock and real-sha256 manifest assertions again, against
+  margin-corrected output. SPRITE-007 status unchanged.
 
 ## References
 
