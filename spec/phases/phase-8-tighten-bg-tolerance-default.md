@@ -3,7 +3,7 @@
 **Goal**: Ship SPRITE-006's Tier 2 (lower the `--bg-tolerance` default to `12`) and re-lock the gopher-01 goldens
 against the new default; transitionally downgrade the hyottoko pixel-lock so the bleed fix can ship without laundering
 miscentered bytes.
-**Status**: PLANNED
+**Status**: IN PROGRESS
 **Complexity**: LOW
 **Dependencies**: Phase 7
 
@@ -35,7 +35,7 @@ test transitionally downgraded; full-sheet visual scan required before re-lockin
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| 8.1 | Lower the `--bg-tolerance` default from `24` to `12` | NOT STARTED |
+| 8.1 | Lower the `--bg-tolerance` default from `24` to `12` | DONE |
 | 8.2 | Downgrade `tests/test_hyottoko_golden.py` to a smoke check | NOT STARTED |
 | 8.3 | Sweep, eyeball pass, regenerate gopher-01 goldens | NOT STARTED |
 | 8.4 | Update proposals and indexes; advance SPRITE-007 to `implemented` | NOT STARTED |

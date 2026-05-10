@@ -107,7 +107,7 @@ def build_contact(name: str) -> None:
                 continue
             cell_path = fixture_root / f"tol-{tol:02d}" / filename
             cell_img = Image.open(cell_path).convert("RGBA")
-            tile = Image.new("RGBA", cell_img.size, CONTACT_BG + (255,))
+            tile = Image.new("RGBA", cell_img.size, (*CONTACT_BG, 255))
             tile.alpha_composite(cell_img)
             sheet.paste(tile.convert("RGB"), (LABEL_WIDTH + ci * cw, y))
 
