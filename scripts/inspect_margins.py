@@ -24,19 +24,23 @@ FIXTURES: tuple[tuple[str, int, int], ...] = (
 )
 
 BG_DIVERGENCE = 15
+MIN_CONTENT_PIXELS = 2
 
 
 def detect_margins(arr: np.ndarray) -> tuple[int, int, int, int]:
     """Return `(top, right, bottom, left)` margins in pixels.
 
-    A row or column is "background" if every pixel matches the
-    top-left corner pixel within `BG_DIVERGENCE` per channel.
+    A row or column counts as background when fewer than
+    `MIN_CONTENT_PIXELS` pixels diverge from the top-left corner pixel
+    by more than `BG_DIVERGENCE` per channel; the count-floor filters
+    single-pixel edge noise. Mirrors `sprite_unsheet.geometry.detect_margins`.
     """
     height, width = arr.shape[:2]
     corner = arr[0, 0].astype(np.int32)
     diffs = np.abs(arr.astype(np.int32) - corner).max(axis=2)
-    row_has_content = (diffs > BG_DIVERGENCE).any(axis=1)
-    col_has_content = (diffs > BG_DIVERGENCE).any(axis=0)
+    content = diffs > BG_DIVERGENCE
+    row_has_content = content.sum(axis=1) >= MIN_CONTENT_PIXELS
+    col_has_content = content.sum(axis=0) >= MIN_CONTENT_PIXELS
     top = int(np.argmax(row_has_content))
     bottom_idx = int(height - 1 - np.argmax(row_has_content[::-1]))
     left = int(np.argmax(col_has_content))

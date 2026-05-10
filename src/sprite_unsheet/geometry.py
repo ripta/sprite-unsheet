@@ -9,6 +9,7 @@ from PIL import Image
 from .errors import SliceError
 
 BG_DIVERGENCE = 15
+MIN_CONTENT_PIXELS = 2
 
 
 class CellSlice(NamedTuple):
@@ -23,10 +24,16 @@ class CellSlice(NamedTuple):
 def detect_margins(image: Image.Image) -> tuple[int, int, int, int]:
     """Return `(top, right, bottom, left)` margins around the cell grid.
 
-    A row or column counts as background when every pixel matches the
-    top-left corner pixel within `BG_DIVERGENCE` per RGB channel. The
-    returned offsets locate the first content row/column from each edge.
-    A fully-uniform image returns `(0, 0, 0, 0)`.
+    A row or column counts as background when fewer than
+    `MIN_CONTENT_PIXELS` pixels diverge from the top-left corner pixel
+    by more than `BG_DIVERGENCE` per RGB channel. The returned offsets
+    locate the first content row/column from each edge. A fully-uniform
+    image returns `(0, 0, 0, 0)`.
+
+    The count-floor filters single-pixel edge noise. The hyottoko
+    fixture has one anomalous pixel at the bottom-right corner that an
+    `any()`-based scan would treat as a content row/col, collapsing the
+    detected right and bottom margins to zero.
 
     When the source has an alpha channel and the corner pixel is fully
     transparent, the corner-color match is meaningless: alpha-keyed
@@ -42,8 +49,9 @@ def detect_margins(image: Image.Image) -> tuple[int, int, int, int]:
     height, width = arr.shape[:2]
     corner = arr[0, 0].astype(np.int32)
     diffs = np.abs(arr.astype(np.int32) - corner).max(axis=2)
-    row_has_content = (diffs > BG_DIVERGENCE).any(axis=1)
-    col_has_content = (diffs > BG_DIVERGENCE).any(axis=0)
+    content = diffs > BG_DIVERGENCE
+    row_has_content = content.sum(axis=1) >= MIN_CONTENT_PIXELS
+    col_has_content = content.sum(axis=0) >= MIN_CONTENT_PIXELS
     if not row_has_content.any() or not col_has_content.any():
         return 0, 0, 0, 0
     top = int(np.argmax(row_has_content))

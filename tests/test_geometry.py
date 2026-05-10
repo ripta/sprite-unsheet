@@ -122,6 +122,21 @@ def test_detect_margins_uniform_image_returns_zero_margins() -> None:
     assert detect_margins(img) == (0, 0, 0, 0)
 
 
+def test_detect_margins_ignores_single_pixel_edge_noise() -> None:
+    """A lone diverged pixel near an edge should not collapse the margin.
+
+    Hyottoko has one anomalous pixel at the bottom-right corner that an
+    `any()`-based scan classifies as content, dragging the detected
+    right and bottom margins to zero. The count-floor filters it.
+    """
+    img = _with_margin(5, 5, 5, 5, 32, 32)
+    arr = np.array(img)
+    height, width = arr.shape[:2]
+    arr[height - 1, width - 1] = (255, 255, 255)
+    noisy = Image.fromarray(arr)
+    assert detect_margins(noisy) == (5, 5, 5, 5)
+
+
 def test_detect_margins_rgba_transparent_corner_returns_zero_margins() -> None:
     """Alpha-keyed sheets pack each sprite with its own transparent padding;
     scanning would mistake per-cell padding for sheet margin, so the

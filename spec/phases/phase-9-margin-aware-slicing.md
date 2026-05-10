@@ -39,7 +39,7 @@ required four-int `--margin TOP RIGHT BOTTOM LEFT` override; `margin` object in 
 | 9.1 | Add `detect_margins`; teach `slice_cells` to respect margins | DONE |
 | 9.2 | Wire `--margin TOP RIGHT BOTTOM LEFT` flag into the CLI | DONE |
 | 9.3 | Extend the manifest with the `margin` object | DONE |
-| 9.4 | Detect/sweep, eyeball pass, re-introduce hyottoko pixel-lock, regenerate goldens | NOT STARTED |
+| 9.4 | Detect/sweep, eyeball pass, re-introduce hyottoko pixel-lock, regenerate goldens | DONE |
 | 9.5 | Update proposals and indexes; advance SPRITE-008 to `implemented` | NOT STARTED |
 
 ### Milestone 9.1: Add `detect_margins`; teach `slice_cells` to respect margins
@@ -89,6 +89,21 @@ Tasks:
   Remove the docstring note that pointed at SPRITE-008.
 - Regenerate goldens via `uv run pytest --update-golden tests/test_hyottoko_golden.py tests/test_gopher_01_golden.py`.
 - Re-run `make test` and `make lint` without `--update-golden` and confirm both pass.
+
+#### Eyeball-pass verdict (2026-05-09)
+
+First pass against the original `any()`-based detector flagged a defect: hyottoko's right and bottom margins
+detected as `0` despite a visible right-edge background band on rows 1–2. Pixel inspection confirmed a single
+anomalous edge pixel at `(767, 1407)` (RGB `[50, 49, 47]` vs corner `[30, 32, 31]`, divergence 20) was tripping
+the "any pixel diverges" criterion and collapsing both margins. The heuristic was tightened in this milestone:
+a row/column counts as content only when at least `MIN_CONTENT_PIXELS = 2` pixels diverge from the corner by
+more than `BG_DIVERGENCE`. See SPRITE-008 Decision Log entry 2026-05-09 (heuristic refinement).
+
+After the tightening, detected margins are: gopher-01 `0/0/0/0`, gopher-02 `4/0/0/0`, hyottoko `13/10/3/19`.
+User confirmed via the regenerated overlays and the hyottoko cell strips that the corrected slicing looks
+right ("with the changes in the margin of hyottoko, the grids pretty much align correctly now"). No
+residual gutter ridge visible in the overlays — **SPRITE-009 not filed; gutter follow-up closed out**. No
+other surprising findings on the full-sheet scan.
 
 ### Milestone 9.5: Update proposals and indexes; advance SPRITE-008 to `implemented`
 

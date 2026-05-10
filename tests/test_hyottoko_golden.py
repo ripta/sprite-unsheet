@@ -1,51 +1,33 @@
-"""Smoke test for examples/hyottoko.png (labeled + color branch).
-
-Pixel-lock and real-sha256 assertions are transitionally removed; they are
-restored under SPRITE-008 after margin-aware slicing lands. See
-`spec/proposals/SPRITE-008-margin-aware-slicing.md`.
-"""
+"""Pixel-locked golden test for examples/hyottoko.png (labeled + color branch)."""
 
 from pathlib import Path
 
-from golden_helpers import read_manifest, run_cli
+from golden_helpers import (
+    EXAMPLES_ROOT,
+    GOLDENS_ROOT,
+    assert_pixel_locked_golden,
+    assert_real_sha256_present,
+    read_manifest,
+    run_cli,
+    write_pixel_locked_golden,
+)
 
 FIXTURE = "hyottoko.png"
 ROWS = 6
 COLS = 10
+GOLDEN_DIR = GOLDENS_ROOT / "hyottoko"
 
 
-def test_hyottoko_golden(tmp_path: Path) -> None:
+def test_hyottoko_golden(tmp_path: Path, update_golden: bool) -> None:
     out_dir = run_cli(tmp_path, FIXTURE, ROWS, COLS)
 
-    pngs = sorted(out_dir.glob("*.png"))
-    assert len(pngs) == ROWS * COLS, f"expected {ROWS * COLS} PNGs, got {len(pngs)}"
-    assert (out_dir / "manifest.json").is_file()
-    all_files = sorted(p.name for p in out_dir.iterdir())
-    expected_files = sorted([p.name for p in pngs] + ["manifest.json"])
-    assert all_files == expected_files, f"unexpected output files: {all_files}"
-
     manifest = read_manifest(out_dir)
-    assert set(manifest.keys()) == {
-        "source",
-        "grid",
-        "margin",
-        "labels",
-        "keying",
-        "label_fraction",
-        "cells",
-    }
-    assert set(manifest["source"].keys()) == {"path", "sha256"}
-    assert manifest["grid"] == {"rows": ROWS, "cols": COLS}
+    assert_real_sha256_present(manifest, EXAMPLES_ROOT / FIXTURE)
     assert manifest["labels"] == "on"
     assert manifest["keying"] == "color"
-    assert isinstance(manifest["label_fraction"], float)
 
-    cells = manifest["cells"]
-    assert isinstance(cells, list)
-    assert len(cells) == ROWS * COLS
-    required_keys = {"file", "row", "col", "source_bbox"}
-    allowed_keys = required_keys | {"label", "label_confidence"}
-    for cell in cells:
-        keys = set(cell.keys())
-        assert required_keys <= keys
-        assert keys <= allowed_keys
+    if update_golden:
+        write_pixel_locked_golden(GOLDEN_DIR, out_dir)
+        return
+
+    assert_pixel_locked_golden(GOLDEN_DIR, out_dir)

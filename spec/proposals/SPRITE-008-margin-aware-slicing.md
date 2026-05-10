@@ -61,7 +61,7 @@ rectangle in red and the implied cell grid in green. Findings:
 |---------|------------|-----|-------|--------|------|
 | gopher-01 | 1210×864 | 0 | 0 | 0 | 0 |
 | gopher-02 | 1210×864 | 4 | 0 | 0 | 0 |
-| hyottoko | 1408×768 | 13 | 0 | 0 | 19 |
+| hyottoko | 1408×768 | 13 | 10 | 3 | 19 |
 
 The hyottoko overlay confirms the green grid lines fall inside the
 sheet's inter-cell rules (visible 2px gray ridges between cells), and
@@ -69,14 +69,21 @@ each head sits centered inside its detected cell. The gopher-02
 overlay shows the 4px top band is uniform white pixels with no sprite
 content, so the detection is not noise.
 
+The hyottoko right and bottom margins were originally measured at
+`0/0` because a single anomalous edge pixel at `(767, 1407)` tripped
+the initial `any()`-based criterion. The eyeball pass during Phase 9.4
+caught this; the heuristic was refined to require at least
+`MIN_CONTENT_PIXELS = 2` anomalous pixels per row/column. See the
+Decision Log entry below.
+
 ## Design Decisions (Settled)
 
 ### Margin detection heuristic
 
-**Decision:** Scan from each edge for the first row/column where any
-pixel diverges from the top-left corner pixel by more than 15 per
-RGB channel. The four offsets become the resolved margins. Run when
-no `--margin` override is provided.
+**Decision:** Scan from each edge for the first row/column where at
+least `MIN_CONTENT_PIXELS = 2` pixels diverge from the top-left corner
+pixel by more than 15 per RGB channel. The four offsets become the
+resolved margins. Run when no `--margin` override is provided.
 
 **Rationale:** The three reference fixtures all have a uniform-color
 border region around the grid (off-white on the gophers, dark-dotted
@@ -85,11 +92,14 @@ in all three cases, including the boundary case (`gopher-01` returns
 zero margins because there is no border). The 15-per-channel
 threshold tolerates antialiasing and JPEG-style noise without admitting
 sprite content; gopher-02's first 4 rows have a maximum channel
-divergence of 11, while row 4 jumps to 123. A more sophisticated
-detector (e.g., longest run of background-matching rows, or
-projection-based grid finding) is unnecessary at the current fixture
-count and would expand the spec surface without empirical
-justification.
+divergence of 11, while row 4 jumps to 123. The 2-pixel count floor
+filters single anomalous edge pixels: hyottoko has one such pixel at
+`(767, 1407)` that the initial `any()`-based criterion mistook for
+sheet content, dragging the detected right and bottom margins to
+zero. A more sophisticated detector (e.g., longest run of
+background-matching rows, or projection-based grid finding) is
+unnecessary at the current fixture count and would expand the spec
+surface without empirical justification.
 
 ### CLI override
 
@@ -208,6 +218,16 @@ mirrored 1:1 into the phase document:
   above 1:1 and depends on Phase 8 (SPRITE-007), which holds the
   hyottoko pixel-lock in transitional smoke-only state until this phase
   restores it.
+- 2026-05-09: Heuristic refined during Phase 9.4 eyeball pass. The
+  initial "any pixel diverges" criterion was tripped on hyottoko by a
+  single anomalous edge pixel at `(767, 1407)` (RGB `[50, 49, 47]` vs
+  corner `[30, 32, 31]`, divergence 20), which collapsed the detected
+  right and bottom margins to `0` despite a visible right-edge
+  background band on rows 1–2. The detector now requires
+  `MIN_CONTENT_PIXELS = 2` anomalous pixels per row/column. Detected
+  margins after the refinement: gopher-01 `0/0/0/0`, gopher-02
+  `4/0/0/0`, hyottoko `13/10/3/19`. Threshold and overall shape of the
+  heuristic are unchanged.
 
 ## References
 

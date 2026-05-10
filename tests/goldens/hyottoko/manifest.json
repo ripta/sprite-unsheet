@@ -9,8 +9,8 @@
   },
   "margin": {
     "top": 13,
-    "right": 0,
-    "bottom": 0,
+    "right": 10,
+    "bottom": 3,
     "left": 19,
     "source": "detected"
   },
@@ -19,337 +19,389 @@
   "label_fraction": 0.22,
   "cells": [
     {
-      "file": "cell_r0c0.png",
+      "file": "happy_r0c0.png",
       "row": 0,
       "col": 0,
       "source_bbox": [
-        0,
-        0,
-        140,
-        128
-      ]
+        19,
+        13,
+        156,
+        138
+      ],
+      "label": "happy",
+      "label_confidence": 78
     },
     {
-      "file": "cell_r0c1.png",
+      "file": "joy_r0c1.png",
       "row": 0,
       "col": 1,
       "source_bbox": [
-        140,
-        0,
-        281,
-        128
-      ]
+        156,
+        13,
+        294,
+        138
+      ],
+      "label": "joy",
+      "label_confidence": 76
     },
     {
-      "file": "cell_r0c2.png",
+      "file": "smiling_r0c2.png",
       "row": 0,
       "col": 2,
       "source_bbox": [
-        281,
-        0,
-        422,
-        128
-      ]
+        294,
+        13,
+        432,
+        138
+      ],
+      "label": "smiling",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r0c3.png",
+      "file": "grinning_r0c3.png",
       "row": 0,
       "col": 3,
       "source_bbox": [
-        422,
-        0,
-        563,
-        128
-      ]
+        432,
+        13,
+        570,
+        138
+      ],
+      "label": "grinning",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r0c4.png",
+      "file": "grinning_r0c4.png",
       "row": 0,
       "col": 4,
       "source_bbox": [
-        563,
-        0,
-        704,
-        128
-      ]
+        570,
+        13,
+        708,
+        138
+      ],
+      "label": "grinning",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r0c5.png",
+      "file": "laughing_r0c5.png",
       "row": 0,
       "col": 5,
       "source_bbox": [
-        704,
-        0,
-        844,
-        128
-      ]
+        708,
+        13,
+        846,
+        138
+      ],
+      "label": "laughing",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r0c6.png",
+      "file": "hearteyes_r0c6.png",
       "row": 0,
       "col": 6,
       "source_bbox": [
-        844,
-        0,
-        985,
-        128
-      ]
+        846,
+        13,
+        984,
+        138
+      ],
+      "label": "hearteyes",
+      "label_confidence": 91
     },
     {
-      "file": "cell_r0c7.png",
+      "file": "terry_r0c7.png",
       "row": 0,
       "col": 7,
       "source_bbox": [
-        985,
-        0,
-        1126,
-        128
-      ]
+        984,
+        13,
+        1122,
+        138
+      ],
+      "label": "terry",
+      "label_confidence": 85
     },
     {
-      "file": "cell_r0c8.png",
+      "file": "clary_r0c8.png",
       "row": 0,
       "col": 8,
       "source_bbox": [
-        1126,
-        0,
-        1267,
-        128
-      ]
+        1122,
+        13,
+        1260,
+        138
+      ],
+      "label": "clary",
+      "label_confidence": 86
     },
     {
-      "file": "cell_r0c9.png",
+      "file": "shick_r0c9.png",
       "row": 0,
       "col": 9,
       "source_bbox": [
-        1267,
-        0,
-        1408,
-        128
-      ]
+        1260,
+        13,
+        1398,
+        138
+      ],
+      "label": "shick",
+      "label_confidence": 91
     },
     {
-      "file": "cell_r1c0.png",
+      "file": "cute_r1c0.png",
       "row": 1,
       "col": 0,
       "source_bbox": [
-        0,
-        128,
-        140,
-        256
-      ]
+        19,
+        138,
+        156,
+        263
+      ],
+      "label": "cute",
+      "label_confidence": 88
     },
     {
-      "file": "piaa_r1c1.png",
+      "file": "blushing_r1c1.png",
       "row": 1,
       "col": 1,
       "source_bbox": [
-        140,
-        128,
-        281,
-        256
+        156,
+        138,
+        294,
+        263
       ],
-      "label": "piaa",
-      "label_confidence": 61
+      "label": "blushing",
+      "label_confidence": 96
     },
     {
-      "file": "clpce_r1c2.png",
+      "file": "flirty_r1c2.png",
       "row": 1,
       "col": 2,
       "source_bbox": [
-        281,
-        128,
-        422,
-        256
+        294,
+        138,
+        432,
+        263
       ],
-      "label": "clpce",
-      "label_confidence": 60
+      "label": "flirty",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r1c3.png",
+      "file": "kissing_r1c3.png",
       "row": 1,
       "col": 3,
       "source_bbox": [
-        422,
-        128,
-        563,
-        256
-      ]
+        432,
+        138,
+        570,
+        263
+      ],
+      "label": "kissing",
+      "label_confidence": 88
     },
     {
-      "file": "cell_r1c4.png",
+      "file": "kissing_r1c4.png",
       "row": 1,
       "col": 4,
       "source_bbox": [
-        563,
-        128,
-        704,
-        256
-      ]
+        570,
+        138,
+        708,
+        263
+      ],
+      "label": "kissing",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r1c5.png",
+      "file": "winking_r1c5.png",
       "row": 1,
       "col": 5,
       "source_bbox": [
-        704,
-        128,
-        844,
-        256
-      ]
+        708,
+        138,
+        846,
+        263
+      ],
+      "label": "winking",
+      "label_confidence": 91
     },
     {
-      "file": "cell_r1c6.png",
+      "file": "tongueout_r1c6.png",
       "row": 1,
       "col": 6,
       "source_bbox": [
-        844,
-        128,
-        985,
-        256
-      ]
+        846,
+        138,
+        984,
+        263
+      ],
+      "label": "tongueout",
+      "label_confidence": 92
     },
     {
-      "file": "cell_r1c7.png",
+      "file": "who_r1c7.png",
       "row": 1,
       "col": 7,
       "source_bbox": [
-        985,
-        128,
-        1126,
-        256
-      ]
+        984,
+        138,
+        1122,
+        263
+      ],
+      "label": "who",
+      "label_confidence": 62
     },
     {
-      "file": "cell_r1c8.png",
+      "file": "veroeul_r1c8.png",
       "row": 1,
       "col": 8,
       "source_bbox": [
-        1126,
-        128,
-        1267,
-        256
-      ]
+        1122,
+        138,
+        1260,
+        263
+      ],
+      "label": "veroeul",
+      "label_confidence": 92
     },
     {
-      "file": "cell_r1c9.png",
+      "file": "slotfully_r1c9.png",
       "row": 1,
       "col": 9,
       "source_bbox": [
-        1267,
-        128,
-        1408,
-        256
-      ]
+        1260,
+        138,
+        1398,
+        263
+      ],
+      "label": "slotfully",
+      "label_confidence": 91
     },
     {
-      "file": "cell_r2c0.png",
+      "file": "angry_r2c0.png",
       "row": 2,
       "col": 0,
       "source_bbox": [
-        0,
-        256,
-        140,
-        384
-      ]
+        19,
+        263,
+        156,
+        389
+      ],
+      "label": "angry",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r2c1.png",
+      "file": "furious_r2c1.png",
       "row": 2,
       "col": 1,
       "source_bbox": [
-        140,
-        256,
-        281,
-        384
-      ]
+        156,
+        263,
+        294,
+        389
+      ],
+      "label": "furious",
+      "label_confidence": 84
     },
     {
-      "file": "cell_r2c2.png",
+      "file": "raging_r2c2.png",
       "row": 2,
       "col": 2,
       "source_bbox": [
-        281,
-        256,
-        422,
-        384
-      ]
+        294,
+        263,
+        432,
+        389
+      ],
+      "label": "raging",
+      "label_confidence": 93
     },
     {
-      "file": "cell_r2c3.png",
+      "file": "annoyed_r2c3.png",
       "row": 2,
       "col": 3,
       "source_bbox": [
-        422,
-        256,
-        563,
-        384
-      ]
+        432,
+        263,
+        570,
+        389
+      ],
+      "label": "annoyed",
+      "label_confidence": 96
     },
     {
-      "file": "cell_r2c4.png",
+      "file": "pouting_r2c4.png",
       "row": 2,
       "col": 4,
       "source_bbox": [
-        563,
-        256,
-        704,
-        384
-      ]
+        570,
+        263,
+        708,
+        389
+      ],
+      "label": "pouting",
+      "label_confidence": 89
     },
     {
-      "file": "cell_r2c5.png",
+      "file": "unhappy_r2c5.png",
       "row": 2,
       "col": 5,
       "source_bbox": [
-        704,
-        256,
-        844,
-        384
-      ]
+        708,
+        263,
+        846,
+        389
+      ],
+      "label": "unhappy",
+      "label_confidence": 91
     },
     {
       "file": "cell_r2c6.png",
       "row": 2,
       "col": 6,
       "source_bbox": [
-        844,
-        256,
-        985,
-        384
+        846,
+        263,
+        984,
+        389
       ]
     },
     {
-      "file": "cell_r2c7.png",
+      "file": "third_r2c7.png",
       "row": 2,
       "col": 7,
       "source_bbox": [
-        985,
-        256,
-        1126,
-        384
-      ]
+        984,
+        263,
+        1122,
+        389
+      ],
+      "label": "third",
+      "label_confidence": 75
     },
     {
-      "file": "cell_r2c8.png",
+      "file": "growy_r2c8.png",
       "row": 2,
       "col": 8,
       "source_bbox": [
-        1126,
-        256,
-        1267,
-        384
-      ]
+        1122,
+        263,
+        1260,
+        389
+      ],
+      "label": "growy",
+      "label_confidence": 92
     },
     {
       "file": "cell_r2c9.png",
       "row": 2,
       "col": 9,
       "source_bbox": [
-        1267,
-        256,
-        1408,
-        384
+        1260,
+        263,
+        1398,
+        389
       ]
     },
     {
@@ -357,36 +409,36 @@
       "row": 3,
       "col": 0,
       "source_bbox": [
-        0,
-        384,
-        140,
-        512
+        19,
+        389,
+        156,
+        514
       ],
       "label": "sad",
-      "label_confidence": 61
+      "label_confidence": 72
     },
     {
       "file": "crying_r3c1.png",
       "row": 3,
       "col": 1,
       "source_bbox": [
-        140,
-        384,
-        281,
-        512
+        156,
+        389,
+        294,
+        514
       ],
       "label": "crying",
-      "label_confidence": 95
+      "label_confidence": 96
     },
     {
       "file": "sobbing_r3c2.png",
       "row": 3,
       "col": 2,
       "source_bbox": [
-        281,
-        384,
-        422,
-        512
+        294,
+        389,
+        432,
+        514
       ],
       "label": "sobbing",
       "label_confidence": 92
@@ -396,23 +448,23 @@
       "row": 3,
       "col": 3,
       "source_bbox": [
-        422,
-        384,
-        563,
-        512
+        432,
+        389,
+        570,
+        514
       ],
       "label": "pensive",
-      "label_confidence": 91
+      "label_confidence": 88
     },
     {
       "file": "disappointed_r3c4.png",
       "row": 3,
       "col": 4,
       "source_bbox": [
-        563,
-        384,
-        704,
-        512
+        570,
+        389,
+        708,
+        514
       ],
       "label": "disappointed",
       "label_confidence": 96
@@ -422,10 +474,10 @@
       "row": 3,
       "col": 5,
       "source_bbox": [
-        704,
-        384,
-        844,
-        512
+        708,
+        389,
+        846,
+        514
       ],
       "label": "nervous",
       "label_confidence": 96
@@ -435,10 +487,10 @@
       "row": 3,
       "col": 6,
       "source_bbox": [
-        844,
-        384,
-        985,
-        512
+        846,
+        389,
+        984,
+        514
       ],
       "label": "scared",
       "label_confidence": 96
@@ -448,23 +500,23 @@
       "row": 3,
       "col": 7,
       "source_bbox": [
-        985,
-        384,
-        1126,
-        512
+        984,
+        389,
+        1122,
+        514
       ],
       "label": "worried",
-      "label_confidence": 85
+      "label_confidence": 62
     },
     {
       "file": "confused_r3c8.png",
       "row": 3,
       "col": 8,
       "source_bbox": [
-        1126,
-        384,
-        1267,
-        512
+        1122,
+        389,
+        1260,
+        514
       ],
       "label": "confused",
       "label_confidence": 96
@@ -474,10 +526,10 @@
       "row": 3,
       "col": 9,
       "source_bbox": [
-        1267,
-        384,
-        1408,
-        512
+        1260,
+        389,
+        1398,
+        514
       ],
       "label": "thinked",
       "label_confidence": 92
@@ -487,60 +539,62 @@
       "row": 4,
       "col": 0,
       "source_bbox": [
-        0,
-        512,
-        140,
-        640
+        19,
+        514,
+        156,
+        639
       ],
       "label": "hot",
-      "label_confidence": 95
+      "label_confidence": 96
     },
     {
-      "file": "cell_r4c1.png",
+      "file": "cold_r4c1.png",
       "row": 4,
       "col": 1,
       "source_bbox": [
-        140,
-        512,
-        281,
-        640
-      ]
+        156,
+        514,
+        294,
+        639
+      ],
+      "label": "cold",
+      "label_confidence": 92
     },
     {
       "file": "sick_r4c2.png",
       "row": 4,
       "col": 2,
       "source_bbox": [
-        281,
-        512,
-        422,
-        640
+        294,
+        514,
+        432,
+        639
       ],
       "label": "sick",
-      "label_confidence": 96
+      "label_confidence": 95
     },
     {
       "file": "tired_r4c3.png",
       "row": 4,
       "col": 3,
       "source_bbox": [
-        422,
-        512,
-        563,
-        640
+        432,
+        514,
+        570,
+        639
       ],
       "label": "tired",
-      "label_confidence": 96
+      "label_confidence": 90
     },
     {
       "file": "shocked_r4c4.png",
       "row": 4,
       "col": 4,
       "source_bbox": [
-        563,
-        512,
-        704,
-        640
+        570,
+        514,
+        708,
+        639
       ],
       "label": "shocked",
       "label_confidence": 96
@@ -550,62 +604,62 @@
       "row": 4,
       "col": 5,
       "source_bbox": [
-        704,
-        512,
-        844,
-        640
+        708,
+        514,
+        846,
+        639
       ],
       "label": "ouch",
-      "label_confidence": 71
+      "label_confidence": 87
     },
     {
       "file": "hurt_r4c6.png",
       "row": 4,
       "col": 6,
       "source_bbox": [
-        844,
-        512,
-        985,
-        640
+        846,
+        514,
+        984,
+        639
       ],
       "label": "hurt",
-      "label_confidence": 95
+      "label_confidence": 89
     },
     {
       "file": "surprised_r4c7.png",
       "row": 4,
       "col": 7,
       "source_bbox": [
-        985,
-        512,
-        1126,
-        640
+        984,
+        514,
+        1122,
+        639
       ],
       "label": "surprised",
-      "label_confidence": 96
+      "label_confidence": 85
     },
     {
       "file": "proud_r4c8.png",
       "row": 4,
       "col": 8,
       "source_bbox": [
-        1126,
-        512,
-        1267,
-        640
+        1122,
+        514,
+        1260,
+        639
       ],
       "label": "proud",
-      "label_confidence": 85
+      "label_confidence": 92
     },
     {
       "file": "smug_r4c9.png",
       "row": 4,
       "col": 9,
       "source_bbox": [
-        1267,
-        512,
-        1408,
-        640
+        1260,
+        514,
+        1398,
+        639
       ],
       "label": "smug",
       "label_confidence": 96
@@ -615,73 +669,73 @@
       "row": 5,
       "col": 0,
       "source_bbox": [
-        0,
-        640,
-        140,
-        768
+        19,
+        639,
+        156,
+        765
       ],
       "label": "excited",
-      "label_confidence": 96
+      "label_confidence": 95
     },
     {
       "file": "celebratory_r5c1.png",
       "row": 5,
       "col": 1,
       "source_bbox": [
-        140,
-        640,
-        281,
-        768
+        156,
+        639,
+        294,
+        765
       ],
       "label": "celebratory",
-      "label_confidence": 72
+      "label_confidence": 83
     },
     {
       "file": "cell_r5c2.png",
       "row": 5,
       "col": 2,
       "source_bbox": [
-        281,
-        640,
-        422,
-        768
+        294,
+        639,
+        432,
+        765
       ]
     },
     {
-      "file": "dumbfoundel_r5c3.png",
+      "file": "dumbfounded_r5c3.png",
       "row": 5,
       "col": 3,
       "source_bbox": [
-        422,
-        640,
-        563,
-        768
+        432,
+        639,
+        570,
+        765
       ],
-      "label": "dumbfoundel",
-      "label_confidence": 92
+      "label": "dumbfounded",
+      "label_confidence": 91
     },
     {
       "file": "cool_r5c4.png",
       "row": 5,
       "col": 4,
       "source_bbox": [
-        563,
-        640,
-        704,
-        768
+        570,
+        639,
+        708,
+        765
       ],
       "label": "cool",
-      "label_confidence": 96
+      "label_confidence": 65
     },
     {
       "file": "mindblown_r5c5.png",
       "row": 5,
       "col": 5,
       "source_bbox": [
-        704,
-        640,
-        844,
-        768
+        708,
+        639,
+        846,
+        765
       ],
       "label": "mindblown",
       "label_confidence": 96
@@ -691,10 +745,10 @@
       "row": 5,
       "col": 6,
       "source_bbox": [
-        844,
-        640,
-        985,
-        768
+        846,
+        639,
+        984,
+        765
       ],
       "label": "laughing",
       "label_confidence": 96
@@ -704,23 +758,23 @@
       "row": 5,
       "col": 7,
       "source_bbox": [
-        985,
-        640,
-        1126,
-        768
+        984,
+        639,
+        1122,
+        765
       ],
       "label": "sweating",
-      "label_confidence": 95
+      "label_confidence": 92
     },
     {
       "file": "dead_r5c8.png",
       "row": 5,
       "col": 8,
       "source_bbox": [
-        1126,
-        640,
-        1267,
-        768
+        1122,
+        639,
+        1260,
+        765
       ],
       "label": "dead",
       "label_confidence": 96
@@ -730,10 +784,10 @@
       "row": 5,
       "col": 9,
       "source_bbox": [
-        1267,
-        640,
-        1408,
-        768
+        1260,
+        639,
+        1398,
+        765
       ],
       "label": "silly",
       "label_confidence": 96
