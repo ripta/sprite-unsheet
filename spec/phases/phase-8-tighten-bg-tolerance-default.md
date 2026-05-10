@@ -36,7 +36,7 @@ test transitionally downgraded; full-sheet visual scan required before re-lockin
 | Milestone | Description | Status |
 |-----------|-------------|--------|
 | 8.1 | Lower the `--bg-tolerance` default from `24` to `12` | DONE |
-| 8.2 | Downgrade `tests/test_hyottoko_golden.py` to a smoke check | NOT STARTED |
+| 8.2 | Downgrade `tests/test_hyottoko_golden.py` to a smoke check | DONE |
 | 8.3 | Sweep, eyeball pass, regenerate gopher-01 goldens | NOT STARTED |
 | 8.4 | Update proposals and indexes; advance SPRITE-007 to `implemented` | NOT STARTED |
 
