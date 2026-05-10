@@ -1,6 +1,6 @@
 # SPRITE-007: Tighten `--bg-tolerance` default after empirical sweep shows Tier 1 alone insufficient
 
-**Status:** draft
+**Status:** scheduled
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -237,6 +237,14 @@ mirrored 1:1 into the phase document:
   downgraded to smoke. `gopher-02` falls inside the same slicing defect
   (4px top margin, much smaller) but its test is smoke-only, so no
   transitional change is required for it.
+- 2026-05-09: Status advanced from `draft` to `accepted`. No open design
+  questions remained; all five decisions settled at proposal-creation
+  time held up under design review.
+- 2026-05-09: Scheduled into Phase 8
+  (`spec/phases/phase-8-tighten-bg-tolerance-default.md`). Status
+  advanced from `accepted` to `scheduled`. The phase mirrors the four
+  milestones above 1:1 and depends on Phase 7 (SPRITE-006). Hyottoko
+  pixel-lock restoration remains owned by SPRITE-008 / Phase 9.
 
 ## References
 

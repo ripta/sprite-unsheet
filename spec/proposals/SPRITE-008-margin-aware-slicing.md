@@ -1,6 +1,6 @@
 # SPRITE-008: Margin-aware sprite-sheet slicing
 
-**Status:** draft
+**Status:** scheduled
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -200,6 +200,14 @@ mirrored 1:1 into the phase document:
   channel; CLI override settled at four required ints; gutters
   explicitly out of scope with the SPRITE-008 eyeball milestone as
   the revisit hook for whether SPRITE-009 needs to exist.
+- 2026-05-09: Advanced from `draft` to `accepted` after design
+  review; no open questions remained.
+- 2026-05-09: Scheduled into Phase 9
+  (`spec/phases/phase-9-margin-aware-slicing.md`). Status advanced
+  from `accepted` to `scheduled`. The phase mirrors the five milestones
+  above 1:1 and depends on Phase 8 (SPRITE-007), which holds the
+  hyottoko pixel-lock in transitional smoke-only state until this phase
+  restores it.
 
 ## References
 
