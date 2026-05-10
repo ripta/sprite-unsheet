@@ -233,6 +233,16 @@ Three milestones, mirrored 1:1 from the phase document:
   §"Foreground-on-foreground risk" deferral closure recorded in that
   proposal's Decision Log. Status advanced from `scheduled` to
   `implemented`.
+- 2026-05-09: Tier 2 subsequently shipped under SPRITE-007 after an
+  empirical sweep refuted the "Tier 1 sufficed" claim above; cells
+  across all three reference fixtures, including HOT (`r4c0`) — the
+  headline SPRITE-006 case — still exhibited destructive bleed at the
+  shipped `--bg-tolerance` default of `24`. SPRITE-007 lowered the
+  default to `8` (originally settled at `12` based on a sweep table,
+  revised down to `8` after the Phase 8 Milestone 8.3 full-sheet
+  eyeball pass surfaced gopher-01 cells absent from the original
+  sweep). SPRITE-006 status remains `implemented`; the body is left
+  intact as historical record of the original Tier 1 decision.
 
 ## References
 

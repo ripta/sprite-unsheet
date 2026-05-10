@@ -3,7 +3,7 @@
 **Goal**: Ship SPRITE-006's Tier 2 (lower the `--bg-tolerance` default; final value `8`, revised down from `12`
 under Milestone 8.3's full-sheet eyeball pass) and re-lock the gopher-01 goldens against the new default;
 transitionally downgrade the hyottoko pixel-lock so the bleed fix can ship without laundering miscentered bytes.
-**Status**: IN PROGRESS
+**Status**: COMPLETE
 **Complexity**: LOW
 **Dependencies**: Phase 7
 
@@ -40,7 +40,7 @@ full-sheet visual scan required before re-locking). This phase carries them out.
 | 8.1 | Lower the `--bg-tolerance` default from `24` to `8` | DONE |
 | 8.2 | Downgrade `tests/test_hyottoko_golden.py` to a smoke check | DONE |
 | 8.3 | Sweep, eyeball pass, regenerate gopher-01 goldens | DONE |
-| 8.4 | Update proposals and indexes; advance SPRITE-007 to `implemented` | NOT STARTED |
+| 8.4 | Update proposals and indexes; advance SPRITE-007 to `implemented` | DONE |
 
 ### Milestone 8.1: Lower the `--bg-tolerance` default from `24` to `8`
 
@@ -103,9 +103,9 @@ additional cells flagged. Goldens proceed to regeneration at `tol=8`.
 Tasks:
 
 - Mark SPRITE-007's Milestones section entries as done. Add a Decision Log entry recording phase completion and the
-  final value (`12`). Advance SPRITE-007 status from `scheduled` to `implemented`.
+  final value (`8`). Advance SPRITE-007 status from `scheduled` to `implemented`.
 - Append a Decision Log entry to `spec/proposals/SPRITE-006-foreground-bleed-defect.md` recording that Tier 2 shipped
-  under SPRITE-007 with final value `12`. Do not edit the body of SPRITE-006; status stays `implemented`.
+  under SPRITE-007 with final value `8`. Do not edit the body of SPRITE-006; status stays `implemented`.
 - Append a Decision Log entry to `spec/proposals/SPRITE-001-sprite-unsheet-cli.md` §"Foreground-on-foreground risk"
   updating the prior closure note to reflect Tier 2 shipping. Status stays `implemented`.
 - Update `spec/proposals/index.md`: SPRITE-007 status column → `implemented`.
@@ -129,11 +129,11 @@ Tasks:
 
 ## Acceptance Criteria
 
-- [ ] `src/sprite_unsheet/cli.py` `--bg-tolerance` default is `12`; help text matches the new default.
+- [ ] `src/sprite_unsheet/cli.py` `--bg-tolerance` default is `8`; help text matches the new default.
 - [ ] `tests/test_hyottoko_golden.py` is smoke-only with a docstring pointing at SPRITE-008; pixel-lock and real-sha256
   manifest assertions removed.
-- [ ] Bleed-sweep strips have been produced and the user has confirmed the gopher-01 cells at `tol=12` via a full-sheet
+- [ ] Bleed-sweep strips have been produced and the user has confirmed the gopher-01 cells at `tol=8` via a full-sheet
   eyeball pass; verdict recorded in this document.
 - [ ] `tests/goldens/gopher-01/` regenerated; `make test` and `make lint` pass without `--update-golden`.
 - [ ] SPRITE-007 status is `implemented` and the proposal index reflects it.
-- [ ] SPRITE-006 and SPRITE-001 Decision Logs record Tier 2 shipping with the final value `12`.
+- [ ] SPRITE-006 and SPRITE-001 Decision Logs record Tier 2 shipping with the final value `8`.

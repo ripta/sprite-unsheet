@@ -2,7 +2,7 @@
 
 **Status:** implemented
 **Created:** 2026-05-05
-**Updated:** 2026-05-08
+**Updated:** 2026-05-09
 
 ## Dependencies
 
@@ -548,6 +548,18 @@ to the empirical-review milestone or to follow-up proposals.
   default tightening) and the deferred Options 3/4 (per-cell sidecar
   overrides, foreground-similarity guard) were not required. SPRITE-001
   stays `implemented`; the body is untouched as historical record.
+- 2026-05-09: Tier 2 subsequently shipped under SPRITE-007 after an
+  empirical sweep refuted the "Tier 1 sufficed" claim above. The
+  `--bg-tolerance` default in `src/sprite_unsheet/cli.py` was lowered
+  from `24` to `8` and the gopher-01 goldens re-locked. The named
+  outer-cell under-fill risk from this section's Rationale ("textured
+  background visible near the sheet's outer cells") was the watch-out
+  for the change; it presented as a moderate increase in residual
+  checker pixels at `tol=8` versus `tol=24`, accepted as a tradeoff
+  against the destructive bleed the prior default produced. The
+  deferred Options 3 and 4 (per-cell sidecar overrides,
+  foreground-similarity guard) remain unused. SPRITE-001 stays
+  `implemented`; the body is untouched as historical record.
 
 ## References
 

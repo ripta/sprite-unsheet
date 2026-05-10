@@ -1,6 +1,6 @@
 # SPRITE-007: Tighten `--bg-tolerance` default after empirical sweep shows Tier 1 alone insufficient
 
-**Status:** scheduled
+**Status:** implemented
 **Created:** 2026-05-09
 **Updated:** 2026-05-09
 
@@ -219,11 +219,12 @@ mirrored 1:1 into the phase document:
    assertions that hard-code `bg_tolerance=24` only if the default change
    breaks them; do not change the test parameter values themselves unless
    they are testing the default specifically. Originally executed at
-   value `12`; revised down to `8` under Milestone 8.3's eyeball pass.
+   value `12`; revised down to `8` under Milestone 8.3's eyeball pass
+   (complete 2026-05-09).
 2. Downgrade `tests/test_hyottoko_golden.py` to a smoke check per the
    "Hyottoko test during the SPRITE-007 → SPRITE-008 window" decision.
    Add a docstring note pointing at SPRITE-008 as the proposal that
-   restores the pixel-lock.
+   restores the pixel-lock (complete 2026-05-09).
 3. Run the sweep (`uv run python scripts/bleed_sweep.py`) and produce
    the per-cell strips under `tmp/bleed-sweep/`. Hand the strips to the
    user for an eyeball pass against the gopher-01 outputs at the new
@@ -232,12 +233,14 @@ mirrored 1:1 into the phase document:
    goldens via
    `uv run pytest --update-golden tests/test_gopher_01_golden.py`,
    re-run `make test` and `make lint` without `--update-golden`. Do not
-   regenerate hyottoko goldens; that is SPRITE-008's job.
+   regenerate hyottoko goldens; that is SPRITE-008's job
+   (complete 2026-05-09).
 4. Mark SPRITE-007 as `implemented`. Append a Decision Log entry to
    SPRITE-006 recording that Tier 2 shipped under SPRITE-007 with final
    value `8`. Append a Decision Log entry to SPRITE-001 §"Foreground-on-
    foreground risk" updating the prior closure note. Update
-   `spec/proposals/index.md` and `spec/phases/index.md`.
+   `spec/proposals/index.md` and `spec/phases/index.md`
+   (complete 2026-05-09).
 
 ## Decision Log
 
@@ -279,6 +282,12 @@ mirrored 1:1 into the phase document:
   body at `tol=8` (sweet spot `tol≤4`); accepted as a tradeoff against
   worsening perimeter fringe across all outer cells if the default
   dropped to `4`.
+- 2026-05-09: Phase 8 closed COMPLETE. Final mitigation: `--bg-tolerance`
+  default lowered from `24` to `8` in `src/sprite_unsheet/cli.py`;
+  `tests/goldens/gopher-01/` regenerated against the new default;
+  `tests/test_hyottoko_golden.py` transitionally downgraded to smoke
+  pending SPRITE-008's margin-aware slicing fix and pixel-lock
+  restoration. Status advanced from `scheduled` to `implemented`.
 
 ## References
 
