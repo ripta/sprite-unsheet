@@ -12,3 +12,4 @@ Design proposals for `sprite-unsheet`. Numbered sequentially as `SPRITE-NNN`; nu
 | [SPRITE-006](SPRITE-006-foreground-bleed-defect.md) | Corner flood-fill bleeds into foreground on cells with bright non-red highlights | implemented |
 | [SPRITE-007](SPRITE-007-tighten-bg-tolerance-default.md) | Tighten `--bg-tolerance` default after empirical sweep shows Tier 1 alone insufficient | implemented |
 | [SPRITE-008](SPRITE-008-margin-aware-slicing.md) | Margin-aware sprite-sheet slicing | implemented |
+| [SPRITE-009](SPRITE-009-alpha-margin-detection.md) | Alpha-aware margin detection for transparent-corner sheets | draft |
